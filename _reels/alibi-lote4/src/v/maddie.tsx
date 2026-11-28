@@ -9,18 +9,9 @@ import { C, MONT, SANS, SERIF, clamp } from "../kit";
 export const MADDIE_TOTAL = Math.round(78.1 * 30);
 const J = { x: 110, y: 470, w: 860, h: 1060 }; // janela (igual à moldura Cinema)
 const FATOS: [number, number, string, string?][] = [
-  [0.3, 6.4, "Madeleine tinha", "3 anos."],
-  [6.6, 12.9, "3 de maio de 2007.", "Praia da Luz, Portugal."],
-  [13.1, 19.4, "Ela dormia no apartamento", "com os irmãos gêmeos."],
-  [19.6, 25.9, "Os pais jantavam com amigos", "a uns 50 metros dali."],
-  [26.1, 32.4, "Às 22h, a mãe foi ver as crianças.", "Madeleine não estava mais lá."],
-  [32.6, 38.9, "Os cartazes mostravam", "uma marca rara no olho direito dela."],
-  [39.1, 45.4, "Buscas em vários países.", "Milhões de cartazes."],
-  [45.6, 51.9, "Em 2020, a polícia alemã", "apontou um suspeito."],
-  [52.1, 58.4, "Ele nega. E nunca foi acusado", "pelo desaparecimento."],
-  [58.6, 64.9, "Os pais nunca", "pararam de procurar."],
-  [65.1, 71.4, "Hoje, Madeleine", "teria 23 anos."],
-  [71.6, 78.1, "Até hoje, ninguém sabe", "o que aconteceu com ela."],
+  [0.2, 26.0, "19 anos depois,", "ninguém sabe o que aconteceu com a Madeleine."],
+  [26.3, 52.0, "Hoje ela teria", "23 anos."],
+  [52.3, 78.1, "Madeleine McCann desapareceu", "em 3 de maio de 2007, em Portugal."],
 ];
 
 const Marca: React.FC = () => (
@@ -58,19 +49,16 @@ export const Maddie: React.FC = () => {
     {/* linha do tempo em cartões, dentro da janela (fora dos botões do TikTok à direita) */}
     {FATOS.map(([de, ate, l1, l2], i) => {
       const k = interpolate(t, [de, de + 0.35, ate - 0.3, ate], [0, 1, 1, 0], clamp); if (k <= 0) return null;
-      return <div key={i} style={{ position: "absolute", left: J.x + 34, right: 1080 - J.x - J.w + 60, top: 1360, opacity: k, transform: `translateY(${(1 - k) * 14}px)` }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-          <div style={{ width: 30, height: 4, background: C.verm }} />
-          <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 22, letterSpacing: "0.2em", color: C.fita }}>{String(i + 1).padStart(2, "0")} / {FATOS.length}</div>
-        </div>
-        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 42, lineHeight: 1.18, color: "#fff", textShadow: "0 3px 12px #000" }}>{l1}</div>
-        {l2 && <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 42, lineHeight: 1.18, color: "#FF5A63", textShadow: "0 3px 12px #000" }}>{l2}</div>}
+      return <div key={i} style={{ position: "absolute", left: J.x + 34, right: 1080 - J.x - J.w + 40, top: 1290, opacity: k, transform: `translateY(${(1 - k) * 14}px)` }}>
+
+        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 46, lineHeight: 1.15, color: "#fff", textShadow: "0 3px 12px #000" }}>{l1}</div>
+        {l2 && <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 46, lineHeight: 1.15, color: "#FF5A63", textShadow: "0 3px 12px #000" }}>{l2}</div>}
       </div>;
     })}
     {/* barra de progresso + assinatura */}
     <div style={{ position: "absolute", left: J.x, width: J.w, top: J.y + J.h + 34, height: 3, background: "#2A2520" }}>
       <div style={{ width: `${Math.min(1, t / 78.1) * 100}%`, height: "100%", background: C.lacre }} />
     </div>
-    <div style={{ position: "absolute", left: J.x, right: 1080 - J.x - J.w, top: J.y + J.h + 56, textAlign: "center", fontFamily: SERIF, fontStyle: "italic", fontWeight: 700, fontSize: 34, color: C.osso }}>toda história tem um álibi.</div>
+    <div style={{ position: "absolute", left: J.x, right: 1080 - J.x - J.w, top: J.y + J.h + 56, textAlign: "center", fontFamily: SERIF, fontStyle: "italic", fontWeight: 700, fontSize: 42, color: C.osso }}>Esse caso mexe muito comigo…</div>
   </AbsoluteFill>;
 };
