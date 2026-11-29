@@ -10,8 +10,8 @@ export const ELIZE_TOTAL = Math.floor(76.84 * 30);
 const FIM = 76.84;
 const J = { x: 110, y: 470, w: 860, h: 1060 }; // janela (igual à moldura Cinema)
 const FATOS: [number, number, string, string?][] = [
-  [30.4, 53.4, "Em 2012, Elize matou o marido, Marcos Matsunaga.", "A filha deles tinha 1 ano."],
-  [53.6, 76.84, "Condenada pelo crime,", "ela diz que espera o perdão da filha."],
+  [30.4, 53.4, "O que a Elize Matsunaga diria", "para a filha, se pudesse."],
+  [53.6, 76.84, "A menina tinha 1 ano", "quando tudo aconteceu."],
 ];
 type W = { text: string; start: number; end: number };
 const WS = (pal as { words: W[] }).words.map((w) => ({ ...w, text: w.text === "-la." ? "" : w.text === "respeitá" ? "respeitá-la." : w.text })).filter((w) => w.text);
