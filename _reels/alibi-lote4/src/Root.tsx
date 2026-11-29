@@ -23,6 +23,7 @@ import { MOLDURAS, LACO } from "./molduras";
 import { Adesivo1, Adesivo2, Adesivo3 } from "./adesivos";
 import { Maddie, MADDIE_TOTAL } from "./v/maddie";
 import { FundoPerfil } from "./fundoPerfil";
+import { FundoCena, FundoLanterna } from "./fundoPerfil2";
 import { Elize, ELIZE_TOTAL } from "./v/elize";
 import { CapaSuz, Suz031, Suz032, SuzEditA, SuzEditB, SuzEditC, SUZ031_TOTAL, SUZ032_TOTAL, SUZEA_TOTAL, SUZEB_TOTAL, SUZEC_TOTAL } from "./v/suz";
 import { CapaSob2, SobInvestigacao2, SOB2_TOTAL } from "./v/sobinv2";
@@ -56,6 +57,8 @@ export const Root: React.FC = () => (
     {comp("Edit-Eliza", EditEliza, ELIZA_TOTAL)}
     <Composition id="Elize" component={Elize} durationInFrames={ELIZE_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Fundo-Perfil" component={FundoPerfil as React.FC<any>} defaultProps={{ texto: true }} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+    <Composition id="Fundo-Cena" component={FundoCena} durationInFrames={1} fps={FPS} width={1920} height={1080} />
+    <Composition id="Fundo-Lanterna" component={FundoLanterna} durationInFrames={1} fps={FPS} width={1920} height={1080} />
     <Composition id="Maddie" component={Maddie} durationInFrames={MADDIE_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Adesivo-1" component={Adesivo1} durationInFrames={1} fps={FPS} width={1000} height={520} />
     <Composition id="Adesivo-2" component={Adesivo2} durationInFrames={1} fps={FPS} width={1000} height={640} />
