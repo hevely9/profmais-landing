@@ -27,7 +27,7 @@ const Pelicula: React.FC<{ left: number }> = ({ left }) => {
   </div>;
 };
 
-export const Maddie: React.FC = () => {
+export const Maddie: React.FC<{ titulo?: string; sub?: string; fixo?: [string, string] }> = ({ titulo = "MADELEINE McCANN", sub = "DESAPARECIDA HÁ 19 ANOS", fixo }) => {
   const f = useCurrentFrame(); const t = f / 30;
   const S = 0.8; // vídeo reduzido; o miolo das fotos (y 290–1615) cai dentro da janela
   return <AbsoluteFill style={{ background: C.preto }}>
@@ -43,11 +43,11 @@ export const Maddie: React.FC = () => {
       <div style={{ flex: 1, height: 2, background: C.fita, opacity: 0.7 }} /><Marca /><div style={{ flex: 1, height: 2, background: C.fita, opacity: 0.7 }} />
     </div>
     <div style={{ position: "absolute", left: J.x, right: 1080 - J.x - J.w, top: 300, textAlign: "center" }}>
-      <div style={{ fontFamily: MONT, fontWeight: 800, fontSize: 60, lineHeight: 1.05, color: C.osso }}>MADELEINE McCANN</div>
-      <div style={{ display: "inline-block", marginTop: 10, background: C.lacre, padding: "2px 16px", fontFamily: MONT, fontWeight: 800, fontSize: 38, color: C.osso }}>DESAPARECIDA HÁ 19 ANOS</div>
+      <div style={{ fontFamily: MONT, fontWeight: 800, fontSize: 60, lineHeight: 1.05, color: C.osso }}>{titulo}</div>
+      <div style={{ display: "inline-block", marginTop: 10, background: C.lacre, padding: "2px 16px", fontFamily: MONT, fontWeight: 800, fontSize: 38, color: C.osso }}>{sub}</div>
     </div>
     {/* linha do tempo em cartões, dentro da janela (fora dos botões do TikTok à direita) */}
-    {FATOS.map(([de, ate, l1, l2], i) => {
+    {(fixo ? [[0, 999, fixo[0], fixo[1]] as [number, number, string, string]] : FATOS).map(([de, ate, l1, l2], i) => {
       const k = interpolate(t, [de, de + 0.35, ate - 0.3, ate], [0, 1, 1, 0], clamp); if (k <= 0) return null;
       return <div key={i} style={{ position: "absolute", left: J.x + 34, right: 1080 - J.x - J.w + 40, top: 1290, opacity: k, transform: `translateY(${(1 - k) * 14}px)` }}>
 
