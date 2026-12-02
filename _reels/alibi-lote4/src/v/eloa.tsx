@@ -103,7 +103,7 @@ const AoVivo: React.FC<{ r: number; top?: number; left?: number }> = ({ r, top =
 const ParedeTV: React.FC<{ r: [number, number] }> = ({ r }) => {
   const { t, o } = useT();
   const srcs = ["el-janela", "el-predio", "el-aceno", "el-janela2", "el-ligacao", "el-janela", "el-predio", "el-janela2", "el-aceno"];
-  const froms = [0, 0.5, 0.3, 4.5, 3, 2.5, 1.8, 0, 2];
+  const froms = [0, 0.5, 0.3, 4.5, 3, 2.5, 0.5, 0, 0.5];
   return <Sequence from={q(o(r[0]))} layout="none">
     <AbsoluteFill style={{ background: "#0A0A0B" }} />
     <div style={{ position: "absolute", left: 40, top: 370, width: 1000, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 14 }}>
