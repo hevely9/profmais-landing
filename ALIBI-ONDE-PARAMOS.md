@@ -2,12 +2,12 @@
 
 Atualizado em 02/12/2026. Perfil TikTok @alibi.criminal (~18,6 mil seguidores). Regras de roteiro, edição e postagem: skill `alibi-perfil` (`.claude/skills/alibi-perfil/SKILL.md`). Leia a skill antes de qualquer vídeo.
 
-## Próxima tarefa
-Vídeo do **caso Eloá** (Santo André, out/2008, 100 h de cárcere, Lindemberg Alves), no padrão novo:
-- 60–75 s, narração com mistério (é o que mais gera seguidor), voz **James – Deep Narrator** (`WrT2M515LQuE5m5EYh0W`, `eleven_v4`).
-- Formato "Áudio real" se houver áudio público da negociação/da época (testar archive.org; YouTube é bloqueado aqui).
-- Imagens reais (cobertura de TV da janela, fotos). Referência que viralizou: TikTok @arquivo_17 (1,4 mi views, 32 s, imagem real + frase "POV" fixa no topo, sem narração).
-- Vítima menor de idade: respeito, nada gráfico, foco nela e no erro da operação.
+## Última entrega (02/12/2026)
+**Nº 052 — Caso Eloá** (série Áudio real), 1min35, `_reels/alibi-lote4` composição `052-Eloa` (`src/v/eloa.tsx`), capa `Capa-052-Eloa`,
+pacote em `POSTAGEM-052-Eloa.md`. 51 vídeos já postados antes dele. Voz montada por `monta.py` (parte 1 + áudio real RedeTV! 2008 + parte 2).
+- Fontes de imagem que funcionam aqui: Wikimedia Commons (vídeos transcodificados, com User-Agent), miniaturas `i.ytimg.com`, TikTok via yt-dlp.
+  YouTube: metadados sim, download não (googlevideo bloqueado). Sites de notícia: bloqueados pelo proxy.
+- Download dos MP3 do ElevenLabs precisou de autorização do usuário nesta sessão.
 
 ## O que os dados mostraram (Windsor.ai, últimos 30 dias)
 - Mais seguidores: Banco Central (360 mil views → 8.346 seguidores), Daniella Perez (1,1 mi → 5.516), LOUD Coringa DNA (117 mil → 2.477).
