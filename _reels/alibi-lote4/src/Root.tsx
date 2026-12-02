@@ -30,6 +30,7 @@ import { CapaSuz, Suz031, Suz032, SuzEditA, SuzEditB, SuzEditC, SUZ031_TOTAL, SU
 import { CapaSob2, SobInvestigacao2, SOB2_TOTAL } from "./v/sobinv2";
 import { Eloa, ctxEl } from "./v/eloa";
 import { CriativoV1, CV1_TOTAL } from "./ads/criativoV1";
+import { CriativoV2, CV2_TOTAL } from "./ads/criativoV2";
 
 const comp = (id: string, c: React.FC, total: number) => <Composition id={id} component={c} durationInFrames={total} fps={FPS} width={1080} height={1920} />;
 const capaC = (id: string, props: React.ComponentProps<typeof CapaCoringa>) => <Composition id={id} component={CapaCoringa as React.FC<any>} defaultProps={props} durationInFrames={1} fps={FPS} width={1080} height={1920} />;
@@ -39,6 +40,7 @@ const capa = (id: string, props: React.ComponentProps<typeof CapaSerie>) => <Com
 export const Root: React.FC = () => (
   <>
     {comp("Criativo-V1", CriativoV1, CV1_TOTAL)}
+    {comp("Criativo-V1-v2", CriativoV2, CV2_TOTAL)}
     {comp("015-P1", Parte1, ctx1.TOTAL)}
     {comp("015-P2", Parte2, ctx2.TOTAL)}
     {comp("015-P3", Parte3, ctx3.TOTAL)}
