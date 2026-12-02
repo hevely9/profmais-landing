@@ -248,8 +248,8 @@ export const Eloa: React.FC = () => (
     <Plano r={[-0.2, 2.95]} soco={false}><TituloVivo top={300} size={96} destaque="TOCOU" linhas={[[["NO", 0.0], ["MEIO", 0.24], ["DO", 0.44]], [["SEQUESTRO,", 0.56]], [["O", 1.48], ["TELEFONE", 1.6]], [["TOCOU", 2.12]]]} /></Plano>
     <Plano r={[2.95, 4.65]}><Cheio src="el-predio" r={[2.95, 4.65]} from={1.6} zoom={[1.2, 1.3]} a={0.35} /><Cred t={CR_TVJ} />
       <TituloVivo top={330} size={104} destaque="POLÍCIA" linhas={[[["E", 2.96], ["NÃO", 3.2], ["ERA", 3.44]], [["A", 3.63], ["POLÍCIA", 3.68]]]} /></Plano>
-    <Plano r={[4.65, 6.45]}><Tremor r={4.65}><Tela src="el-ligacao" r={[4.65, 6.45]} from={0.5} top={420} h={720} credito={CR_LIG} zoom={[1.0, 1.06]} /></Tremor>
-      <Titulo r={4.7} top={260} size={84}>ERA UM PROGRAMA DE TV</Titulo></Plano>
+    <Plano r={[4.65, 6.45]}><Tremor r={4.65}><Tela src="el-ligacao" r={[4.65, 6.45]} from={2.7} top={420} h={720} credito={CR_LIG} zoom={[1.0, 1.06]} /></Tremor>
+      <Titulo r={4.7} top={290} size={64}>ERA UM PROGRAMA DE TV</Titulo></Plano>
     <Plano r={[6.45, 8.35]}><ParedeTV r={[6.45, 8.35]} /><AoVivo r={6.7} top={1190} left={380} /><Titulo r={6.5} top={250} size={64}>E FOI AO AR</Titulo></Plano>
     <Plano r={[8.35, 12.15]}>
       <FotoCheia src="el-netflix" r={[8.35, 12.15]} credito={CR_NF} pos="25% 55%" zoom={[1.0, 1.12]} a={0.45} />
@@ -290,7 +290,7 @@ export const Eloa: React.FC = () => (
       <Rotulo r={33.1} texto="pela TV, de dentro do apartamento" top={1160} size={38} />
     </Plano>
     <Plano r={[34.35, 38.6]}>
-      <Tremor r={34.4} forca={10}><Tela src="el-ligacao" r={[34.35, 38.6]} from={0.0} top={480} h={720} credito={CR_LIG} zoom={[1.0, 1.08]} /></Tremor>
+      <Tremor r={34.4} forca={10}><Tela src="el-ligacao" r={[34.35, 38.6]} from={3.0} top={480} h={720} credito={CR_LIG} zoom={[1.0, 1.08]} /></Tremor>
       <Titulo r={34.45} top={260} size={70}>UMA APRESENTADORA</Titulo>
       <Rotulo r={35.7} texto="conseguiu falar com ele" top={350} size={44} cor={C.fita} />
       <Carimbo r={37.25} texto="AO VIVO" x={540} y={830} rot={-8} size={110} />
