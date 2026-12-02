@@ -39,7 +39,8 @@ const CR = {
   parque: "Foto: Boaventuravinicius · CC BY 4.0 · Wikimedia Commons",
   ebdc: "Foto: EM.Antunes · CC BY-SA 4.0 · Wikimedia Commons",
   ebdc6: "Foto: Lrdeoliveira · CC BY-SA 4.0 · Wikimedia Commons",
-  p70: "Av. Paulista, c. 1970 · domínio público · Wikimedia Commons",
+  masp: "MASP, Av. Paulista · Foto: Cleber Vallin · CC BY-SA 4.0 · Wikimedia Commons",
+  tw: "Av. Paulista · Foto: Sérgio Valle Duarte · CC BY 3.0 · Wikimedia Commons",
   pano: "Parque Trianon · Foto: Diego Torres Silvestre · CC BY 2.0 · Wikimedia Commons",
   p16: "Parque Trianon · Foto: Mike Peel · CC BY-SA 4.0 · Wikimedia Commons",
 };
@@ -298,13 +299,13 @@ export const Trianon: React.FC = () => (
       <Faixa r={4.9} texto="FOI ATRÁS DO ASSASSINO" top={460} size={60} />
     </Plano>
     <Plano r={[6.8, 9.2]}>
-      <FotoCheia src="tr-p16a" r={[6.8, 9.2]} credito={CR.p16} pos="50% 50%" zoom={[1.15, 1.25]} noite a={0.35} />
+      <FotoCheia src="tr-masp2" r={[6.8, 9.2]} credito={CR.masp} pos="40% 50%" zoom={[1.1, 1.2]} a={0.3} />
       <Rotulo r={6.85} texto="ESSA HISTÓRIA VAI VIRAR SÉRIE" top={340} size={44} cor={C.fita} />
       <Titulo r={8.5} top={420} size={130}>HBO MAX</Titulo>
       <Rotulo r={8.8} texto="série anunciada em 2025 · ainda sem estreia" top={600} size={34} />
     </Plano>
     <Plano r={[9.2, 14.0]}>
-      <Retrato src="tr-p70" r={[9.2, 14.0]} credito={CR.p70} top={560} w={980} ar={1002 / 643} pb={() => 0.85} rot={-1} />
+      <Retrato src="tr-masp" r={[9.2, 14.0]} credito={CR.masp} top={530} w={960} ar={1280 / 960} pb={() => 0.8} rot={-1} />
       <Faixa r={9.8} texto="ISSO ACONTECEU DE VERDADE" top={280} size={52} />
       <Titulo r={11.44} top={380} size={84}>SÃO PAULO</Titulo>
       <Rotulo r={12.4} texto="FIM DOS ANOS 80 · 1986–1989" top={1180} size={40} cor={C.fita} />
@@ -340,7 +341,7 @@ export const Trianon: React.FC = () => (
       <Rotulo r={31.28} texto="o parque virava outro lugar" top={450} size={44} />
     </Plano>
     <Plano r={[33.4, 39.1]}>
-      <FotoCheia src="tr-ebdc20" r={[33.4, 39.1]} credito={CR.ebdc} zoom={[1.05, 1.2]} noite a={0.25} />
+      <FotoCheia src="tr-ponte" r={[33.4, 39.1]} credito={CR.parque} zoom={[1.05, 1.2]} noite a={0.25} />
       <Rotulo r={33.46} texto="PONTO DE ENCONTRO DE" top={300} size={42} cor={C.fita} />
       <Titulo r={34.7} top={370} size={84}>HOMENS GAYS</Titulo>
       <Faixa r={36.9} texto="QUE PRECISAVAM SE ESCONDER" top={500} size={52} />
@@ -366,17 +367,17 @@ export const Trianon: React.FC = () => (
 
     {/* ═══ COMO ELE AGIA (sem detalhe gráfico) ═══ */}
     <Plano r={[56.2, 61.9]}>
-      <FotoCheia src="tr-p19v" r={[56.2, 61.9]} credito={CR.p16} zoom={[1.05, 1.18]} noite a={0.45} />
+      <FotoCheia src="tr-masp" r={[56.2, 61.9]} credito={CR.masp} pos="15% 50%" zoom={[1.05, 1.18]} a={0.45} />
       <Passos itens={[[57.28, "O APARTAMENTO DELES"], [59.1, "A BEBIDA"], [61.44, "SEM REAÇÃO"]]} />
     </Plano>
     <Plano r={[61.9, 66.5]}>
-      <FotoCheia src="tr-p19v" r={[61.9, 66.5]} credito={CR.p16} zoom={[1.2, 1.3]} noite a={0.7} pb={1} />
+      <FotoCheia src="tr-tw" r={[61.9, 66.5]} credito={CR.tw} pos="75% 50%" zoom={[1.1, 1.2]} a={0.3} />
       <Titulo r={62.48} top={380} size={74}>AMARRAVA AS VÍTIMAS</Titulo>
       <Carimbo r={65.5} texto="E MATAVA" x={540} y={720} rot={-8} size={110} />
     </Plano>
     <Flash r={65.5} />
     <Plano r={[66.5, 70.0]}>
-      <FotoCheia src="tr-p16a" r={[66.5, 70.0]} credito={CR.p16} zoom={[1.1, 1.2]} noite a={0.6} />
+      <FotoCheia src="tr-masp2" r={[66.5, 70.0]} credito={CR.masp} pos="80% 50%" zoom={[1.15, 1.25]} a={0.5} pb={0.6} />
       <Rotulo r={66.62} texto="DEPOIS IA EMBORA LEVANDO" top={320} size={44} cor={C.fita} />
       <Faixa r={68.54} texto="O QUE TINHA DE VALOR" top={420} size={60} />
     </Plano>
@@ -388,7 +389,7 @@ export const Trianon: React.FC = () => (
 
     {/* ═══ O SILÊNCIO ═══ */}
     <Plano r={[94.2, 97.4]}>
-      <FotoCheia src="tr-p70" r={[94.2, 97.4]} credito={CR.p70} zoom={[1.2, 1.3]} a={0.55} pb={1} />
+      <FotoCheia src="tr-masp" r={[94.2, 97.4]} credito={CR.masp} pos="60% 50%" zoom={[1.2, 1.3]} a={0.5} pb={1} />
       <Rotulo r={94.4} texto="A POLÍCIA ATÉ DESCONFIAVA DE UM" top={340} size={40} cor={C.fita} />
       <Titulo r={96.2} top={420} size={92}>ASSASSINO EM SÉRIE</Titulo>
     </Plano>
@@ -422,7 +423,7 @@ export const Trianon: React.FC = () => (
 
     {/* ═══ A ARMADILHA ═══ */}
     <Plano r={[118.2, 123.7]}>
-      <FotoCheia src="tr-p16a" r={[118.2, 123.7]} credito={CR.p16} zoom={[1.1, 1.22]} noite a={0.5} />
+      <FotoCheia src="tr-masp2" r={[118.2, 123.7]} credito={CR.masp} pos="30% 50%" zoom={[1.1, 1.22]} a={0.5} />
       <Titulo r={118.32} top={300} size={180}>1989</Titulo>
       <Rotulo r={121.1} texto="UM ESTUDANTE" top={540} size={56} />
       <Faixa r={121.82} texto="RESOLVEU NÃO PAGAR MAIS" top={640} size={58} />
@@ -445,7 +446,7 @@ export const Trianon: React.FC = () => (
 
     {/* ═══ A CONFISSÃO E AS PROVAS ═══ */}
     <Plano r={[134.3, 141.3]}>
-      <FotoCheia src="tr-p70" r={[134.3, 141.3]} credito={CR.p70} zoom={[1.3, 1.4]} a={0.75} pb={1} />
+      <FotoCheia src="tr-tw" r={[134.3, 141.3]} credito={CR.tw} pos="40% 50%" zoom={[1.2, 1.3]} a={0.5} pb={1} />
       <Rotulo r={134.42} texto="NA DELEGACIA, ELE COMEÇOU A FALAR" top={290} size={38} cor={C.fita} />
       <Bilhete r={135.6} linhas={["CONFISSÃO:", "7 HOMENS MORTOS", "DESDE 1986."]} top={420} rot={1} vel={20} />
       <Contador r={137.62} ate={138.4} valor={7} top={1000} size={150} cor={C.verm} />
@@ -468,13 +469,13 @@ export const Trianon: React.FC = () => (
 
     {/* ═══ O FIM DELE ═══ */}
     <Plano r={[156.4, 160.0]}>
-      <FotoCheia src="tr-p70" r={[156.4, 160.0]} credito={CR.p70} zoom={[1.4, 1.5]} a={0.7} pb={1} />
+      <FotoCheia src="tr-tw" r={[156.4, 160.0]} credito={CR.tw} pos="85% 50%" zoom={[1.3, 1.4]} a={0.5} pb={1} />
       <Grades r={157.92} />
       <Titulo r={157.92} top={500} size={66}>CASA DE CUSTÓDIA</Titulo>
       <Titulo r={158.96} top={600} size={100}>TAUBATÉ</Titulo>
     </Plano>
     <Plano r={[160.0, 165.5]}>
-      <FotoCheia src="tr-p70" r={[160.0, 165.5]} credito={CR.p70} zoom={[1.5, 1.6]} a={0.8} pb={1} />
+      <FotoCheia src="tr-masp" r={[160.0, 165.5]} credito={CR.masp} pos="70% 50%" zoom={[1.3, 1.4]} a={0.5} pb={1} />
       <div style={{ position: "absolute", left: 80, right: 80, top: 360, padding: "44px 50px", background: C.papel, transform: "rotate(-1deg)", boxShadow: "0 30px 80px rgba(0,0,0,0.8)" }}>
         <div style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 30, letterSpacing: "0.14em", color: C.tinta, opacity: 0.75 }}>O PSIQUIATRA QUE EXAMINOU O PILO</div>
         <div style={{ height: 3, background: C.tinta, opacity: 0.5, margin: "16px 0 26px" }} />
