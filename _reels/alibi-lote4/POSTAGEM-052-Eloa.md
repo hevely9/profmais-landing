@@ -1,11 +1,11 @@
-# ÁLIBI · Nº 033 — Caso Eloá: "O telefone tocou. Não era a polícia." (série ÁUDIO REAL)
+# ÁLIBI · Nº 052 — Caso Eloá: "O telefone tocou. Não era a polícia." (série ÁUDIO REAL)
 
-Arquivo: `entrega/ALIBI-033-Eloa.mp4` (1080×1920, ~1min35) · capa: `entrega/ALIBI-033-Eloa-capa.png`
-Composição Remotion: `033-Eloa` (`src/v/eloa.tsx`) · capa: `Capa-033-Eloa`.
-Nº 033 é provisório: se a ordem mudar, troca o número (selo + capa + legenda) e renderiza de novo (0 crédito).
+Arquivo: `entrega/ALIBI-052-Eloa.mp4` (1080×1920, ~1min35) · capa: `entrega/ALIBI-052-Eloa-capa.png`
+Composição Remotion: `052-Eloa` (`src/v/eloa.tsx`) · capa: `Capa-052-Eloa`.
+Número 052 (51 vídeos já postados). Se a ordem mudar, troca o número (selo + capa + legenda) e renderiza de novo (0 crédito).
 
 ## [1] Título interno
-Nº 033 — Caso Eloá (Santo André, 2008): a ligação ao vivo e os dois erros da operação
+Nº 052 — Caso Eloá (Santo André, 2008): a ligação ao vivo e os dois erros da operação
 
 ## [2] Texto da capa
 NÃO ERA **A POLÍCIA** (selo: ÁUDIO REAL · CASO ELOÁ)

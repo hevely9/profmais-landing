@@ -13,7 +13,7 @@ type Ws = { words: { text: string; start: number; end: number }[] };
 const REAL0 = 38.71, LIND = 41.36, REAL1 = 47.41;
 
 export const ctxEl = mkCtx({
-  caso: "Nº 033", audio: "eloa", words: (palavras as Ws).words, lead: 0.15, fimVozRaw: 91.21, final: "alibi", proximo: "NO PERFIL", cta: ["", ""],
+  caso: "Nº 052", audio: "eloa", words: (palavras as Ws).words, lead: 0.15, fimVozRaw: 91.21, final: "alibi", proximo: "NO PERFIL", cta: ["", ""],
   chave: /^(telefone|polícia|tv|netflix|eloá|lindemberg|armado|nayara|ocupada|rendição|erro|refém|porta|15|98|39|órgãos|vivo)/i,
   semLegenda: [[REAL0 - 0.1, REAL1 + 0.3]],
   sfx: [
