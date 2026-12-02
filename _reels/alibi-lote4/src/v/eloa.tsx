@@ -169,7 +169,7 @@ const Semana: React.FC<{ r: number; marcas: { r: number; dia: number; txt: strin
   const { t, o } = useT();
   const dias = ["SEG 13", "TER 14", "QUA 15", "QUI 16", "SEX 17"];
   const k = lin(t, o(r), o(r) + 0.5, Easing.out(Easing.cubic));
-  return <div style={{ position: "absolute", left: 60, right: 60, top: 380, opacity: k }}>
+  return <div style={{ position: "absolute", left: 60, right: 60, top: 470, opacity: k }}>
     <div style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 32, letterSpacing: "0.2em", color: C.fita, textAlign: "center" }}>OUTUBRO DE 2008</div>
     <div style={{ marginTop: 20, display: "flex", gap: 10 }}>
       {dias.map((d, i) => {
@@ -209,7 +209,7 @@ const AudioRealCena: React.FC = () => {
     <div style={{ position: "absolute", left: 80, top: 330, width: 920, height: 600, overflow: "hidden", border: "6px solid #2A2A2A", borderRadius: 10, boxShadow: "0 20px 60px rgba(0,0,0,0.8)" }}>
       <Sequence from={q(o(REAL0))} durationInFrames={q(LIND - REAL0)} layout="none"><OffthreadVideo src={staticFile("v/el-ligacao.mp4")} startFrom={q(2.6)} muted style={{ position: "absolute", left: 0, top: -112, width: 920, height: 712 }} /></Sequence>
       <Sequence from={q(o(LIND))} layout="none"><OffthreadVideo src={staticFile("v/el-ligacao.mp4")} startFrom={q(13.95)} muted style={{ position: "absolute", left: 0, top: -112, width: 920, height: 712 }} /></Sequence>
-      <div style={{ position: "absolute", left: 0, top: 470, width: 300, height: 70, background: "rgba(10,10,11,0.92)", display: "flex", alignItems: "center", paddingLeft: 18, fontFamily: COURIER, fontWeight: 700, fontSize: 24, color: C.osso }}>ÁLIBI · ARQUIVO</div>
+      <div style={{ position: "absolute", left: 0, top: 360, width: 340, height: 90, background: "rgba(10,10,11,0.95)", display: "flex", alignItems: "center", paddingLeft: 18, fontFamily: COURIER, fontWeight: 700, fontSize: 24, color: C.osso }}>ÁLIBI · ARQUIVO</div>
     </div>
     <div style={{ position: "absolute", left: 80, top: 940, fontFamily: SANS, fontWeight: 600, fontSize: 17, color: "rgba(236,231,220,0.6)" }}>{CR_LIG}</div>
     <div style={{ position: "absolute", left: 60, right: 60, top: 990, height: 120, display: "flex", alignItems: "center", gap: 6 }}>
@@ -304,7 +304,7 @@ export const Eloa: React.FC = () => (
     <Plano r={[47.75, 52.4]}>
       <Cheio src="el-predio" r={[47.75, 52.4]} from={0} zoom={[1.1, 1.15]} a={0.82} />
       <Linha r={47.8} ocupa={51.5} />
-      <Carimbo r={51.5} texto="ERRO Nº 1" x={300} y={1030} rot={-10} size={64} />
+      <Carimbo r={51.5} texto="ERRO Nº 1" x={280} y={680} rot={-10} size={64} />
     </Plano>
     <Plano r={[52.4, 57.25]}>
       <Cheio src="el-predio" r={[52.4, 57.25]} from={1.5} zoom={[1.15, 1.2]} a={0.75} />
@@ -343,7 +343,7 @@ export const Eloa: React.FC = () => (
       <Rotulo r={80.5} texto="a família doou os órgãos dela" top={1140} size={38} />
     </Plano>
     <Plano r={[83.05, 88.5]}>
-      <FotoCheia src="el-juri" r={[83.05, 88.5]} credito={CR_TVJ} zoom={[1.15, 1.3]} a={0.78} />
+      <FotoCheia src="el-juri" r={[83.05, 88.5]} credito={CR_TVJ} zoom={[1.15, 1.3]} a={0.5} />
       <Rotulo r={83.1} texto="LINDEMBERG FOI CONDENADO A" top={300} size={42} cor={C.fita} />
       <Pena r={84.7} cai={86.4} />
       <Rotulo r={87.5} texto="júri em 2012 · pena reduzida depois pelo TJ-SP" top={1080} size={34} />
