@@ -129,6 +129,14 @@ sem acelerar o áudio, frases curtas). Orçamento até 2.500 créditos por víde
 
 - **SEM BORDÃO (25/11, usuário):** não usar mais "Onde você estava naquela noite? … e esse era o álibi" em nenhum vídeo
   (fica estranho e desrespeitoso com a vítima). O vídeo termina no desfecho do caso + "Próximo caso no perfil. Segue o Álibi."
+- **SENSIBILIDADE COM A VÍTIMA (02/12, usuário — caso Eloá):** cuidado com a FORMA de contar. Nada de detalhe que soe frio,
+  mórbido ou "dramatizado" sobre a vítima e a família (ex.: "a família doou os órgãos dela" ficou pesado e foi cortado).
+  O público pode achar insensível e "cancelar" o perfil. Não é para levar ao pé da letra a ponto de esconder o caso:
+  conta o que aconteceu, com respeito, e fecha no fato (pena, desfecho), sem explorar a dor.
+- **GANCHO = O ELEMENTO MAIS FORTE E CONCRETO DO CASO (02/12, usuário):** nos 5 primeiros segundos a pessoa decide se fica.
+  Abrir com a coisa mais impressionante que o vídeo tem (áudio real, imagem real reconhecível, número absurdo), já entendível
+  sem contexto. Evitar abertura "enigmática" com imagem que não se entende (ex.: olhos atrás da persiana + frase abstrata
+  foi reprovado). Se houver áudio real, ele pode abrir o vídeo no quadro 0, com a faixa/legenda dizendo o que é.
 
 ## 5. ENTREGA OBRIGATÓRIA — "PACOTE DE POSTAGEM" (sem o usuário pedir)
 Em toda entrega de vídeo, mandar junto:

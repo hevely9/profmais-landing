@@ -1,6 +1,6 @@
 # ÁLIBI · Nº 052 — Caso Eloá: "O telefone tocou. Não era a polícia." (série ÁUDIO REAL)
 
-Arquivo: `entrega/ALIBI-052-Eloa.mp4` (1080×1920, ~1min35) · capa: `entrega/ALIBI-052-Eloa-capa.png`
+Arquivo: `entrega/ALIBI-052-Eloa.mp4` (1080×1920, ~1min33) · capa: `entrega/ALIBI-052-Eloa-capa.png`
 Composição Remotion: `052-Eloa` (`src/v/eloa.tsx`) · capa: `Capa-052-Eloa`.
 Número 052 (51 vídeos já postados). Se a ordem mudar, troca o número (selo + capa + legenda) e renderiza de novo (0 crédito).
 
@@ -22,7 +22,7 @@ Tem caso novo no perfil. Segue o Álibi.
 ```
 100 horas ao vivo na TV. E dois erros que custaram caro. 🕯️
 A amiga já tinha sido libertada. A polícia deixou ela voltar.
-Eloá Pimentel tinha 15 anos. A família doou os órgãos dela.
+Eloá Pimentel tinha 15 anos.
 Tem caso novo no perfil. Segue o Álibi.
 ```
 **C**
@@ -46,13 +46,14 @@ Em memória de Eloá Cristina Pimentel. 🕯️
 Noite (é o caso mais forte da semana e o tom é de "assistir com atenção"). Quem decide é você.
 
 ## [7] Checklist
-- Gancho no 1º segundo: olhos atrás da persiana + voz no quadro 0 + texto palavra a palavra ✔
-- Duração: ~1min35 (acima do ideal de 60–75 s; ver observação) ⚠
+- Gancho no 1º segundo: ÁUDIO REAL da apresentadora falando com o sequestrador no quadro 0, com a imagem da TV e a fala na tela; em 8 s: TV → sequestrador → refém de 15 anos → Netflix ✔
+- Duração: ~1min33 (acima do ideal de 60–75 s; ver observação) ⚠
 - Nada parado > 4 s (corte a cada 1,5–5 s; parede de TVs, reféns, linha ocupada, semana, contador) ✔
 - CTA no final (voz + tela): "Próximo caso no perfil. Segue o Álibi." ✔ · sem bordão · sem pedir comentário ✔
 - Hashtags conferidas (sem #fyp/#viral) ✔
 
 ## Cuidados
+- v2 (pedido do usuário): saiu a frase "a família doou os órgãos dela" (pesada) e o gancho abre com o áudio real.
 - Vítima menor: só foto dela sorrindo (arquivo da família), sem imagem do momento do crime, sem detalhe de ferimento.
   Cenas da janela são de longe, como foram exibidas na época.
 - O "erro nº 1" é atribuído ao promotor ("segundo um promotor do caso"), que não citou nomes. A apresentadora não é nomeada na voz.
@@ -66,4 +67,4 @@ Noite (é o caso mais forte da semana e o tom é de "assistir com atenção"). Q
 - Sons: Openverse/Freesound, CC0 (lista em `public/audio/CREDITOS-eloa.txt`).
 
 ⚠️ Direitos: o trecho da RedeTV! e as imagens de TV são de terceiros. Usamos trechos curtos, transformados e com crédito,
-mas o TikTok pode limitar o alcance ou silenciar o áudio. Se acontecer, a versão sem o áudio real é só cortar a cena 38–47 s.
+mas o TikTok pode limitar o alcance ou silenciar o áudio. Se acontecer, dá para trocar a abertura (0–2,5 s) e tirar a cena 42–48 s.

@@ -10,20 +10,14 @@ import { C, COURIER, Carimbo, Contador, ELITE, Faixa, MONT, Plano, Reel, Rotulo,
 // (reproduções), miniatura do trailer da Netflix "Caso Eloá: Refém ao Vivo" (2025).
 // Fatos: Wikipedia (Caso Eloá), CNN Brasil, Diário do Nordeste (promotor), O Liberal, Exame, O Povo (2026).
 type Ws = { words: { text: string; start: number; end: number }[] };
-const REAL0 = 38.71, LIND = 41.36, REAL1 = 47.41;
+const LIND = 42.28, REAL1 = 48.33; // trecho real do Lindemberg (a voz da apresentadora abre o vídeo, 0–2,3 s)
 
 export const ctxEl = mkCtx({
-  caso: "Nº 052", audio: "eloa", words: (palavras as Ws).words, lead: 0.15, fimVozRaw: 91.21, final: "alibi", proximo: "NO PERFIL", cta: ["", ""],
+  caso: "Nº 052", audio: "eloa", words: (palavras as Ws).words, lead: 0.15, fimVozRaw: 89.81, final: "alibi", proximo: "NO PERFIL", cta: ["", ""],
   chave: /^(telefone|polícia|tv|netflix|eloá|lindemberg|armado|nayara|ocupada|rendição|erro|refém|porta|15|98|39|órgãos|vivo)/i,
-  semLegenda: [[REAL0 - 0.1, REAL1 + 0.3]],
+  semLegenda: [[-1, 2.45], [LIND - 0.1, REAL1 + 0.3]],
   sfx: [
-    { src: "impacto", r: 0.0, vol: 0.5 }, { src: "telefone", r: 1.45, vol: 0.55 }, { src: "whoosh", r: 2.95, vol: 0.35 }, { src: "whoosh", r: 4.6, vol: 0.3 },
-    { src: "whoosh", r: 8.3, vol: 0.3 }, { src: "carimbo", r: 12.2, vol: 0.4 }, { src: "whoosh", r: 16.0, vol: 0.25 }, { src: "whoosh", r: 21.0, vol: 0.25 },
-    { src: "carimbo", r: 25.1, vol: 0.45 }, { src: "tique", r: 27.7, vol: 0.4 }, { src: "tique", r: 27.9, vol: 0.4 },
-    { src: "telefone", r: 34.4, vol: 0.45 }, { src: "impacto", r: 37.4, vol: 0.4 },
-    { src: "carimbo", r: 51.5, vol: 0.45 }, { src: "carimbo", r: 57.3, vol: 0.45 }, { src: "tique", r: 62.0, vol: 0.35 }, { src: "carimbo", r: 65.5, vol: 0.45 },
-    { src: "subida", r: 66.9, vol: 0.4 }, { src: "impacto", r: 71.0, vol: 0.6 }, { src: "whoosh", r: 72.6, vol: 0.25 },
-    { src: "whoosh", r: 83.0, vol: 0.25 }, { src: "carimbo", r: 87.3, vol: 0.45 },
+    { src: "impacto", r: 0.0, vol: 0.5 }, { src: "whoosh", r: 2.4, vol: 0.3 }, { src: "whoosh", r: 5.4, vol: 0.3 }, { src: "impacto", r: 5.45, vol: 0.35 }, { src: "whoosh", r: 8.35, vol: 0.3 }, { src: "carimbo", r: 11.77, vol: 0.45 }, { src: "whoosh", r: 12.5, vol: 0.3 }, { src: "carimbo", r: 15.77, vol: 0.4 }, { src: "whoosh", r: 19.57, vol: 0.25 }, { src: "whoosh", r: 24.57, vol: 0.25 }, { src: "carimbo", r: 28.67, vol: 0.45 }, { src: "tique", r: 31.27, vol: 0.4 }, { src: "tique", r: 31.47, vol: 0.4 }, { src: "telefone", r: 37.97, vol: 0.4 }, { src: "impacto", r: 40.82, vol: 0.4 }, { src: "carimbo", r: 52.43, vol: 0.45 }, { src: "carimbo", r: 58.23, vol: 0.45 }, { src: "tique", r: 62.93, vol: 0.35 }, { src: "carimbo", r: 66.43, vol: 0.45 }, { src: "subida", r: 67.83, vol: 0.4 }, { src: "impacto", r: 71.93, vol: 0.6 }, { src: "whoosh", r: 73.53, vol: 0.25 }, { src: "whoosh", r: 81.6, vol: 0.25 }, { src: "carimbo", r: 85.9, vol: 0.45 }
   ],
 });
 
@@ -189,13 +183,13 @@ const Semana: React.FC<{ r: number; marcas: { r: number; dia: number; txt: strin
 
 // ÁUDIO REAL: vídeo da TV + onda + quem fala + legenda própria
 const FALAS: { quem: string; ini: number; src0: number; txt: [string, number][] }[] = [
-  { quem: "APRESENTADORA, AO VIVO:", ini: REAL0, src0: 15.6, txt: [["Vamos", 15.68], ["terminar", 15.88], ["com", 16.2], ["isso", 16.52], ["numa", 16.68], ["boa,", 16.84], ["Lindemberg?", 17.28]] },
+  { quem: "APRESENTADORA, AO VIVO:", ini: 0, src0: 15.6, txt: [["Vamos", 15.68], ["terminar", 15.88], ["com", 16.2], ["isso", 16.52], ["numa", 16.68], ["boa,", 16.84], ["Lindemberg?", 17.28]] },
   { quem: "LINDEMBERG, AO TELEFONE:", ini: LIND, src0: 26.95, txt: [["Liberei", 27.02], ["uma,", 27.56], ["depois", 28.68], ["de", 28.86], ["um", 29.08], ["tempo", 29.18], ["liberei", 29.44], ["outra,", 29.9], ["e", 30.82], ["no", 31.52], ["outro", 31.62], ["dia", 31.74], ["liberei", 31.96], ["mais", 32.38], ["uma.", 32.58]] },
 ];
 const AudioRealCena: React.FC = () => {
   const { t, o } = useT();
-  const fala = t >= o(LIND) - 0.05 ? FALAS[1] : FALAS[0];
-  const ativo = (t >= o(REAL0) && t < o(17.9 - 15.6 + REAL0)) || (t >= o(LIND) && t < o(REAL1));
+  const fala = FALAS[1];
+  const ativo = t >= o(LIND) && t < o(REAL1);
   const barras = Array.from({ length: 44 }, (_, i) => { const v = Math.abs(Math.sin(i * 1.7 + t * 10) * Math.cos(i * 0.6 - t * 5.4)); return 10 + (ativo ? v * 100 : 4) * (0.5 + 0.5 * Math.sin((i / 44) * Math.PI)); });
   const on = Math.floor(t * 2) % 2 === 0;
   return <AbsoluteFill>
@@ -207,7 +201,6 @@ const AudioRealCena: React.FC = () => {
     </div>
     {/* trecho da TV: 920×712 do arquivo; cobre a marca do reenvio com a etiqueta */}
     <div style={{ position: "absolute", left: 80, top: 330, width: 920, height: 600, overflow: "hidden", border: "6px solid #2A2A2A", borderRadius: 10, boxShadow: "0 20px 60px rgba(0,0,0,0.8)" }}>
-      <Sequence from={q(o(REAL0))} durationInFrames={q(LIND - REAL0)} layout="none"><OffthreadVideo src={staticFile("v/el-ligacao.mp4")} startFrom={q(2.6)} muted style={{ position: "absolute", left: 0, top: -112, width: 920, height: 712 }} /></Sequence>
       <Sequence from={q(o(LIND))} layout="none"><OffthreadVideo src={staticFile("v/el-ligacao.mp4")} startFrom={q(13.95)} muted style={{ position: "absolute", left: 0, top: -112, width: 920, height: 712 }} /></Sequence>
       <div style={{ position: "absolute", left: 0, top: 360, width: 340, height: 90, background: "rgba(10,10,11,0.95)", display: "flex", alignItems: "center", paddingLeft: 18, fontFamily: COURIER, fontWeight: 700, fontSize: 24, color: C.osso }}>ÁLIBI · ARQUIVO</div>
     </div>
@@ -226,6 +219,26 @@ const AudioRealCena: React.FC = () => {
     </div>
   </AbsoluteFill>;
 };
+// abertura: a fala real da apresentadora, palavra a palavra, com a etiqueta do que é
+const Abertura: React.FC = () => {
+  const { t, o } = useT();
+  const f = FALAS[0];
+  const on = Math.floor(t * 2) % 2 === 0;
+  return <>
+    <div style={{ position: "absolute", left: 60, right: 60, top: 250, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 16px", border: `3px solid ${C.verm}`, background: "rgba(10,10,11,0.7)", fontFamily: MONT, fontWeight: 800, fontSize: 30, letterSpacing: "0.12em", color: C.verm }}>
+        <span style={{ width: 16, height: 16, borderRadius: 8, background: C.verm, opacity: on ? 1 : 0.2 }} />ÁUDIO REAL</div>
+      <div style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 28, color: C.osso, letterSpacing: "0.1em", textShadow: SOMBRA }}>TV · OUTUBRO DE 2008</div>
+    </div>
+    <div style={{ position: "absolute", left: 60, right: 60, top: 330, display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: 18 }}>
+      {f.txt.map(([w, s], i) => {
+        const at = o(f.ini + (s - f.src0));
+        const k = lin(t, Math.max(0, at - 0.06), Math.max(0, at - 0.06) + 0.2, Easing.out(Easing.back(1.8)));
+        return <span key={i} style={{ fontFamily: MONT, fontWeight: 800, fontSize: 74, lineHeight: 1.12, color: w.startsWith("Lindemberg") ? C.verm : C.osso, opacity: Math.max(0.25, Math.min(1, k * 1.4)), display: "inline-block", textShadow: SOMBRA }}>{i === 0 ? "“" : ""}{w}{i === f.txt.length - 1 ? "”" : ""}</span>;
+      })}
+    </div>
+  </>;
+};
 // pena: 98 anos riscado → 39
 const Pena: React.FC<{ r: number; cai: number }> = ({ r, cai }) => {
   const { t, o } = useT();
@@ -242,114 +255,122 @@ const Pena: React.FC<{ r: number; cai: number }> = ({ r, cai }) => {
 
 export const Eloa: React.FC = () => (
   <Reel ctx={ctxEl}>
-    {/* ═══ GANCHO (0–12 s): olhos atrás da persiana → telefone → TV ao vivo ═══ */}
-    <Plano r={[-0.2, 1.45]} forte><FotoCheia src="el-netflix" r={[-0.2, 1.45]} credito={CR_NF} pos="18% 60%" zoom={[1.35, 1.5]} a={0.2} /></Plano>
-    <Plano r={[1.45, 2.95]}><Tremor r={1.45}><Cheio src="el-janela" r={[1.45, 2.95]} from={0.2} pos="70% 50%" zoom={[1.15, 1.25]} a={0.3} /></Tremor><Cred t={CR_TV} /></Plano>
-    <Plano r={[-0.2, 2.95]} soco={false}><TituloVivo top={300} size={96} destaque="TOCOU" linhas={[[["NO", 0.0], ["MEIO", 0.24], ["DO", 0.44]], [["SEQUESTRO,", 0.56]], [["O", 1.48], ["TELEFONE", 1.6]], [["TOCOU", 2.12]]]} /></Plano>
-    <Plano r={[2.95, 4.65]}><Cheio src="el-predio" r={[2.95, 4.65]} from={1.6} zoom={[1.2, 1.3]} a={0.35} /><Cred t={CR_TVJ} />
-      <TituloVivo top={330} size={104} destaque="POLÍCIA" linhas={[[["E", 2.96], ["NÃO", 3.2], ["ERA", 3.44]], [["A", 3.63], ["POLÍCIA", 3.68]]]} /></Plano>
-    <Plano r={[4.65, 6.45]}><Tremor r={4.65}><Tela src="el-ligacao" r={[4.65, 6.45]} from={2.7} top={420} h={720} credito={CR_LIG} zoom={[1.0, 1.06]} /></Tremor>
-      <Titulo r={4.7} top={290} size={64}>ERA UM PROGRAMA DE TV</Titulo></Plano>
-    <Plano r={[6.45, 8.35]}><ParedeTV r={[6.45, 8.35]} /><AoVivo r={6.7} top={1190} left={380} /><Titulo r={6.5} top={250} size={64}>E FOI AO AR</Titulo></Plano>
-    <Plano r={[8.35, 12.15]}>
-      <FotoCheia src="el-netflix" r={[8.35, 12.15]} credito={CR_NF} pos="25% 55%" zoom={[1.0, 1.12]} a={0.45} />
-      <Rotulo r={8.4} texto="EM 2025, VIROU DOCUMENTÁRIO" top={330} size={44} cor={C.fita} />
-      <Titulo r={9.9} top={400} size={92}>NA NETFLIX</Titulo>
-      <Rotulo r={11.0} texto="“Caso Eloá: Refém ao Vivo”" top={1120} size={42} />
+    {/* ═══ GANCHO v2 (0–15,7 s): ÁUDIO REAL da apresentadora no quadro 0 → quem é → o sequestrador → a refém → Netflix ═══ */}
+    <Plano r={[-0.2, 2.45]} forte>
+      <Tela src="el-ligacao" r={[-0.2, 2.45]} from={2.6} top={610} h={700} credito={CR_LIG} zoom={[1.0, 1.05]} />
+      <AoVivo r={0} top={640} left={70} />
+      <Abertura />
     </Plano>
-    <Flash r={1.45} /><Flash r={2.95} /><Flash r={4.65} /><Flash r={8.35} />
+    <Plano r={[2.45, 5.45]}><ParedeTV r={[2.45, 5.45]} /><AoVivo r={2.5} top={1190} left={380} />
+      <TituloVivo top={270} size={54} destaque="TV" linhas={[[["UMA", 3.77], ["APRESENTADORA", 3.89], ["DE", 4.57], ["TV", 4.73]]]} /></Plano>
+    <Plano r={[5.45, 8.4]}>
+      <Tremor r={5.45}><Retrato src="c2-lindemberg" r={[5.45, 8.4]} credito="Reprodução · imprensa (Lindemberg Alves, 2012)" top={260} w={760} ar={1080 / 1082} pos="30% 30%" rot={1} /></Tremor>
+      <TituloVivo top={1040} size={64} destaque="SEQUESTRADOR" linhas={[[["AO", 5.53], ["VIVO,", 5.85], ["COM", 6.97], ["UM", 7.09]], [["SEQUESTRADOR", 7.21]]]} />
+    </Plano>
+    <Plano r={[8.4, 12.55]}>
+      <Cheio src="el-janela" r={[8.4, 12.55]} from={0.3} pos="70% 50%" zoom={[1.15, 1.3]} a={0.3} /><Cred t={CR_TV} />
+      <Rotulo r={8.45} texto="DO OUTRO LADO DA LINHA" top={300} size={44} cor={C.fita} />
+      <Faixa r={10.1} texto="UMA MENINA DE 15 ANOS" top={380} size={64} />
+      <Carimbo r={11.77} texto="REFÉM" x={540} y={1060} rot={-8} size={110} />
+    </Plano>
+    <Plano r={[12.55, 15.7]}>
+      <FotoCheia src="el-netflix" r={[12.55, 15.7]} credito={CR_NF} pos="20% 58%" zoom={[1.15, 1.3]} a={0.4} />
+      <Rotulo r={12.6} texto="ESSA HISTÓRIA VIROU DOCUMENTÁRIO" top={330} size={40} cor={C.fita} />
+      <Titulo r={14.8} top={400} size={92}>NA NETFLIX</Titulo>
+      <Rotulo r={13.6} texto="“Caso Eloá: Refém ao Vivo” (2025)" top={1120} size={40} />
+    </Plano>
+    <Flash r={2.45} /><Flash r={5.45} /><Flash r={8.4} /><Flash r={12.55} />
 
     {/* ═══ CONTEXTO ═══ */}
-    <Plano r={[12.15, 16.05]}>
-      <Tela src="el-janela2" r={[12.15, 16.05]} from={4.2} top={600} h={620} credito={CR_TVJ} zoom={[1.05, 1.15]} />
-      <Faixa r={12.2} texto="ISSO ACONTECEU DE VERDADE" top={280} size={52} />
-      <Titulo r={12.3} top={380} size={78}>SANTO ANDRÉ (SP)</Titulo>
-      <Rotulo r={14.1} texto="13 DE OUTUBRO DE 2008 · 13h30" top={490} size={40} cor={C.fita} />
+    <Plano r={[15.7, 19.62]}>
+      <Tela src="el-janela2" r={[15.72, 19.62]} from={4.2} top={600} h={620} credito={CR_TVJ} zoom={[1.05, 1.15]} />
+      <Faixa r={15.77} texto="ISSO ACONTECEU DE VERDADE" top={280} size={52} />
+      <Titulo r={15.87} top={380} size={78}>SANTO ANDRÉ (SP)</Titulo>
+      <Rotulo r={17.67} texto="13 DE OUTUBRO DE 2008 · 13h30" top={490} size={40} cor={C.fita} />
     </Plano>
-    <Plano r={[16.05, 21.05]}>
-      <Retrato src="c2-eloa" r={[16.05, 21.05]} credito={CR_FAM} top={300} w={940} ar={1080 / 718} pos="50% 40%" rot={-1} />
-      <Titulo r={16.1} top={960} size={80}>ELOÁ PIMENTEL</Titulo>
-      <Rotulo r={17.4} texto="15 ANOS · ESTUDANTE" top={1060} size={44} cor={C.fita} />
-      <Rotulo r={18.6} texto="fazia trabalho da escola com 3 colegas" top={1140} size={36} />
+    <Plano r={[19.62, 24.62]}>
+      <Retrato src="c2-eloa" r={[19.62, 24.62]} credito={CR_FAM} top={300} w={940} ar={1080 / 718} pos="50% 40%" rot={-1} />
+      <Titulo r={19.67} top={960} size={80}>ELOÁ PIMENTEL</Titulo>
+      <Rotulo r={20.97} texto="15 ANOS · ESTUDANTE" top={1060} size={44} cor={C.fita} />
+      <Rotulo r={22.17} texto="fazia trabalho da escola com 3 colegas" top={1140} size={36} />
     </Plano>
-    <Plano r={[21.05, 26.7]}>
-      <Retrato src="c2-lindemberg" r={[21.05, 26.7]} credito="Reprodução · imprensa (Lindemberg Alves, 2012)" top={260} w={800} ar={1080 / 1082} pos="30% 30%" rot={1} />
-      <Faixa r={21.6} texto="O EX-NAMORADO" top={1060} size={56} />
-      <Rotulo r={22.6} texto="LINDEMBERG ALVES · 22 ANOS" top={1160} size={40} />
-      <Carimbo r={25.1} texto="ARMADO" x={760} y={420} rot={-10} size={84} />
+    <Plano r={[24.62, 30.27]}>
+      <Retrato src="c2-lindemberg" r={[24.62, 30.27]} credito="Reprodução · imprensa (Lindemberg Alves, 2012)" top={260} w={800} ar={1080 / 1082} pos="30% 30%" rot={1} />
+      <Faixa r={25.17} texto="O EX-NAMORADO" top={1060} size={56} />
+      <Rotulo r={26.17} texto="LINDEMBERG ALVES · 22 ANOS" top={1160} size={40} />
+      <Carimbo r={28.67} texto="ARMADO" x={760} y={420} rot={-10} size={84} />
     </Plano>
-    <Plano r={[26.7, 31.2]}>
-      <Cheio src="el-janela" r={[26.7, 31.2]} from={0.5} pos="70% 50%" zoom={[1.1, 1.18]} a={0.78} />
-      <Rotulo r={26.75} texto="NO APARTAMENTO" top={330} size={46} cor={C.fita} />
-      <Refens r={26.8} solta={27.7} />
+    <Plano r={[30.27, 34.77]}>
+      <Cheio src="el-janela" r={[30.27, 34.77]} from={0.5} pos="70% 50%" zoom={[1.1, 1.18]} a={0.78} />
+      <Rotulo r={30.32} texto="NO APARTAMENTO" top={330} size={46} cor={C.fita} />
+      <Refens r={30.37} solta={31.27} />
     </Plano>
-    <Plano r={[31.2, 34.35]}>
-      <Tela src="el-janela2" r={[31.2, 34.35]} from={0.2} top={420} h={720} credito={CR_TVJ} zoom={[1.0, 1.1]} pb />
-      <AoVivo r={31.3} top={450} left={80} />
-      <Titulo r={31.6} top={250} size={70}>ELE ASSISTIA A TUDO</Titulo>
-      <Rotulo r={33.1} texto="pela TV, de dentro do apartamento" top={1160} size={38} />
+    <Plano r={[34.77, 37.92]}>
+      <Tela src="el-janela2" r={[34.77, 37.92]} from={0.2} top={420} h={720} credito={CR_TVJ} zoom={[1.0, 1.1]} pb />
+      <AoVivo r={34.87} top={450} left={80} />
+      <Titulo r={35.17} top={250} size={70}>ELE ASSISTIA A TUDO</Titulo>
+      <Rotulo r={36.67} texto="pela TV, de dentro do apartamento" top={1160} size={38} />
     </Plano>
-    <Plano r={[34.35, 38.6]}>
-      <Tremor r={34.4} forca={10}><Tela src="el-ligacao" r={[34.35, 38.6]} from={3.0} top={480} h={720} credito={CR_LIG} zoom={[1.0, 1.08]} /></Tremor>
-      <Titulo r={34.45} top={260} size={70}>UMA APRESENTADORA</Titulo>
-      <Rotulo r={35.7} texto="conseguiu falar com ele" top={350} size={44} cor={C.fita} />
-      <Carimbo r={37.25} texto="AO VIVO" x={540} y={830} rot={-8} size={110} />
+    <Plano r={[37.92, 42.17]}>
+      <Tremor r={37.97} forca={10}><Tela src="el-ligacao" r={[37.92, 42.17]} from={3.0} top={480} h={720} credito={CR_LIG} zoom={[1.0, 1.08]} /></Tremor>
+      <Titulo r={38.02} top={260} size={70}>UMA APRESENTADORA</Titulo>
+      <Rotulo r={39.27} texto="conseguiu falar com ele" top={350} size={44} cor={C.fita} />
+      <Carimbo r={40.82} texto="AO VIVO" x={540} y={830} rot={-8} size={110} />
     </Plano>
-    <Flash r={37.25} />
+    <Flash r={40.82} />
 
-    {/* ═══ ÁUDIO REAL (38,7–47,4 s) ═══ */}
-    <Plano r={[38.6, 47.75]} soco={false}><AudioRealCena /></Plano>
+    {/* ═══ ÁUDIO REAL: a voz do Lindemberg (42,3–48,3 s) ═══ */}
+    <Plano r={[42.17, 48.68]} soco={false}><AudioRealCena /></Plano>
 
     {/* ═══ OS ERROS ═══ */}
-    <Plano r={[47.75, 52.4]}>
-      <Cheio src="el-predio" r={[47.75, 52.4]} from={0} zoom={[1.1, 1.15]} a={0.82} />
-      <Linha r={47.8} ocupa={51.5} />
-      <Carimbo r={51.5} texto="ERRO Nº 1" x={280} y={680} rot={-10} size={64} />
+    <Plano r={[48.68, 53.33]}>
+      <Cheio src="el-predio" r={[48.68, 53.33]} from={0} zoom={[1.1, 1.15]} a={0.82} />
+      <Linha r={48.73} ocupa={52.43} />
+      <Carimbo r={52.43} texto="ERRO Nº 1" x={280} y={680} rot={-10} size={64} />
     </Plano>
-    <Plano r={[52.4, 57.25]}>
-      <Cheio src="el-predio" r={[52.4, 57.25]} from={1.5} zoom={[1.15, 1.2]} a={0.75} />
+    <Plano r={[53.33, 58.18]}>
+      <Cheio src="el-predio" r={[53.33, 58.18]} from={1.5} zoom={[1.15, 1.2]} a={0.75} />
       <div style={{ position: "absolute", left: 80, right: 80, top: 360, padding: "44px 50px", background: C.papel, transform: "rotate(-1deg)", boxShadow: "0 30px 80px rgba(0,0,0,0.8)" }}>
         <div style={{ fontFamily: COURIER, fontWeight: 700, fontSize: 30, letterSpacing: "0.14em", color: C.tinta, opacity: 0.75 }}>SEGUNDO UM PROMOTOR DO CASO</div>
         <div style={{ height: 3, background: C.tinta, opacity: 0.5, margin: "16px 0 26px" }} />
         <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 700, fontSize: 64, lineHeight: 1.18, color: C.tinta }}>a ligação atrapalhou um acordo de rendição.</div>
       </div>
-      <Rotulo r={54.4} texto="o promotor não citou nomes" top={1000} size={34} />
+      <Rotulo r={55.33} texto="o promotor não citou nomes" top={1000} size={34} />
     </Plano>
-    <Plano r={[57.25, 66.8]}>
-      <Cheio src="el-janela2" r={[57.25, 66.8]} from={0.0} zoom={[1.1, 1.2]} a={0.8} />
-      <Carimbo r={57.3} texto="ERRO Nº 2" x={540} y={300} rot={-6} size={84} />
-      <Semana r={57.6} marcas={[{ r: 59.0, dia: 1, txt: "Nayara é libertada" }, { r: 61.6, dia: 3, txt: "a polícia deixa ela voltar" }, { r: 65.5, dia: 3, txt: "refém de novo" }]} />
+    <Plano r={[58.18, 67.73]}>
+      <Cheio src="el-janela2" r={[58.18, 67.73]} from={0.0} zoom={[1.1, 1.2]} a={0.8} />
+      <Carimbo r={58.23} texto="ERRO Nº 2" x={540} y={300} rot={-6} size={84} />
+      <Semana r={58.53} marcas={[{ r: 59.93, dia: 1, txt: "Nayara é libertada" }, { r: 62.53, dia: 3, txt: "a polícia deixa ela voltar" }, { r: 66.43, dia: 3, txt: "refém de novo" }]} />
     </Plano>
-    <Flash r={57.3} />
-    <Plano r={[66.8, 70.95]}>
-      <Tela src="el-janela2" r={[66.8, 70.95]} from={6.5} top={560} h={640} credito={CR_TVJ} zoom={[1.05, 1.2]} pb />
-      <Contador r={67.0} ate={68.5} valor={100} prefixo="+" sufixo=" HORAS" top={300} size={130} cor={C.osso} />
-      <Rotulo r={68.9} texto="a polícia disse ter ouvido um tiro" top={460} size={40} cor={C.fita} />
+    <Flash r={58.23} />
+    <Plano r={[67.73, 71.88]}>
+      <Tela src="el-janela2" r={[67.73, 71.88]} from={6.5} top={560} h={640} credito={CR_TVJ} zoom={[1.05, 1.2]} pb />
+      <Contador r={67.93} ate={69.43} valor={100} prefixo="+" sufixo=" HORAS" top={300} size={130} cor={C.osso} />
+      <Rotulo r={69.83} texto="a polícia disse ter ouvido um tiro" top={460} size={40} cor={C.fita} />
     </Plano>
-    <Plano r={[70.95, 72.65]}><Tremor r={71.0} forca={22}><Tela src="el-escada" r={[70.95, 72.65]} from={0.2} top={420} h={760} credito={CR_TV} zoom={[1.05, 1.15]} /></Tremor>
-      <Titulo r={71.0} top={250} size={84}>A PORTA EXPLODE</Titulo></Plano>
-    <Flash r={71.0} />
-    <Plano r={[72.65, 74.1]}><Tela src="el-prisao" r={[72.65, 74.1]} from={0.1} top={420} h={760} credito={CR_TV} zoom={[1.05, 1.12]} />
-      <Titulo r={72.7} top={250} size={84}>LINDEMBERG ATIROU</Titulo></Plano>
-    <Plano r={[74.1, 77.15]}>
-      <Cheio src="el-predio" r={[74.1, 77.15]} from={2.0} zoom={[1.15, 1.25]} a={0.7} />
-      <Titulo r={74.15} top={420} size={80}>NAYARA FOI FERIDA</Titulo>
-      <Faixa r={76.0} texto="E SOBREVIVEU" top={540} size={64} />
+    <Plano r={[71.88, 73.58]}><Tremor r={71.93} forca={22}><Tela src="el-escada" r={[71.88, 73.58]} from={0.2} top={420} h={760} credito={CR_TV} zoom={[1.05, 1.15]} /></Tremor>
+      <Titulo r={71.93} top={250} size={84}>A PORTA EXPLODE</Titulo></Plano>
+    <Flash r={71.93} />
+    <Plano r={[73.58, 75.03]}><Tela src="el-prisao" r={[73.58, 75.03]} from={0.1} top={420} h={760} credito={CR_TV} zoom={[1.05, 1.12]} />
+      <Titulo r={73.63} top={250} size={84}>LINDEMBERG ATIROU</Titulo></Plano>
+    <Plano r={[75.03, 78.08]}>
+      <Cheio src="el-predio" r={[75.03, 78.08]} from={2.0} zoom={[1.15, 1.25]} a={0.7} />
+      <Titulo r={75.08} top={420} size={80}>NAYARA FOI FERIDA</Titulo>
+      <Faixa r={76.93} texto="E SOBREVIVEU" top={540} size={64} />
     </Plano>
-    <Plano r={[77.15, 83.05]}>
-      <Retrato src="c2-eloa" r={[77.15, 83.05]} credito={CR_FAM} top={300} w={940} ar={1080 / 718} pos="50% 40%" pb={(t) => interpolate(t, [77.6, 79.5], [0, 0.85], clamp)} />
-      <Titulo r={77.25} top={960} size={84}>ELOÁ, NÃO.</Titulo>
-      <Rotulo r={78.5} texto="ELA TINHA 15 ANOS" top={1060} size={44} cor={C.fita} />
-      <Rotulo r={80.5} texto="a família doou os órgãos dela" top={1140} size={38} />
+    <Plano r={[78.08, 81.65]}>
+      <Retrato src="c2-eloa" r={[78.08, 81.65]} credito={CR_FAM} top={300} w={940} ar={1080 / 718} pos="50% 40%" pb={(t) => interpolate(t, [78.53, 80.43], [0, 0.85], clamp)} />
+      <Titulo r={78.18} top={960} size={84}>ELOÁ, NÃO.</Titulo>
+      <Rotulo r={79.43} texto="ELA TINHA 15 ANOS" top={1060} size={44} cor={C.fita} />
     </Plano>
-    <Plano r={[83.05, 88.5]}>
-      <FotoCheia src="el-juri" r={[83.05, 88.5]} credito={CR_TVJ} zoom={[1.15, 1.3]} a={0.5} />
-      <Rotulo r={83.1} texto="LINDEMBERG FOI CONDENADO A" top={300} size={42} cor={C.fita} />
-      <Pena r={84.7} cai={86.4} />
-      <Rotulo r={87.5} texto="júri em 2012 · pena reduzida depois pelo TJ-SP" top={1080} size={34} />
+    <Plano r={[81.65, 87.1]}>
+      <FotoCheia src="el-juri" r={[81.65, 87.1]} credito={CR_TVJ} zoom={[1.15, 1.3]} a={0.5} />
+      <Rotulo r={81.7} texto="LINDEMBERG FOI CONDENADO A" top={300} size={42} cor={C.fita} />
+      <Pena r={83.3} cai={85} />
+      <Rotulo r={86.1} texto="júri em 2012 · pena reduzida depois pelo TJ-SP" top={1080} size={34} />
     </Plano>
-    <Plano r={[88.5, 92.0]}>
-      <FotoCheia src="el-netflix" r={[88.5, 92.0]} credito={CR_NF} pos="20% 55%" zoom={[1.2, 1.3]} a={0.55} />
+    <Plano r={[87.1, 90.6]}>
+      <FotoCheia src="el-netflix" r={[87.1, 90.6]} credito={CR_NF} pos="20% 55%" zoom={[1.2, 1.3]} a={0.55} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 560, textAlign: "center", fontFamily: ELITE, fontSize: 52, color: C.osso, textShadow: SOMBRA }}>em memória de Eloá Pimentel</div>
     </Plano>
   </Reel>
