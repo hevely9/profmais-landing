@@ -73,7 +73,7 @@ export const Buffalo: React.FC = () => (
       <Titulo r={1.8} top={370} size={92}>MAIS ASSUSTADORES DO CINEMA</Titulo>
     </Plano>
     <Plano r={[3.8, 8.2]}>
-      <FotoCheia src="bb-poco" r={[3.8, 8.2]} credito={CR.filme} zoom={[1.2, 1.3]} a={0.75} pb={0.8} />
+      <FotoCheia src="bb-cartaz" r={[3.8, 8.2]} credito={CR.filme} zoom={[1.3, 1.4]} a={0.8} pb={1} />
       <Mosaico r={4.8} fotos={TRES} />
       <Rotulo r={3.8} texto="FOI MONTADO COM PEDAÇOS DE" top={190} size={44} cor={C.fita} />
       <Titulo r={5.6} top={620} size={96}>CRIMINOSOS</Titulo>
@@ -83,7 +83,7 @@ export const Buffalo: React.FC = () => (
     <Plano r={[8.2, 12.2]}>
       <FotoCheia src="bb-cartaz" r={[8.2, 12.2]} credito={CR.filme} pos="50% 50%" zoom={[1.0, 1.12]} a={0.2} />
       <Rotulo r={8.3} texto="O SILÊNCIO DOS INOCENTES" top={260} size={54} cor={C.fita} />
-      <Pop r={10.3} style={{ left: 400, top: 1060 }}><Chip texto="1991" fundo={C.fita} size={80} /></Pop>
+      <Pop r={10.3} style={{ left: 400, top: 340 }}><Chip texto="1991" fundo={C.fita} size={80} /></Pop>
     </Plano>
     <Plano r={[12.2, 16.3]}>
       <Largo src="bb-oscar" r={[12.2, 16.3]} credito={CR.oscar} ar={1280 / 720} top={620} />
@@ -106,7 +106,7 @@ export const Buffalo: React.FC = () => (
       <Faixa r={22.8} texto="QUE SEQUESTRA MULHERES" top={560} size={60} />
     </Plano>
     <Plano r={[24.1, 28.6]}>
-      <FotoCheia src="bb-poco" r={[24.1, 28.6]} credito={CR.filme} pos="50% 50%" zoom={[1.1, 1.25]} a={0.55} />
+      <FotoCheia src="bb-clarice2" r={[24.1, 28.6]} credito={CR.filme} pos="50% 35%" zoom={[1.2, 1.3]} a={0.55} pb={0.5} />
       <Rotulo r={24.2} texto="MANTÉM ELAS PRESAS" top={280} size={50} cor={C.fita} />
       <Titulo r={25.3} top={350} size={110}>NUM POÇO</Titulo>
       <Faixa r={26.3} texto="E QUER USAR A PELE DELAS" top={540} size={56} />
@@ -137,7 +137,7 @@ export const Buffalo: React.FC = () => (
     </Plano>
     <Flash r={37.5} />
     <Plano r={[39.5, 43.0]}>
-      <Largo src="bb-estrada" r={[39.5, 43.0]} credito={CR.plain} ar={1280 / 720} top={620} pos="70% 50%" />
+      <Retrato src="bb-estrada" r={[39.5, 43.0]} credito={CR.plain} ar={520 / 720} top={540} w={540} />
       <Titulo r={39.6} top={260} size={104}>PLAINFIELD</Titulo>
       <Rotulo r={40.8} texto="CIDADEZINHA RURAL DO WISCONSIN" top={420} size={44} cor={C.fita} />
     </Plano>
@@ -169,13 +169,13 @@ export const Buffalo: React.FC = () => (
       <Titulo r={60.7} top={360} size={90}>QUE CHOCOU OS EUA</Titulo>
     </Plano>
     <Plano r={[62.4, 67.3]}>
-      <Largo src="bb-cemiterio" r={[62.4, 67.3]} credito={CR.plain} ar={1280 / 720} top={640} pos="80% 50%" noite pb={0.6} />
+      <Retrato src="bb-cemiterio" r={[62.4, 67.3]} credito={CR.plain} ar={420 / 600} top={620} w={460} pb={() => 0.7} rot={2} />
       <Rotulo r={62.5} texto="DURANTE ANOS, ELE TIROU" top={240} size={48} cor={C.fita} />
       <Titulo r={64.6} top={310} size={86}>CORPOS DE TÚMULOS</Titulo>
       <Rotulo r={65.9} texto="DO CEMITÉRIO LOCAL" top={530} size={46} />
     </Plano>
     <Plano r={[67.3, 71.7]}>
-      <FotoCheia src="bb-livro-gein" r={[67.3, 71.7]} credito={CR.livro} pos="75% 50%" zoom={[1.2, 1.3]} a={0.75} pb={1} />
+      <FotoCheia src="bb-livro-gein" r={[67.3, 71.7]} credito={CR.livro} pos="75% 50%" zoom={[1.2, 1.3]} a={0.85} pb={1} />
       <Rotulo r={67.4} texto="E COM ELES, FAZIA" top={280} size={52} cor={C.fita} />
       <Provas itens={GEIN} top={370} />
     </Plano>
@@ -278,19 +278,19 @@ export const Buffalo: React.FC = () => (
     </Plano>
     <Flash r={132.4} />
     <Plano r={[134.8, 140.1]}>
-      <Largo src="bb-heidnik-casa" r={[134.8, 140.1]} credito={CR.heidC} ar={640 / 430} top={560} pb={0.5} />
+      <Retrato src="bb-heidnik-casa" r={[134.8, 140.1]} credito={CR.heidC} ar={440 / 400} top={540} w={760} pb={() => 1} rot={-1} />
       <Titulo r={134.9} top={250} size={100}>FILADÉLFIA</Titulo>
       <Rotulo r={135.9} texto="ENTRE 1986 E 1987" top={400} size={52} cor={C.fita} />
     </Plano>
     <Plano r={[140.1, 146.1]}>
-      <FotoCheia src="bb-heidnik-91" r={[140.1, 146.1]} credito={CR.heid} pos="50% 40%" zoom={[1.05, 1.2]} a={0.6} />
+      <Largo src="bb-heidnik-91" r={[140.1, 146.1]} credito={CR.heid} ar={1.9} top={760} pos="40% 40%" />
       <Rotulo r={140.2} texto="ELE SEQUESTROU" top={260} size={52} cor={C.fita} />
       <Contador r={141.0} ate={141.5} valor={6} sufixo=" MULHERES" top={330} size={120} />
       <Faixa r={142.3} texto="PRESAS NUM BURACO" top={540} size={66} />
       <Rotulo r={144.4} texto="QUE ELE CAVOU NO PORÃO DE CASA" top={660} size={44} />
     </Plano>
     <Plano r={[146.1, 147.8]}>
-      <FotoCheia src="bb-poco" r={[146.1, 147.8]} credito={CR.filme} zoom={[1.3, 1.4]} a={0.7} pb={1} />
+      <FotoCheia src="bb-heidnik-ficha" r={[146.1, 147.8]} credito={CR.heid} pos="50% 40%" zoom={[1.3, 1.4]} a={0.7} pb={1} />
       <Selo r={146.2} texto="DUAS MORRERAM ALI" y={560} rot={-5} size={90} />
     </Plano>
     <Plano r={[147.8, 153.4]}>
@@ -300,7 +300,7 @@ export const Buffalo: React.FC = () => (
       <Faixa r={151.5} texto="FUGIU E CHAMOU A POLÍCIA" top={640} size={56} />
     </Plano>
     <Plano r={[153.4, 155.6]}>
-      <FotoCheia src="bb-poco" r={[153.4, 155.6]} credito={CR.filme} zoom={[1.05, 1.15]} a={0.5} />
+      <FotoCheia src="bb-bill2" r={[153.4, 155.6]} credito={CR.filme} pos="50% 35%" zoom={[1.2, 1.3]} a={0.55} />
       <Rotulo r={153.5} texto="DAÍ NASCEU" top={290} size={52} cor={C.fita} />
       <Titulo r={154.3} top={360} size={86}>O POÇO DO BUFFALO BILL</Titulo>
     </Plano>
@@ -354,7 +354,7 @@ export const Buffalo: React.FC = () => (
       <Selo r={194.8} texto="NÃO TIVERAM ESSA CHANCE" y={720} rot={-5} size={70} />
     </Plano>
     <Plano r={[196.8, 200.0]}>
-      <FotoCheia src="bb-cartaz" r={[196.8, 200.0]} credito={CR.filme} zoom={[1.15, 1.05]} a={0.6} />
+      <FotoCheia src="bb-cartaz" r={[196.8, 200.0]} credito={CR.filme} zoom={[1.15, 1.05]} a={0.8} />
       <Titulo r={196.8} top={360} size={80}>O VERDADEIRO BUFFALO BILL</Titulo>
       <Faixa r={196.9} texto="PRÓXIMO CASO NO PERFIL" top={700} size={54} />
       <Rotulo r={198.8} texto="SEGUE O ÁLIBI" top={820} size={58} />
