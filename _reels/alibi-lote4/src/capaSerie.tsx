@@ -48,7 +48,7 @@ export const CapaCoringa: React.FC<{ parte?: string; coringa: string; img: strin
       </div>)}
     </div>
     <div style={{ position: "absolute", left: 0, right: 0, top: seloTop, display: "flex", justifyContent: "center", gap: 16 }}>
-      <div style={{ padding: "8px 18px", border: `3px solid ${C.osso}`, fontFamily: COURIER, fontWeight: 700, fontSize: 30, color: C.osso, letterSpacing: "0.1em", background: "rgba(10,10,11,0.75)" }}>ÁLIBI · CASO {caso}</div>
+      <div style={{ padding: "8px 18px", border: `3px solid ${C.osso}`, fontFamily: COURIER, fontWeight: 700, fontSize: 30, color: C.osso, letterSpacing: "0.1em", background: "rgba(10,10,11,0.75)" }}>{caso ? `ÁLIBI · CASO ${caso}` : "ÁLIBI"}</div>
       {parte && <div style={{ padding: "8px 18px", background: C.lacre, fontFamily: MONT, fontWeight: 800, fontSize: 34, color: C.osso }}>{parte}</div>}
     </div>
   </AbsoluteFill>
