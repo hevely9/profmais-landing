@@ -3,31 +3,34 @@ import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile,
 import { C, SANS, SERIF } from "../kit";
 
 // UGC-IA C1 "Vocês dariam conta?" (Caso 002 Linha 404). Elenco IA (ElevenLabs/Kling) + vídeo real da mesa + tela real do site.
-// Voz: Fernando Nowvaro (eleven_flash_v2_5). Duas versões de gancho: A (pergunta) e B (42 embarcaram).
+// Voz: Viviane (biblioteca ElevenLabs, eleven_multilingual_v2, configuração padrão, sem mexer no tom).
+// Dois arquivos: viv_gancho.mp3 (gancho A) e viv_corpo.mp3 (gancho B + corpo). Duas versões: A (pergunta) e B (42 embarcaram).
 export const U1_FPS = 30;
 const s = (x: number) => Math.round(x * U1_FPS);
 
-// palavras da narração (tempo do arquivo c1_voz.mp3, ElevenLabs)
-const W: [string, number][] = [
-  ["E", 0], ["se", 0.139], ["você", 0.255], ["e", 0.72], ["seus", 0.801], ["amigos", 1.01], ["tivessem", 1.37], ["que", 1.753], ["resolver", 1.858], ["um", 2.264], ["*assassinato*", 2.357], ["hoje", 3.007], ["à", 3.332], ["noite?", 3.46], ["cês", 4.319], ["dariam", 4.574], ["*conta?*", 4.876],
-  ["quarenta", 5.816], ["e", 6.211], ["dois", 6.281], ["embarcaram.", 6.757], ["um", 7.744], ["não", 8.127], ["*acordou.*", 8.347],
-  ["esse", 9.334], ["é", 9.555], ["o", 9.636], ["caso", 9.682], ["da", 9.961], ["*linha*", 10.089], ["*404.*", 10.402], ["um", 11.981], ["passageiro", 12.144], ["morto", 12.655], ["na", 12.991], ["poltrona", 13.096], ["*doze.*", 13.525],
-  ["aqui", 14.21], ["ninguém", 14.477], ["assiste.", 14.756], ["todo", 15.545], ["mundo", 15.824], ["*investiga.*", 16.184],
-  ["*boletim,*", 17.38], ["*laudo,*", 18.39], ["*telemetria*", 19.168], ["do", 19.713], ["ônibus…", 19.841], ["e", 20.793], ["*seis*", 20.944], ["suspeitos.", 21.153], ["cada", 22.163], ["um", 22.488], ["com", 22.813], ["um", 23.15], ["*álibi.*", 23.417],
-  ["e", 24.531], ["você", 24.891], ["ouve", 25.24], ["o", 25.402], ["*depoimento*", 25.46], ["deles.", 25.901], ["*acertou?*", 26.714], ["libera", 27.945], ["a", 28.421], ["*próxima*", 28.49], ["parte.", 28.862],
-  ["são", 29.872], ["*três*", 30.151], ["casos.", 30.499], ["acesso", 31.404], ["na", 31.915], ["*hora,*", 32.02], ["e", 32.589], ["dá", 32.716], ["pra", 32.832], ["*imprimir*", 32.949], ["em", 33.668], ["casa.", 33.866], ["você", 34.504], ["*resolveria?*", 34.783],
+// palavras do gancho A (tempo do arquivo viv_gancho.mp3)
+const WG: [string, number][] = [
+  ["E", 0], ["se", 0.186], ["você", 0.325], ["e", 0.755], ["seus", 0.813], ["amigos", 1.068], ["tivessem", 1.556], ["que", 2.101], ["resolver", 2.241], ["um", 2.717], ["*assassinato*", 2.844], ["hoje", 3.657], ["à", 3.913], ["noite?", 3.994], ["vocês", 4.516], ["dariam", 4.911], ["*conta?*", 5.341],
 ];
-const FIM_VOZ = 35.6;
+// palavras de viv_corpo.mp3 (gancho B até 3.87; corpo a partir de 4.0)
+const WC: [string, number][] = [
+  ["quarenta", 0], ["e", 0.557], ["dois", 0.627], ["passageiros", 0.871], ["embarcaram.", 1.567], ["um", 2.74], ["não", 2.972], ["*acordou.*", 3.181],
+  ["esse", 4.11], ["é", 4.447], ["o", 4.528], ["caso", 4.586], ["da", 4.969], ["*linha*", 5.155], ["*404.*", 5.457], ["um", 7.036], ["passageiro", 7.21], ["morto", 7.825], ["na", 8.22], ["poltrona", 8.371], ["*doze.*", 8.905],
+  ["aqui", 9.427], ["ninguém", 9.764], ["só", 10.136], ["assiste,", 10.298], ["todo", 10.832], ["mundo", 11.169], ["*investiga.*", 11.424],
+  ["*boletim,*", 12.457], ["*laudo,*", 13.375], ["*telemetria*", 13.897], ["do", 14.594], ["ônibus", 14.756], ["e", 15.314], ["*seis*", 15.465], ["suspeitos.", 15.72], ["cada", 16.579], ["um", 17.009], ["com", 17.125], ["um", 17.311], ["*álibi.*", 17.485],
+  ["quem", 17.938], ["tá", 18.17], ["*mentindo?*", 18.321], ["*acertou?*", 18.913], ["libera", 19.761], ["a", 20.167], ["*próxima*", 20.237], ["parte.", 20.701],
+  ["são", 21.131], ["*três*", 21.374], ["casos,", 21.699], ["acesso", 22.245], ["na", 22.768], ["*hora,*", 22.919], ["e", 23.255], ["dá", 23.383], ["pra", 23.545], ["*imprimir*", 23.685], ["em", 24.068], ["casa.", 24.172],
+  ["o", 24.857], ["*link*", 25.02], ["tá", 25.38], ["aqui", 25.508], ["embaixo.", 25.751],
+];
+const FIM_VOZ = 26.61;
+const FIM_GANCHO_A = 6.04;
 
 type Versao = { hook: "A" | "B" };
-// mapeamento tempo-da-voz -> tempo-do-vídeo
-const gancho = { A: { de: 0, ate: 5.45, em: 0 }, B: { de: 5.72, ate: 9.05, em: 0.05 } };
-const CORPO = 9.25;
-const inicioCorpo = (h: "A" | "B") => (h === "A" ? 5.55 : 3.45);
+const CORPO = 4.0; // início do corpo em viv_corpo.mp3
+const inicioCorpo = (h: "A" | "B") => (h === "A" ? 6.15 : 0.05 + CORPO); // B toca o arquivo corrido
 const total = (h: "A" | "B") => inicioCorpo(h) + (FIM_VOZ - CORPO) + 1.9;
 export const U1_TOTAL_A = s(total("A"));
 export const U1_TOTAL_B = s(total("B"));
-const vt = (h: "A" | "B", a: number) => (a < CORPO ? a - gancho[h].de + gancho[h].em : a - CORPO + inicioCorpo(h));
 
 // ---------- planos ----------
 const QUENTE = "sepia(0.18) saturate(1.08) brightness(0.9) contrast(1.05)"; // aquece o insert real (luz de dia) pra casar com a noite
@@ -47,37 +50,37 @@ const Clip: React.FC<{ src: string; from: number; esc?: number; ox?: number; oy?
 const MESA = "ads/mesa.mp4", TELA = "ads/tela.mp4";
 const AB = "ugc/v_abrindo.mp4", CEL = "ugc/v_celular.mp4", COM = "ugc/v_comemora.mp4", FIC = "ugc/v_ficha.mp4", MAO = "ugc/v_maocabeca.mp4", BT = "ugc/v_bruno.mp4";
 
-// cenas do corpo em tempo-da-voz
+// cenas do corpo em tempo-da-voz (viv_corpo.mp3)
 const CORPO_CENAS: [number, number, React.ReactNode][] = [
-  [9.25, 11.9, <Clip src={MESA} from={0.2} esc={1.3} ox={450} oy={700} real push={0.03} />],
-  [11.9, 14.15, <Clip src={MESA} from={7.0} vel={0.5} esc={2.1} ox={600} oy={250} real />],
-  [14.15, 15.45, <Clip src={AB} from={2.6} esc={1.22} ox={540} oy={1090} />],
-  [15.45, 17.25, <Clip src={FIC} from={0.3} />],
-  [17.25, 20.65, <Clip src={MESA} from={2.2} vel={0.9} esc={1.35} ox={300} oy={1000} real blur={2.2} />],
-  [20.65, 22.1, <Clip src={MESA} from={0.0} vel={0.7} esc={1.8} ox={1000} oy={120} real />],
-  [22.1, 24.4, <Clip src={BT} from={1.5} esc={1.25} ox={540} oy={380} />],
-  [24.4, 25.45, <Clip src={TELA} from={0.2} esc={1.7} ox={380} oy={640} real />],
-  [25.45, 26.6, <Clip src={CEL} from={1.6} esc={1.22} ox={540} oy={1090} />],
-  [26.6, 27.9, <Clip src={TELA} from={5.2} esc={1.5} ox={420} oy={1250} real blur={2.5} />],
-  [27.9, 29.85, <Clip src={COM} from={0.6} esc={1.22} ox={540} oy={1090} />],
-  [29.85, 32.4, <Clip src={MESA} from={3.0} vel={0.6} esc={1.15} ox={540} oy={900} real blur={3} />],
-  [32.4, FIM_VOZ + 1.9, <Clip src={MAO} from={1.9} vel={0.8} blur={4} />],
+  [4.0, 6.95, <Clip src={MESA} from={0.2} esc={1.3} ox={450} oy={700} real push={0.03} />],
+  [6.95, 9.38, <Clip src={MESA} from={7.0} vel={0.5} esc={2.1} ox={600} oy={250} real />],
+  [9.38, 10.8, <Clip src={AB} from={2.6} esc={1.22} ox={540} oy={1090} />],
+  [10.8, 12.4, <Clip src={FIC} from={0.3} />],
+  [12.4, 15.27, <Clip src={MESA} from={2.2} vel={0.9} esc={1.35} ox={300} oy={1000} real blur={2.2} />],
+  [15.27, 16.5, <Clip src={MESA} from={0.0} vel={0.7} esc={1.8} ox={1000} oy={120} real />],
+  [16.5, 17.9, <Clip src={BT} from={1.5} esc={1.25} ox={540} oy={380} />],
+  [17.9, 18.88, <Clip src={CEL} from={1.6} esc={1.22} ox={540} oy={1090} />],
+  [18.88, 19.9, <Clip src={TELA} from={5.2} esc={1.5} ox={420} oy={1250} real blur={2.5} />],
+  [19.9, 21.1, <Clip src={COM} from={0.6} esc={1.22} ox={540} oy={1090} />],
+  [21.1, 23.6, <Clip src={MESA} from={3.0} vel={0.6} esc={1.15} ox={540} oy={900} real blur={3} />],
+  [23.6, FIM_VOZ + 1.9, <Clip src={MAO} from={1.9} vel={0.8} blur={4} />],
 ];
+// ganchos em tempo-do-vídeo
 const GANCHO_A: [number, number, React.ReactNode][] = [
-  [0, 1.6, <Clip src={AB} from={0} esc={1.22} ox={540} oy={1090} />],
-  [1.6, 3.1, <Clip src={MESA} from={0.0} esc={1.2} ox={250} oy={700} real push={0.04} />],
-  [3.1, 5.55, <Clip src={MAO} from={0} />],
+  [0, 1.5, <Clip src={AB} from={0} esc={1.22} ox={540} oy={1090} />],
+  [1.5, 3.6, <Clip src={MESA} from={0.0} esc={1.2} ox={250} oy={700} real push={0.04} />],
+  [3.6, 6.15, <Clip src={MAO} from={0} />],
 ];
 const GANCHO_B: [number, number, React.ReactNode][] = [
-  [0, 1.95, <Clip src={MESA} from={0.0} esc={1.55} ox={260} oy={820} real push={0.07} />],
-  [1.95, 3.45, <Clip src={CEL} from={0.4} esc={1.22} ox={540} oy={1090} />],
+  [0, 2.75, <Clip src={MESA} from={0.0} esc={1.55} ox={260} oy={820} real push={0.07} />],
+  [2.75, 4.05, <Clip src={CEL} from={0.4} esc={1.22} ox={540} oy={1090} />],
 ];
 
 // ---------- textos ----------
 const chips: [number, number, string, number][] = [ // [início voz, fim voz, texto, y]
-  [12.5, 14.15, "poltrona 12", 300],
-  [17.38, 20.65, "boletim", 260], [18.39, 20.65, "laudo", 350], [19.17, 20.65, "telemetria do ônibus", 440],
-  [20.9, 22.6, "6 suspeitos", 300],
+  [7.83, 9.38, "poltrona 12", 300],
+  [12.46, 15.27, "boletim", 260], [13.38, 15.27, "laudo", 350], [13.9, 15.27, "telemetria do ônibus", 440],
+  [15.47, 17.0, "6 suspeitos", 300],
 ];
 const Chip: React.FC<{ t: number; de: number; txt: string; y: number }> = ({ t, de, txt, y }) => {
   const k = interpolate(t, [de, de + 0.14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(2)) });
@@ -86,28 +89,20 @@ const Chip: React.FC<{ t: number; de: number; txt: string; y: number }> = ({ t, 
   </div>;
 };
 const Confirmado: React.FC<{ t: number }> = ({ t }) => {
-  const k = interpolate(t, [27.3, 27.45], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  if (t < 27.3 || t >= 28.85) return null;
+  const k = interpolate(t, [19.05, 19.2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (t < 19.05 || t >= 20.6) return null;
   return <div style={{ position: "absolute", left: 0, right: 0, top: 560, display: "flex", justifyContent: "center", opacity: k }}>
     <div style={{ transform: `rotate(-6deg) scale(${1.6 - 0.6 * k})`, border: "8px solid #1f9d55", color: "#1f9d55", background: "rgba(255,255,255,0.88)", fontFamily: SANS, fontWeight: 900, fontSize: 84, letterSpacing: "0.06em", padding: "10px 34px", borderRadius: 12 }}>CONFIRMADO ✓</div>
   </div>;
 };
-const Onda: React.FC<{ t: number }> = ({ t }) => { // forma de onda sobre a tela real enquanto "toca" o áudio
-  if (t < 24.4 || t >= 25.45) return null;
-  const f = Math.round(t * U1_FPS);
-  return <div style={{ position: "absolute", left: 140, right: 140, top: 820, height: 120, display: "flex", alignItems: "center", gap: 8, justifyContent: "center", background: "rgba(10,10,11,0.72)", borderRadius: 60 }}>
-    <span style={{ color: "#fff", fontSize: 54, marginRight: 14 }}>▶</span>
-    {Array.from({ length: 22 }, (_, i) => <div key={i} style={{ width: 12, borderRadius: 6, background: "#fff", height: 18 + 62 * Math.abs(Math.sin(f / 3 + i * 1.7) * Math.sin(i * 0.9 + f / 7)) }} />)}
-  </div>;
-};
 const Cartao: React.FC<{ t: number }> = ({ t }) => {
-  if (t < 29.85) return null;
-  const k = interpolate(t, [29.85, 30.1], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const k2 = interpolate(t, [34.4, 34.65], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (t < 21.1) return null;
+  const k = interpolate(t, [21.1, 21.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const k2 = interpolate(t, [24.86, 25.1], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const tem = (a: number) => (t >= a ? 1 : 0);
   return <div style={{ position: "absolute", left: 60, width: 820, top: 640, display: "flex", flexDirection: "column", alignItems: "center", gap: 22, opacity: k }}>
     <div style={{ background: "#fff", color: "#111", fontFamily: SANS, fontWeight: 800, fontSize: 60, padding: "16px 30px", borderRadius: 18, textAlign: "center", lineHeight: 1.15, boxShadow: "0 10px 30px rgba(0,0,0,0.4)" }}>
-      3 casos · R$ 24,99<br /><span style={{ fontSize: 46, color: C.lacre, opacity: tem(31.4) }}>acesso na hora</span>
+      3 casos · R$ 24,99<br /><span style={{ fontSize: 46, color: C.lacre, opacity: tem(22.25) }}>acesso na hora</span>
     </div>
     <div style={{ opacity: k2, fontFamily: SANS, fontWeight: 700, fontSize: 46, color: "#fff", textShadow: "0 3px 12px rgba(0,0,0,0.8)" }}>o link tá aqui embaixo ↓</div>
   </div>;
@@ -122,21 +117,28 @@ const Selos: React.FC = () => (
   </div>
 );
 // legenda: blocos de até 3 palavras, quebra na pontuação; minúscula; altura fixa (~58%), longe da coluna direita
-const blocos = (() => {
-  const out: { a: number; txt: string[] }[] = [];
+const blocosDe = (W: [string, number][], fim: number) => {
+  const out: { a: number; b: number; txt: string[] }[] = [];
   let cur: string[] = [], a = 0;
   W.forEach(([w, t], i) => {
     if (!cur.length) a = t;
     cur.push(w);
-    const fim = /[.,?…]\*?$/.test(w) || cur.length === 3 || i === W.length - 1 || W[i + 1][1] - t > 0.6;
-    if (fim) { out.push({ a, txt: cur }); cur = []; }
+    const fimB = /[.,?…]\*?$/.test(w) || cur.length === 3 || i === W.length - 1 || W[i + 1][1] - t > 0.6;
+    if (fimB) { out.push({ a, b: W[i + 1]?.[1] ?? fim, txt: cur }); cur = []; }
   });
   return out;
-})();
+};
+// lista de blocos em tempo-do-vídeo para cada versão
+const legendas = (h: "A" | "B") => {
+  const off = inicioCorpo(h) - CORPO;
+  const corpo = blocosDe(WC.filter(([, t]) => t >= CORPO), FIM_VOZ).map((x) => ({ ...x, a: x.a + off, b: x.b + off }));
+  const gancho = h === "A" ? blocosDe(WG, FIM_GANCHO_A) : blocosDe(WC.filter(([, t]) => t < CORPO), CORPO).map((x) => ({ ...x, a: x.a + 0.05, b: x.b + 0.05 }));
+  return [...gancho, ...corpo];
+};
+const LEG = { A: legendas("A"), B: legendas("B") };
 const Legenda: React.FC<{ t: number; h: "A" | "B" }> = ({ t, h }) => {
-  const v = (b: { a: number }) => b.a < CORPO ? (b.a >= gancho[h].de && b.a < gancho[h].ate) : true;
-  const lista = blocos.filter(v);
-  const i = lista.findIndex((b, k) => t >= vt(h, b.a) - 0.05 && t < (lista[k + 1] ? vt(h, lista[k + 1].a) - 0.05 : vt(h, FIM_VOZ)));
+  const lista = LEG[h];
+  const i = lista.findIndex((x, k) => t >= x.a - 0.05 && t < (lista[k + 1] ? lista[k + 1].a - 0.05 : x.b + 0.3));
   if (i < 0) return null;
   return <div style={{ position: "absolute", left: 60, width: 820, top: 1110, textAlign: "center" }}>
     <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 66, lineHeight: 1.15, color: "#fff", WebkitTextStroke: "10px #000", paintOrder: "stroke fill", textShadow: "0 4px 14px rgba(0,0,0,0.6)" }}>
@@ -156,15 +158,13 @@ export const UgcC1: React.FC<Versao> = ({ hook }) => {
       {G.map(([a, b, el], i) => <Sequence key={"g" + i} from={s(a)} durationInFrames={s(b) - s(a)}><AbsoluteFill style={{ overflow: "hidden" }}>{el}</AbsoluteFill></Sequence>)}
       {CORPO_CENAS.map(([a, b, el], i) => <Sequence key={"c" + i} from={s(a + off)} durationInFrames={s(b + off) - s(a + off)}><AbsoluteFill style={{ overflow: "hidden" }}>{el}</AbsoluteFill></Sequence>)}
       {t >= inicioCorpo(hook) && chips.filter(([a, b]) => tv >= a && tv < b).map(([a, , txt, y]) => <Chip key={txt} t={tv} de={a} txt={txt} y={y} />)}
-      {t >= inicioCorpo(hook) && <><Onda t={tv} /><Confirmado t={tv} /><Cartao t={tv} /></>}
+      {t >= inicioCorpo(hook) && <><Confirmado t={tv} /><Cartao t={tv} /></>}
       <Selos />
       <Legenda t={t} h={hook} />
-      <Sequence from={s(gancho[hook].em)} durationInFrames={s(gancho[hook].ate - gancho[hook].de)}>
-        <Audio src={staticFile("ugc/c1_voz.mp3")} startFrom={s(gancho[hook].de)} />
-      </Sequence>
-      <Sequence from={s(inicioCorpo(hook))}>
-        <Audio src={staticFile("ugc/c1_voz.mp3")} startFrom={s(CORPO)} />
-      </Sequence>
+      {hook === "A" ? <>
+        <Audio src={staticFile("ugc/viv_gancho.mp3")} />
+        <Sequence from={s(inicioCorpo("A"))}><Audio src={staticFile("ugc/viv_corpo.mp3")} startFrom={s(CORPO)} /></Sequence>
+      </> : <Sequence from={s(0.05)}><Audio src={staticFile("ugc/viv_corpo.mp3")} /></Sequence>}
       <Audio src={staticFile("ugc/amb_sala.mp3")} volume={0.22} loop />
     </AbsoluteFill>
   );
