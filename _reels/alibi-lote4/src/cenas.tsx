@@ -244,7 +244,7 @@ export const Manchete: React.FC<{ r: number; veiculo: string; data: string; titu
   const k = lin(t, o(r), o(r) + 0.4, Easing.out(Easing.back(1.3)));
   if (k <= 0) return null;
   return <div style={{ position: "absolute", left: x, right: 1080 - x - 900, top, width: 900, padding: "30px 38px 36px", background: "#F2EDE1", boxShadow: "0 24px 70px rgba(0,0,0,0.85)", transform: `translateX(${(1 - k) * 700}px) rotate(${rot}deg)`, opacity: Math.min(1, k * 1.5) }}>
-    <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "3px solid #1A1A1A", paddingBottom: 10, marginBottom: 18, fontFamily: COURIER, fontSize: 26, color: "#333", textTransform: "uppercase", letterSpacing: 1 }}><span style={{ fontWeight: 700 }}>{veiculo}</span><span>{data}</span></div>
-    <div style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 700, fontSize: 52, lineHeight: 1.12, color: "#111" }}>{titulo}</div>
+    <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "3px solid #1A1A1A", paddingBottom: 10, marginBottom: 18, fontFamily: COURIER, fontSize: 32, color: "#333", textTransform: "uppercase", letterSpacing: 1 }}><span style={{ fontWeight: 700 }}>{veiculo}</span><span>{data}</span></div>
+    <div style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 700, fontSize: 66, lineHeight: 1.1, color: "#111" }}>{titulo}</div>
   </div>;
 };

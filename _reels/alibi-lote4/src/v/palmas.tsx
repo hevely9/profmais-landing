@@ -42,9 +42,12 @@ const OR = 545 / 550, PR = 450 / 564, TV = 1016 / 711;
 export const Palmas: React.FC = () => (
   <Reel ctx={ctxPm}>
     {/* ═══ GANCHO: o pedido de perdão ═══ */}
-    <Plano r={[-0.2, 5.5]} forte>
+    <Plano r={[-0.2, 2.8]} forte>
       <Tela src="pm-perdao-0" r0={-0.1} ar={PR} credito={CR.perd} top={380} w={680} selo="REC" />
       <Rotulo r={0.0} texto="ESTUDANTE INVESTIGADA POR RACISMO" top={250} size={42} cor={C.fita} />
+    </Plano>
+    <Plano r={[2.8, 5.5]}>
+      <Tela src="pm-perdao-0" r0={-0.1} ar={PR} credito={CR.perd} top={180} w={900} selo="REC" />
     </Plano>
     <Plano r={[5.5, 7.1]}>
       <FotoCheia src="pm-perd45" r={[5.5, 7.1]} credito={CR.perd} pos="50% 30%" zoom={[1.2, 1.3]} a={0.6} pb={0.6} />
@@ -57,7 +60,7 @@ export const Palmas: React.FC = () => (
       <Contador r={9.2} ate={9.7} valor={10} sufixo=" DIAS" top={380} size={150} />
     </Plano>
     <Plano r={[11.0, 14.7]}>
-      <FotoCheia src="pm-cn" r={[11.0, 14.7]} credito={CR.cn} pos="60% 40%" zoom={[1.05, 1.18]} a={0.55} />
+      <Largo src="pm-cn" r={[11.0, 14.7]} credito={CR.cn} ar={1280 / 720} top={700} />
       <Calendario r={11.1} dia="20" mes="NOV" sub="FERIADO DA CONSCIÊNCIA NEGRA" top={260} />
     </Plano>
     <Plano r={[14.7, 17.0]}>
@@ -66,7 +69,7 @@ export const Palmas: React.FC = () => (
       <Rotulo r={15.6} texto="TOCANTINS" top={450} size={56} cor={C.fita} />
     </Plano>
     <Plano r={[17.0, 22.5]}>
-      <Retrato src="pm-orig12" r={[17.0, 22.5]} credito={CR.orig} top={520} w={700} ar={OR} pos="50% 50%" />
+      <Retrato src="pm-orig16" r={[17.0, 22.5]} credito={CR.orig} top={520} w={700} ar={OR} pos="50% 50%" />
       <Rotulo r={17.0} texto="UMA ESTUDANTE DE PSICOLOGIA" top={250} size={46} cor={C.fita} />
       <Pop r={18.8} style={{ left: 400, top: 330 }}><Chip texto="23 ANOS" fundo={C.fita} size={60} /></Pop>
       <Faixa r={19.7} texto="GRAVA UM VÍDEO E POSTA" top={440} size={56} />
@@ -85,8 +88,15 @@ export const Palmas: React.FC = () => (
       <Tela src="pm-video-3" r0={26.5} ar={OR} credito={CR.orig} top={420} w={900} selo="20/11" />
       <Rotulo r={23.85} texto="O VÍDEO ORIGINAL" top={290} size={48} cor={C.fita} />
     </Plano>
-    <Plano r={[27.85, 37.7]}>
+    <Plano r={[27.85, 31.8]}>
       <Tela src="pm-video-4" r0={27.85} ar={OR} credito={CR.orig} top={420} w={900} selo="20/11" />
+      <Rotulo r={23.85} texto="O VÍDEO ORIGINAL" top={290} size={48} cor={C.fita} />
+    </Plano>
+    <Plano r={[31.8, 34.4]}>
+      <Tela src="pm-video-4" r0={27.85} ar={OR} credito={CR.orig} top={250} w={1040} selo="20/11" />
+    </Plano>
+    <Plano r={[34.4, 37.7]}>
+      <Tela src="pm-video-4" r0={27.85} ar={OR} credito={CR.orig} top={420} w={820} selo="20/11" />
       <Rotulo r={23.85} texto="O VÍDEO ORIGINAL" top={290} size={48} cor={C.fita} />
     </Plano>
 
@@ -163,17 +173,35 @@ export const Palmas: React.FC = () => (
       <Contador r={93.0} ate={93.5} valor={10} sufixo=" DIAS DEPOIS" top={250} size={96} />
       <Faixa r={96.6} texto="AO LADO DO ADVOGADO" top={400} size={58} />
     </Plano>
-    <Plano r={[98.9, 112.0]}>
+    <Plano r={[98.9, 103.6]}>
       <Tela src="pm-perdao-8" r0={98.9} ar={PR} credito={CR.perd} top={330} w={720} selo="REC" />
       <Rotulo r={98.9} texto="O PEDIDO DE PERDÃO" top={230} size={46} cor={C.fita} />
     </Plano>
-    <Plano r={[112.0, 127.3]}>
-      <Tela src="pm-perdao-9" r0={112.0} ar={PR} credito={CR.perd} top={330} w={720} selo="REC" />
-      <Rotulo r={98.9} texto="O PEDIDO DE PERDÃO" top={230} size={46} cor={C.fita} />
+    <Plano r={[103.6, 108.4]}>
+      <Tela src="pm-perdao-8" r0={98.9} ar={PR} credito={CR.perd} top={170} w={900} selo="REC" />
     </Plano>
-    <Plano r={[127.3, 136.4]}>
-      <Tela src="pm-perdao-10" r0={127.3} ar={PR} credito={CR.perd} top={330} w={720} selo="REC" />
-      <Rotulo r={98.9} texto="O PEDIDO DE PERDÃO" top={230} size={46} cor={C.fita} />
+    <Plano r={[108.4, 112.0]}>
+      <Tela src="pm-perdao-8" r0={98.9} ar={PR} credito={CR.perd} top={250} w={680} selo="REC" />
+      <Selo r={110.1} texto="EXTREMAMENTE ARREPENDIDA" y={1150} rot={-4} size={64} />
+    </Plano>
+    <Plano r={[112.0, 115.9]}>
+      <Tela src="pm-perdao-9" r0={112.0} ar={PR} credito={CR.perd} top={170} w={900} selo="REC" />
+    </Plano>
+    <Plano r={[115.9, 122.6]}>
+      <Tela src="pm-perdao-9" r0={112.0} ar={PR} credito={CR.perd} top={330} w={680} selo="REC" />
+      <Rotulo r={115.9} texto="ANTES, ELA TINHA" top={230} size={46} cor={C.fita} />
+      <Pop r={117.2} style={{ left: 120, top: 1180 }}><Chip texto="EMPREGO" fundo={C.lacre} cor={C.osso} size={54} /></Pop>
+      <Pop r={119.1} style={{ left: 560, top: 1180 }}><Chip texto="FACULDADE" fundo={C.lacre} cor={C.osso} size={54} /></Pop>
+    </Plano>
+    <Plano r={[122.6, 127.3]}>
+      <Tela src="pm-perdao-9" r0={112.0} ar={PR} credito={CR.perd} top={170} w={900} selo="REC" />
+    </Plano>
+    <Plano r={[127.3, 132.1]}>
+      <Tela src="pm-perdao-10" r0={127.3} ar={PR} credito={CR.perd} top={250} w={680} selo="REC" />
+      <Selo r={128.0} texto="AMEAÇADA DE MORTE" y={1150} rot={-4} size={70} />
+    </Plano>
+    <Plano r={[132.1, 136.4]}>
+      <Tela src="pm-perdao-10" r0={127.3} ar={PR} credito={CR.perd} top={170} w={900} selo="REC" />
     </Plano>
 
     {/* ═══ ONDE O CASO ESTÁ ═══ */}
