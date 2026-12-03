@@ -30,6 +30,7 @@ import { CapaSuz, Suz031, Suz032, SuzEditA, SuzEditB, SuzEditC, SUZ031_TOTAL, SU
 import { CapaSob2, SobInvestigacao2, SOB2_TOTAL } from "./v/sobinv2";
 import { Eloa, ctxEl } from "./v/eloa";
 import { Trianon, ctxTri } from "./v/trianon";
+import { Mangione, ctxMg } from "./v/mangione";
 import { CriativoV1, CV1_TOTAL } from "./ads/criativoV1";
 import { CriativoV2, CV2_TOTAL } from "./ads/criativoV2";
 import { StoryTela, ST_TOTAL } from "./ads/storyTela";
@@ -61,6 +62,7 @@ export const Root: React.FC = () => (
     {comp("028-Antuerpia", Antuerpia, ctxAn.TOTAL)}
     {comp("052-Eloa", Eloa, ctxEl.TOTAL)}
     {comp("053-Trianon", Trianon, ctxTri.TOTAL)}
+    {comp("054-Mangione", Mangione, ctxMg.TOTAL)}
     <Composition id="029-Gloria" component={CorteGloria} durationInFrames={GLORIA_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="030-Gloria2" component={CorteGloria2} durationInFrames={GLORIA2_TOTAL} fps={FPS} width={1080} height={1920} />
     {comp("031-Suzane-irmao", Suz031, SUZ031_TOTAL)}

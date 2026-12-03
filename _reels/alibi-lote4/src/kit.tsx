@@ -16,7 +16,7 @@ export const SOMBRA = "0 4px 30px rgba(0,0,0,0.9)";
 type W = { text: string; start: number; end: number };
 export type Video = {
   caso: string; parte?: string; audio: string; words: W[]; lead: number; fimVozRaw: number; final: "alibi" | "parte2";
-  cta: [string, string]; proximo?: string; continua?: [string, string, string]; chave: RegExp; semLegenda?: [number, number][]; sfx: { src: string; r: number; vol?: number }[];
+  cta: [string, string]; proximo?: string; continua?: [string, string, string]; chave: RegExp; semLegenda?: [number, number][]; trilha?: string; sfx: { src: string; r: number; vol?: number }[];
 };
 type Ctx = Video & { o: (r: number) => number; FIM_VOZ: number; FINAL: number; TOTAL: number; WORDS: W[] };
 const VC = createContext<Ctx | null>(null);
@@ -272,7 +272,8 @@ const Sons: React.FC = () => {
   const { v } = useT();
   return <>
     <Sequence from={q(v.lead)}><Audio src={staticFile(`audio/${v.audio}.mp3`)} /></Sequence>
-    <Audio src={staticFile("audio/trilha.mp3")} volume={(fr) => interpolate(fr, [0, q(v.FIM_VOZ), q(v.FINAL + 0.4)], [0.3, 0.3, 0.5], clamp) * interpolate(fr, [v.TOTAL - 40, v.TOTAL - 2], [1, 0], clamp)} />
+    {v.trilha ? <Audio src={staticFile(`audio/${v.trilha}.mp3`)} volume={(fr) => interpolate(fr, [v.TOTAL - 30, v.TOTAL - 2], [1, 0], clamp)} />
+      : <Audio src={staticFile("audio/trilha.mp3")} volume={(fr) => interpolate(fr, [0, q(v.FIM_VOZ), q(v.FINAL + 0.4)], [0.3, 0.3, 0.5], clamp) * interpolate(fr, [v.TOTAL - 40, v.TOTAL - 2], [1, 0], clamp)} />}
     <Sequence from={q(v.FINAL)} durationInFrames={q(3)}><Audio src={staticFile("audio/impacto.mp3")} volume={0.4 * SFX_GANHO} /></Sequence>
     {v.sfx.map((s, i) => <Sequence key={i} from={Math.max(0, q(v.o(s.r)))} durationInFrames={q(3)}><Audio src={staticFile(`audio/${s.src}.mp3`)} volume={(s.vol ?? 0.4) * SFX_GANHO} /></Sequence>)}
   </>;
