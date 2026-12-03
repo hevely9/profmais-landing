@@ -9,3 +9,9 @@ public/v/
 public/audio/
 public/ads/
 public/ugc/
+
+# caso Palmas: pessoa privada investigada — imagens e transcrição ficam só locais
+public/img/pm-orig*.jpg
+public/img/pm-perd*.jpg
+public/img/pm-tv.jpg
+public/palavras-palmas.json

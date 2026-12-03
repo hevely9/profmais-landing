@@ -35,6 +35,7 @@ import { D4vd, ctxDv } from "./v/d4vd";
 import { Susan, ctxSs } from "./v/susan";
 import { Morin, ctxMo } from "./v/morin";
 import { Buffalo, ctxBb } from "./v/buffalo";
+import { Palmas, ctxPm } from "./v/palmas";
 import { CriativoV1, CV1_TOTAL } from "./ads/criativoV1";
 import { CriativoV2, CV2_TOTAL } from "./ads/criativoV2";
 import { StoryTela, ST_TOTAL } from "./ads/storyTela";
@@ -71,6 +72,7 @@ export const Root: React.FC = () => (
     {comp("Susan", Susan, ctxSs.TOTAL)}
     {comp("Morin", Morin, ctxMo.TOTAL)}
     {comp("Buffalo", Buffalo, ctxBb.TOTAL)}
+    {comp("Palmas", Palmas, ctxPm.TOTAL)}
     <Composition id="029-Gloria" component={CorteGloria} durationInFrames={GLORIA_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="030-Gloria2" component={CorteGloria2} durationInFrames={GLORIA2_TOTAL} fps={FPS} width={1080} height={1920} />
     {comp("031-Suzane-irmao", Suz031, SUZ031_TOTAL)}
@@ -133,6 +135,7 @@ export const Root: React.FC = () => (
     {capaC("Capa-Susan", { caso: "", tag: "SUSAN SMITH", seloTop: 1590, coringa: "ss-choro94", posTopo: "40% 30%", img: "ss-presa", pos: "50% 30%", linhas: [{ t: "ELA MENTIU" }, { t: "POR 9 DIAS", destaque: true }, { t: "NA TV" }] })}
     {capaC("Capa-Morin", { caso: "", tag: "MARGY PALM · FEAR NOT", seloTop: 1590, coringa: "mo-margy2", posTopo: "50% 25%", img: "mo-ficha", pos: "50% 30%", linhas: [{ t: "ELA FALOU" }, { t: "DE DEUS COM" }, { t: "O ASSASSINO", destaque: true }] })}
     {capaC("Capa-Buffalo", { caso: "", tag: "O SILÊNCIO DOS INOCENTES", seloTop: 1590, coringa: "bb-bill", posTopo: "50% 30%", img: "bb-gein", pos: "50% 40%", linhas: [{ t: "O BUFFALO BILL" }, { t: "EXISTIU" }, { t: "3 VEZES", destaque: true }] })}
+    {capaC("Capa-Palmas", { caso: "", tag: "PALMAS (TO) · INVESTIGAÇÃO", seloTop: 1590, coringa: "pm-perd24", posTopo: "50% 30%", img: "pm-orig16", pos: "50% 40%", linhas: [{ t: "ELA PEDIU" }, { t: "PERDÃO" }, { t: "DEPOIS DISSO", destaque: true }] })}
     {capaC("Capa-018-Karen", { caso: "Nº 018", tag: null, seloTop: 1590, coringa: "k-casal", posTopo: "50% 0%", img: "k-karen-tribunal", pos: "40% 35%", linhas: [{ t: "MATOU" }, { t: "OU FOI" }, { t: "ARMAÇÃO?", destaque: true }] })}
     {capaC("Capa-018", { caso: "Nº 018", tag: null, seloTop: 1590, coringa: "s-casal", posTopo: "40% 25%", img: "s-netflix-suzane", pos: "50% 25%", linhas: [{ t: "O QUE A" }, { t: "NETFLIX", destaque: true }, { t: "NÃO MOSTROU" }] })}
     {capaC("Capa-016", { caso: "Nº 016", tag: null, seloTop: 1590, coringa: "n-natalee-yb", posTopo: "50% 20%", img: "n-joran-2023", pos: "50% 25%", linhas: [{ t: "ELE COBROU" }, { t: "US$ 25 MIL", destaque: true }, { t: "PELO CORPO" }] })}

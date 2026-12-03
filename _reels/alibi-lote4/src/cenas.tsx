@@ -1,6 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Easing, Img, interpolate, staticFile } from "remotion";
-import { C, COURIER, ELITE, MONT, SANS, SOMBRA, lin, useT } from "./kit";
+import { AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile } from "remotion";
+import { C, COURIER, ELITE, MONT, SANS, SOMBRA, lin, q, useT } from "./kit";
 // Peças de cena reutilizáveis (vieram do trailer Mangione). Texto sempre acima de y 1240.
 export const Selo: React.FC<{ r: number; texto: string; x?: number; y: number; rot?: number; size?: number }> = ({ r, texto, x = 540, y, rot = -8, size = 90 }) => {
   const { t, o } = useT();
@@ -223,3 +223,28 @@ export const Semaforo: React.FC<{ r: number; amarelo?: number; vermelho: number;
 // foto larga (aérea, TV 16:9 recortada) emoldurada no meio, com a própria foto desfocada ao fundo — não estica nem borra
 export const Largo: React.FC<{ src: string; r: [number, number]; credito: string; ar?: number; top?: number; pos?: string; noite?: boolean; pb?: number }> = ({ src, r, credito, ar = 2.6, top = 640, pos = "50% 50%", noite, pb = 0 }) =>
   <Retrato src={src} r={r} credito={credito} top={top} w={1040} ar={ar} pos={pos} zoom={0.12} pb={() => pb + (noite ? 0.2 : 0)} />;
+
+// vídeo real emoldurado (trecho de rede social/TV), com o próprio vídeo desfocado ao fundo. Começa a tocar em r0.
+export const Tela: React.FC<{ src: string; r0: number; ar: number; credito: string; top?: number; w?: number; selo?: string }> = ({ src, r0, ar, credito, top = 380, w = 1000, selo }) => {
+  const { t, o } = useT();
+  const file = staticFile(`v/${src}.mp4`);
+  const k = lin(t, o(r0), o(r0) + 0.3, Easing.out(Easing.cubic));
+  return <Sequence from={q(o(r0))} layout="none">
+    <AbsoluteFill><OffthreadVideo src={file} muted style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(40px) brightness(0.35)", transform: "scale(1.3)" }} /></AbsoluteFill>
+    <div style={{ position: "absolute", left: (1080 - w) / 2, top, width: w, height: w / ar, overflow: "hidden", border: "8px solid #D9D2C0", boxSizing: "border-box", boxShadow: "0 30px 90px rgba(0,0,0,0.9)", transform: `scale(${0.94 + 0.06 * k})` }}>
+      <OffthreadVideo src={file} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      {selo && <div style={{ position: "absolute", left: 18, top: 18, padding: "6px 14px", background: C.lacre, color: C.osso, fontFamily: MONT, fontWeight: 800, fontSize: 30, display: "flex", alignItems: "center", gap: 10 }}><span style={{ width: 14, height: 14, borderRadius: 7, background: C.osso, opacity: Math.floor(t * 2) % 2 ? 1 : 0.3 }} />{selo}</div>}
+    </div>
+    <Cred t={credito} />
+  </Sequence>;
+};
+// recorte de jornal: veículo + data + manchete real (sem logo), entra de lado
+export const Manchete: React.FC<{ r: number; veiculo: string; data: string; titulo: string; top?: number; rot?: number; x?: number }> = ({ r, veiculo, data, titulo, top = 420, rot = -2, x = 90 }) => {
+  const { t, o } = useT();
+  const k = lin(t, o(r), o(r) + 0.4, Easing.out(Easing.back(1.3)));
+  if (k <= 0) return null;
+  return <div style={{ position: "absolute", left: x, right: 1080 - x - 900, top, width: 900, padding: "30px 38px 36px", background: "#F2EDE1", boxShadow: "0 24px 70px rgba(0,0,0,0.85)", transform: `translateX(${(1 - k) * 700}px) rotate(${rot}deg)`, opacity: Math.min(1, k * 1.5) }}>
+    <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "3px solid #1A1A1A", paddingBottom: 10, marginBottom: 18, fontFamily: COURIER, fontSize: 26, color: "#333", textTransform: "uppercase", letterSpacing: 1 }}><span style={{ fontWeight: 700 }}>{veiculo}</span><span>{data}</span></div>
+    <div style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 700, fontSize: 52, lineHeight: 1.12, color: "#111" }}>{titulo}</div>
+  </div>;
+};
