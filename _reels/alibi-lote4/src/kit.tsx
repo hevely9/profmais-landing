@@ -9,7 +9,7 @@ export const SERIF = "Playfair", ELITE = "Elite", SANS = "Inter", MONT = "Mont",
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const lin = (t: number, a: number, b: number, e: (n: number) => number = Easing.bezier(0.65, 0, 0.35, 1)) => interpolate(t, [a, b], [0, 1], { ...clamp, easing: e });
 export const q = (t: number) => Math.round(t * FPS);
-const SFX_GANHO = 0.45; // efeitos sempre discretos: nunca competir com a voz
+const SFX_GANHO = 0.40; // efeitos discretos: nunca competir com a voz (baixado ~10% a partir do Morin, a pedido)
 export const SOMBRA = "0 4px 30px rgba(0,0,0,0.9)";
 // Zona da legenda: y 1320–1480. Todo texto de cena fica ACIMA de 1240.
 
