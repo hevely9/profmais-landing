@@ -1,6 +1,6 @@
 ---
 name: alibi-perfil
-description: Regras do perfil ÁLIBI (@alibi.criminal, TikTok, true crime PT-BR) — gancho em 1 segundo, roteiro de 60-90 s, temas seguros, edição em Remotion com o kit do lote 1, rotina de postagem (cerca de 3 por dia, sem prometer dia/hora) e o PACOTE DE POSTAGEM obrigatório em toda entrega. Use sempre que o pedido for um vídeo, roteiro, capa, legenda ou análise do ÁLIBI.
+description: Regras do perfil ÁLIBI (@alibi.criminal, TikTok, true crime PT-BR) — gancho em 1 segundo, roteiro de até 3 min (história completa), temas seguros, edição em Remotion com o kit do lote 1, rotina de postagem (cerca de 3 por dia, sem prometer dia/hora) e o PACOTE DE POSTAGEM obrigatório em toda entrega. Use sempre que o pedido for um vídeo, roteiro, capa, legenda ou análise do ÁLIBI.
 ---
 
 # PERFIL ÁLIBI — regras de roteiro, edição e postagem
@@ -19,6 +19,15 @@ Projeto-modelo do formato curto: `_reels/alibi-lote1` (kit em `src/kit.tsx`).
 - Pela API os posts aparecem com recomendação "hesitante": violência explícita e tragédias com crianças aumentam o risco.
 
 ## 2. Regras de roteiro (obrigatórias)
+**0) HISTÓRIA COMPLETA — COMEÇO, MEIO E FIM (03/12, usuário, depois do vídeo do Mangione):** "você nem falou o que o cara
+   fez, do nada pulou pro julgamento". O público quer CADA detalhe e a história tem que fazer sentido do começo ao fim.
+   - Duração: **até ~3 minutos** (2:30–3:00) quando a história pede; nunca cortar a história pra caber em 60–90 s.
+   - Sempre contar, em ordem: quem são as pessoas → o que aconteceu, exatamente (o crime em si, de forma não gráfica,
+     mas DITO: "ele atirou nas costas do executivo, que morreu") → como a investigação chegou no suspeito (passo a passo,
+     cada pista ligada à próxima) → prisão → acusação/defesa → julgamento → onde o caso está hoje.
+   - Nenhum salto: se a cena seguinte depende de um fato, o fato tem de ter sido dito antes. Teste: alguém que nunca ouviu
+     falar do caso entende tudo só pelo vídeo?
+   - Ganchos de trailer continuam valendo, mas a narrativa vem primeiro. Orçamento de voz por vídeo de 3 min: ~2.800 créditos.
 a) **Gancho em 1 segundo**: começa no meio da ação, com **voz e movimento no 1º frame**. Proibido abrir com tela de
    título parada, logo, vinheta ou "Caso nº X" sozinho.
 a2) **O que vem DEPOIS do gancho (análise do usuário, 21/11 — vídeo do Banco Central com 200 mil views)**: o gancho segura o
