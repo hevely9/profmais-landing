@@ -29,7 +29,7 @@ export const StoryTela: React.FC = () => {
       {/* só a parte do recado da delegada (0–2,8 s do vídeo real), em câmera lenta suave */}
       <OffthreadVideo src={staticFile("ads/tela.mp4")} playbackRate={0.35} muted style={{ width: 1080, height: 1920 }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 1300, display: "flex", justifyContent: "center", opacity: km }}>
-        <span style={{ background: "#fff", color: "#111", fontFamily: SANS, fontWeight: 700, fontSize: 44, padding: "12px 26px", borderRadius: 14, transform: "rotate(-2deg)" }}>esse jogo de caso criminal é um negócio…</span>
+        <span style={{ background: "#fff", color: "#111", fontFamily: SANS, fontWeight: 700, fontSize: 44, padding: "12px 26px", borderRadius: 14, transform: "rotate(-2deg)" }}>tô testando um negócio aqui… 👀</span>
       </div>
       <Barra t={t} />
     </AbsoluteFill>
