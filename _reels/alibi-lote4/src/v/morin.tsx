@@ -90,7 +90,7 @@ export const Morin: React.FC = () => (
       <Titulo r={19.3} top={360} size={80}>O HOMEM DO BANCO DO PASSAGEIRO</Titulo>
     </Plano>
     <Plano r={[21.4, 26.3]}>
-      <Retrato src="mo-ficha" r={[21.4, 26.3]} credito={CR.ficha} top={380} w={460} ar={300 / 590} pos="50% 40%" zoom={0.08} />
+      <Retrato src="mo-ficha" r={[21.4, 26.3]} credito={CR.ficha} top={380} w={400} ar={300 / 590} pos="50% 40%" zoom={0.08} />
       <Faixa r={21.4} texto="STEPHEN MORIN" top={250} size={76} />
       <Pop r={22.5} style={{ left: 600, top: 760 }}><Chip texto="RHODE ISLAND" size={44} /></Pop>
       <Pop r={24.3} style={{ left: 640, top: 860 }}><Chip texto="1951" fundo={C.fita} size={60} /></Pop>
@@ -120,7 +120,7 @@ export const Morin: React.FC = () => (
       <Rotulo r={40.4} texto="MESES DEPOIS, NO DESERTO" top={500} size={48} cor={C.fita} />
     </Plano>
     <Plano r={[43.0, 46.5]}>
-      <Retrato src="mo-ficha" r={[43.0, 46.5]} credito={CR.ficha} top={420} w={420} ar={300 / 590} pos="50% 40%" pb={() => 0.3} rot={-2} />
+      <Retrato src="mo-ficha" r={[43.0, 46.5]} credito={CR.ficha} top={420} w={380} ar={300 / 590} pos="50% 40%" pb={() => 0.3} rot={-2} />
       <Rotulo r={43.0} texto="A POLÍCIA SUSPEITA DELE" top={260} size={48} cor={C.fita} />
       <Selo r={44.9} texto="MAS ELE SEMPRE ESCAPA" y={1100} rot={-5} size={70} />
     </Plano>
@@ -216,7 +216,7 @@ export const Morin: React.FC = () => (
     </Plano>
     <Flash r={101.3} forte />
     <Plano r={[103.1, 104.4]}>
-      <Retrato src="mo-ficha" r={[103.1, 104.4]} credito={CR.ficha} top={420} w={420} ar={300 / 590} pos="50% 40%" />
+      <Retrato src="mo-ficha" r={[103.1, 104.4]} credito={CR.ficha} top={420} w={380} ar={300 / 590} pos="50% 40%" />
       <Selo r={103.2} texto="ERA O MORIN" y={300} rot={-5} size={96} />
     </Plano>
     <Plano r={[104.4, 108.5]}>
@@ -275,7 +275,7 @@ export const Morin: React.FC = () => (
       <Titulo r={134.1} top={360} size={86}>A POLÍCIA JÁ ESPERAVA</Titulo>
     </Plano>
     <Plano r={[136.8, 141.8]}>
-      <Retrato src="mo-ficha" r={[136.8, 141.8]} credito={CR.ficha} top={400} w={420} ar={300 / 590} pos="50% 40%" rot={1} />
+      <Retrato src="mo-ficha" r={[136.8, 141.8]} credito={CR.ficha} top={400} w={360} ar={300 / 590} pos="50% 40%" rot={1} />
       <Rotulo r={136.8} texto="O HOMEM MAIS PROCURADO DO TEXAS" top={260} size={40} cor={C.fita} />
       <Selo r={139.0} texto="PRESO" x={760} y={1000} rot={-10} size={120} />
       <Rotulo r={140.2} texto="SEM RESISTIR" top={1180} size={46} />
