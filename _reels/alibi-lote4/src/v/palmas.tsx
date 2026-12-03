@@ -43,11 +43,10 @@ export const Palmas: React.FC = () => (
   <Reel ctx={ctxPm}>
     {/* ═══ GANCHO: o pedido de perdão ═══ */}
     <Plano r={[-0.2, 2.8]} forte>
-      <Tela src="pm-perdao-0" r0={-0.1} ar={PR} credito={CR.perd} top={380} w={680} selo="REC" />
-      <Rotulo r={0.0} texto="ESTUDANTE INVESTIGADA POR RACISMO" top={250} size={42} cor={C.fita} />
+      <Tela src="pm-perdao-0" r0={-0.1} ar={PR} credito={CR.perd} top={150} w={900} selo="PEDIDO DE PERDÃO" />
     </Plano>
     <Plano r={[2.8, 5.5]}>
-      <Tela src="pm-perdao-0" r0={-0.1} ar={PR} credito={CR.perd} top={180} w={900} selo="REC" />
+      <Tela src="pm-perdao-0" r0={-0.1} ar={PR} credito={CR.perd} top={125} w={940} selo="PEDIDO DE PERDÃO" />
     </Plano>
     <Plano r={[5.5, 7.1]}>
       <FotoCheia src="pm-perd45" r={[5.5, 7.1]} credito={CR.perd} pos="50% 30%" zoom={[1.2, 1.3]} a={0.6} pb={0.6} />
@@ -81,23 +80,19 @@ export const Palmas: React.FC = () => (
 
     {/* ═══ O VÍDEO ORIGINAL ═══ */}
     <Plano r={[23.85, 26.5]}>
-      <Tela src="pm-video-2" r0={23.85} ar={OR} credito={CR.orig} top={420} w={900} selo="20/11" />
-      <Rotulo r={23.85} texto="O VÍDEO ORIGINAL" top={290} size={48} cor={C.fita} />
+      <Tela src="pm-video-2" r0={23.85} ar={OR} credito={CR.orig} top={230} w={1040} selo="20/11 · VÍDEO ORIGINAL" />
     </Plano>
     <Plano r={[26.5, 27.85]}>
-      <Tela src="pm-video-3" r0={26.5} ar={OR} credito={CR.orig} top={420} w={900} selo="20/11" />
-      <Rotulo r={23.85} texto="O VÍDEO ORIGINAL" top={290} size={48} cor={C.fita} />
+      <Tela src="pm-video-3" r0={26.5} ar={OR} credito={CR.orig} top={230} w={1040} selo="20/11 · VÍDEO ORIGINAL" />
     </Plano>
     <Plano r={[27.85, 31.8]}>
-      <Tela src="pm-video-4" r0={27.85} ar={OR} credito={CR.orig} top={420} w={900} selo="20/11" />
-      <Rotulo r={23.85} texto="O VÍDEO ORIGINAL" top={290} size={48} cor={C.fita} />
+      <Tela src="pm-video-4" r0={27.85} ar={OR} credito={CR.orig} top={230} w={1040} selo="20/11 · VÍDEO ORIGINAL" />
     </Plano>
     <Plano r={[31.8, 34.4]}>
-      <Tela src="pm-video-4" r0={27.85} ar={OR} credito={CR.orig} top={250} w={1040} selo="20/11" />
+      <Tela src="pm-video-4" r0={27.85} ar={OR} credito={CR.orig} top={230} w={1040} selo="20/11 · VÍDEO ORIGINAL" />
     </Plano>
     <Plano r={[34.4, 37.7]}>
-      <Tela src="pm-video-4" r0={27.85} ar={OR} credito={CR.orig} top={420} w={820} selo="20/11" />
-      <Rotulo r={23.85} texto="O VÍDEO ORIGINAL" top={290} size={48} cor={C.fita} />
+      <Tela src="pm-video-4" r0={27.85} ar={OR} credito={CR.orig} top={230} w={980} selo="20/11 · VÍDEO ORIGINAL" />
     </Plano>
 
     {/* ═══ A REPERCUSSÃO ═══ */}
@@ -123,8 +118,8 @@ export const Palmas: React.FC = () => (
       <Titulo r={50.5} top={600} size={104}>E O CASO CHEGA À TV</Titulo>
     </Plano>
     <Plano r={[52.3, 56.3]}>
-      <Tela src="pm-tv-6" r0={52.3} ar={TV} credito={CR.tv} top={520} w={1000} />
-      <Rotulo r={52.3} texto="O CASO NA TV" top={360} size={44} cor={C.fita} />
+      <Tela src="pm-tv-6" r0={52.3} ar={TV} credito={CR.tv} top={420} w={1040} />
+      <Rotulo r={52.3} texto="O CASO NA TV" top={320} size={48} cor={C.fita} />
     </Plano>
 
     {/* ═══ AS CONSEQUÊNCIAS ═══ */}
@@ -174,34 +169,32 @@ export const Palmas: React.FC = () => (
       <Faixa r={96.6} texto="AO LADO DO ADVOGADO" top={400} size={58} />
     </Plano>
     <Plano r={[98.9, 103.6]}>
-      <Tela src="pm-perdao-8" r0={98.9} ar={PR} credito={CR.perd} top={330} w={720} selo="REC" />
-      <Rotulo r={98.9} texto="O PEDIDO DE PERDÃO" top={230} size={46} cor={C.fita} />
+      <Tela src="pm-perdao-8" r0={98.9} ar={PR} credito={CR.perd} top={150} w={900} selo="PEDIDO DE PERDÃO" />
     </Plano>
     <Plano r={[103.6, 108.4]}>
-      <Tela src="pm-perdao-8" r0={98.9} ar={PR} credito={CR.perd} top={170} w={900} selo="REC" />
+      <Tela src="pm-perdao-8" r0={98.9} ar={PR} credito={CR.perd} top={125} w={940} selo="PEDIDO DE PERDÃO" />
     </Plano>
     <Plano r={[108.4, 112.0]}>
-      <Tela src="pm-perdao-8" r0={98.9} ar={PR} credito={CR.perd} top={250} w={680} selo="REC" />
+      <Tela src="pm-perdao-8" r0={98.9} ar={PR} credito={CR.perd} top={150} w={900} selo="PEDIDO DE PERDÃO" />
       <Selo r={110.1} texto="EXTREMAMENTE ARREPENDIDA" y={1150} rot={-4} size={64} />
     </Plano>
     <Plano r={[112.0, 115.9]}>
-      <Tela src="pm-perdao-9" r0={112.0} ar={PR} credito={CR.perd} top={170} w={900} selo="REC" />
+      <Tela src="pm-perdao-9" r0={112.0} ar={PR} credito={CR.perd} top={125} w={940} selo="PEDIDO DE PERDÃO" />
     </Plano>
     <Plano r={[115.9, 122.6]}>
-      <Tela src="pm-perdao-9" r0={112.0} ar={PR} credito={CR.perd} top={330} w={680} selo="REC" />
-      <Rotulo r={115.9} texto="ANTES, ELA TINHA" top={230} size={46} cor={C.fita} />
+      <Tela src="pm-perdao-9" r0={112.0} ar={PR} credito={CR.perd} top={150} w={900} selo="PEDIDO DE PERDÃO" />
       <Pop r={117.2} style={{ left: 120, top: 1180 }}><Chip texto="EMPREGO" fundo={C.lacre} cor={C.osso} size={54} /></Pop>
       <Pop r={119.1} style={{ left: 560, top: 1180 }}><Chip texto="FACULDADE" fundo={C.lacre} cor={C.osso} size={54} /></Pop>
     </Plano>
     <Plano r={[122.6, 127.3]}>
-      <Tela src="pm-perdao-9" r0={112.0} ar={PR} credito={CR.perd} top={170} w={900} selo="REC" />
+      <Tela src="pm-perdao-9" r0={112.0} ar={PR} credito={CR.perd} top={125} w={940} selo="PEDIDO DE PERDÃO" />
     </Plano>
     <Plano r={[127.3, 132.1]}>
-      <Tela src="pm-perdao-10" r0={127.3} ar={PR} credito={CR.perd} top={250} w={680} selo="REC" />
+      <Tela src="pm-perdao-10" r0={127.3} ar={PR} credito={CR.perd} top={150} w={900} selo="PEDIDO DE PERDÃO" />
       <Selo r={128.0} texto="AMEAÇADA DE MORTE" y={1150} rot={-4} size={70} />
     </Plano>
     <Plano r={[132.1, 136.4]}>
-      <Tela src="pm-perdao-10" r0={127.3} ar={PR} credito={CR.perd} top={170} w={900} selo="REC" />
+      <Tela src="pm-perdao-10" r0={127.3} ar={PR} credito={CR.perd} top={125} w={940} selo="PEDIDO DE PERDÃO" />
     </Plano>
 
     {/* ═══ ONDE O CASO ESTÁ ═══ */}
