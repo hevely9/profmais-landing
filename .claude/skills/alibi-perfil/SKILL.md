@@ -59,7 +59,7 @@ sem acelerar o áudio, frases curtas). Orçamento até 2.500 créditos por víde
 ## 3. Edição (Remotion, kit `_reels/alibi-lote1/src/kit.tsx`)
 - **Quadro 0 com movimento**: fundo em vídeo (clipe em movimento) ou foto entrando com "soco" rápido (escala 1,25→1 em
   ~0,4 s) + **texto do gancho entrando palavra a palavra junto com a voz**. Nunca título em bloco estático sobre foto parada.
-- "ÁLIBI · CASO Nº X" (HUD) só aparece **depois do gancho (≥ 3 s)**; número também na capa e na legenda.
+- HUD mostra só "ÁLIBI" (sem número), e só **depois do gancho (≥ 3 s)**. **SEM NUMERAÇÃO (03/12, usuário):** nada de "Caso nº X" no vídeo, na capa, no título ou na legenda — os vídeos também vão para outras plataformas. No código, `caso: ""`.
 - Corte a cada 3–5 s (componente `Plano`); Ken Burns em toda foto; nada parado > 4 s.
 - Legenda: Inter 800, 56 px, máx. 3 palavras, chave em #E0353F, faixa y 1320–1480, margem direita 170 px (botões do app).
 - Tela final (últimos ~3 s): ÁLIBI + "PRÓXIMO CASO" + "SEGUE O ÁLIBI" (nunca prometer dia/hora).
@@ -82,7 +82,7 @@ sem acelerar o áudio, frases curtas). Orçamento até 2.500 créditos por víde
   com 1–2 dias de intervalo. **Quem decide quando postar é o usuário.**
 - **Nunca prometer dia nem hora do próximo vídeo** (nem na voz, nem na tela final, nem na legenda). Usar
   "Próximo caso no perfil · Segue o Álibi".
-- Série numerada "Caso nº 008, 009…" — **só na legenda e na capa**, nunca como abertura do vídeo.
+- ~~Série numerada~~ — abolida em 03/12: sem número em lugar nenhum (ver regra do HUD).
 - Ao postar: ficar 15–20 min respondendo comentários.
 - **Não alterar vídeos já entregues nem gerar vídeos novos sem o usuário pedir.**
 - **Numeração sob demanda (21/11):** a ordem pode mudar (ex.: Portuguesa × Flamengo entrou como 013). A cada postagem o
@@ -140,7 +140,7 @@ sem acelerar o áudio, frases curtas). Orçamento até 2.500 créditos por víde
 
 ## 5. ENTREGA OBRIGATÓRIA — "PACOTE DE POSTAGEM" (sem o usuário pedir)
 Em toda entrega de vídeo, mandar junto:
-[1] **Título interno + nº do caso**
+[1] **Título interno** (sem número de caso)
 [2] **Texto da capa** (até 5 palavras, curiosidade)
 [3] **Legenda — 3 opções**, marcar a recomendada. Cada uma com 4 linhas:
    - L1: gancho que repete a curiosidade sem spoiler (≤ 80 caracteres — é o que aparece antes do "mais");

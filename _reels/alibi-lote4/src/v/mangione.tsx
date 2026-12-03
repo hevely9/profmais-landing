@@ -19,7 +19,7 @@ const Selo: React.FC<{ r: number; texto: string; x?: number; y: number; rot?: nu
 type Ws = { words: { text: string; start: number; end: number }[] };
 
 export const ctxMg = mkCtx({
-  caso: "Nº 054", audio: "mangione", words: (palavras as Ws).words, lead: 0.1, fimVozRaw: 93.32, final: "alibi", proximo: "NO PERFIL", cta: ["", ""],
+  caso: "", audio: "mangione", words: (palavras as Ws).words, lead: 0.1, fimVozRaw: 93.32, final: "alibi", proximo: "NO PERFIL", cta: ["", ""],
   trilha: "mg-trilha-mix",
   chave: /^(negar|defender|depor|capuz|sorriso|400|mcdonald's|arma|3d|falso|caderno|mangione|ídolo|família|filhos|dividiu|morte|culpado|fazendo|acabou|homicídio|sentença|perpétua|thompson|cinco|controle)/i,
   semLegenda: [[-1, 3.3], [75.4, 77.6]],

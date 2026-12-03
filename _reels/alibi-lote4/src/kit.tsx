@@ -231,7 +231,7 @@ export const Hud: React.FC = () => {
   const vis = lin(t, 3.0, 3.4) * (1 - lin(t, v.FIM_VOZ - 0.2, v.FIM_VOZ + 0.2));
   if (vis <= 0) return null;
   return <div style={{ position: "absolute", left: 60, right: 60, top: 70, display: "flex", justifyContent: "space-between", fontFamily: COURIER, fontWeight: 700, fontSize: 26, color: "rgba(236,231,220,0.65)", opacity: vis }}>
-    <span><span style={{ color: C.lacre, opacity: Math.floor(t * 1.5) % 2 ? 1 : 0.25 }}>●</span> REC</span><span style={{ background: "rgba(10,10,11,0.55)", padding: "4px 12px" }}>ÁLIBI · CASO {v.caso}{v.parte ? <span style={{ color: C.verm }}> · {v.parte}</span> : null}</span>
+    <span><span style={{ color: C.lacre, opacity: Math.floor(t * 1.5) % 2 ? 1 : 0.25 }}>●</span> REC</span><span style={{ background: "rgba(10,10,11,0.55)", padding: "4px 12px" }}>ÁLIBI{v.caso ? ` · CASO ${v.caso}` : ""}{v.parte ? <span style={{ color: C.verm }}> · {v.parte}</span> : null}</span>
   </div>;
 };
 export const Legenda: React.FC = () => {
