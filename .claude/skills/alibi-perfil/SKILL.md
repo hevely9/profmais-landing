@@ -173,3 +173,15 @@ sozinha já faça a pessoa querer ver o vídeo.
   ou faixa preta de cinema (zoom ≥ 1,55 em quadro letterbox). Mapear o trailer a cada 0,5 s antes de escolher os trechos.
 - **TAMANHO DO ARQUIVO (26/11, usuário não conseguiu baixar 104 MB):** entregar sempre um MP4 de até ~45 MB.
   Se o export HQ passar de 50 MB, gerar a versão leve (x264 crf 21, maxrate 2300k, AAC 128k, faststart) e mandar ESSA.
+
+- **VÍDEO SATISFATÓRIO DO COMEÇO AO FIM (03/12, usuário — vale para TODOS os vídeos, sem ele lembrar):**
+  o público é de vídeo curto e cansa rápido. Mesmo quando o vídeo é mais longo, ele tem que PRENDER:
+  1. As pessoas gostam de IMAGENS: sempre imagem/vídeo REAL do caso na tela. Nunca fundo neutro, liso, gradiente ou "papel"
+     sem foto real por cima.
+  2. Nada parado: nenhuma imagem sozinha e sem movimento. Troca de imagem a cada 2–4 s, e dentro de cada plano algo
+     acontece (zoom, deslize, foto entrando, círculo sendo desenhado, contador, mapa animado).
+  3. Ter algo SATISFATÓRIO em todo vídeo, que dê vontade de ver até o fim: carimbos batendo no tempo da batida, fotos
+     se encaixando no mural, linha vermelha percorrendo o mapa, contador/relógio girando, peças/provas aparecendo uma a uma,
+     cortes no ritmo da música, revelação final que "fecha" o que foi aberto no começo.
+  4. Ritmo de trailer quando couber: cartelas curtas, batidas graves nas viradas, trilha crescendo.
+  5. Se a cena ficou cansativa ou repetitiva na revisão quadro a quadro, refazer antes de entregar.
