@@ -32,6 +32,7 @@ import { Eloa, ctxEl } from "./v/eloa";
 import { Trianon, ctxTri } from "./v/trianon";
 import { CriativoV1, CV1_TOTAL } from "./ads/criativoV1";
 import { CriativoV2, CV2_TOTAL } from "./ads/criativoV2";
+import { StoryTela, ST_TOTAL } from "./ads/storyTela";
 import { UgcC1, U1_TOTAL_A, U1_TOTAL_B } from "./ads/ugcC1";
 
 const comp = (id: string, c: React.FC, total: number) => <Composition id={id} component={c} durationInFrames={total} fps={FPS} width={1080} height={1920} />;
@@ -43,7 +44,8 @@ export const Root: React.FC = () => (
   <>
     {comp("Criativo-V1", CriativoV1, CV1_TOTAL)}
     {comp("Criativo-V1-v2", CriativoV2, CV2_TOTAL)}
-    <Composition id="UGC-C1-A" component={UgcC1 as React.FC<any>} defaultProps={{ hook: "A" }} durationInFrames={U1_TOTAL_A} fps={FPS} width={1080} height={1920} />
+    <Composition id="Story-Tela" component={StoryTela} durationInFrames={ST_TOTAL} fps={30} width={1080} height={1920} />
+      <Composition id="UGC-C1-A" component={UgcC1 as React.FC<any>} defaultProps={{ hook: "A" }} durationInFrames={U1_TOTAL_A} fps={FPS} width={1080} height={1920} />
     <Composition id="UGC-C1-B" component={UgcC1 as React.FC<any>} defaultProps={{ hook: "B" }} durationInFrames={U1_TOTAL_B} fps={FPS} width={1080} height={1920} />
     {comp("015-P1", Parte1, ctx1.TOTAL)}
     {comp("015-P2", Parte2, ctx2.TOTAL)}
