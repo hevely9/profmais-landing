@@ -17,6 +17,7 @@ import { CapaKuka, Kuka, ctxKu } from "./v/kuka";
 import { Antuerpia, CapaAntu, ctxAn } from "./v/antuerpia";
 import { CorteGloria, GLORIA_TOTAL } from "./v/corte-gloria";
 import { CapaDp30, CorteGloria2, GLORIA2_TOTAL } from "./v/corte-gloria2";
+import { Janaina, JANAINA_TOTAL } from "./v/janaina";
 import { CapaSob, SobInvestigacao, SOB_TOTAL } from "./v/sobinv";
 import { EditEliza, ELIZA_TOTAL } from "./v/eliza";
 import { MOLDURAS, LACO } from "./molduras";
@@ -75,6 +76,7 @@ export const Root: React.FC = () => (
     {comp("Palmas", Palmas, ctxPm.TOTAL)}
     <Composition id="029-Gloria" component={CorteGloria} durationInFrames={GLORIA_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="030-Gloria2" component={CorteGloria2} durationInFrames={GLORIA2_TOTAL} fps={FPS} width={1080} height={1920} />
+    <Composition id="Janaina" component={Janaina} durationInFrames={JANAINA_TOTAL} fps={FPS} width={1080} height={1920} />
     {comp("031-Suzane-irmao", Suz031, SUZ031_TOTAL)}
     {comp("032-Suzane-versao", Suz032, SUZ032_TOTAL)}
     {comp("Edit-Suz-A", SuzEditA, SUZEA_TOTAL)}
