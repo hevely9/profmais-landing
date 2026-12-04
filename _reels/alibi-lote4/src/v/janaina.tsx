@@ -92,7 +92,7 @@ const Rec: React.FC = () => {
 
 // título da parte da história
 const TITULOS: [number, number, string, string][] = [
-  [0, 6.45, "O ÚLTIMO REGISTRO", "VALENÇA (BA) · 27 DE NOVEMBRO"],
+  [0, 6.45, "O ÚLTIMO REGISTRO DE JANAÍNA", "A TERAPEUTA DE VALENÇA (BA) · 27/11"],
   [6.45, 76.5, "JANAÍNA DE ARGOLO DE JESUS", "TERAPEUTA OCUPACIONAL"],
 ];
 const Titulos: React.FC = () => {
@@ -102,7 +102,7 @@ const Titulos: React.FC = () => {
     const op = interpolate(t, [de - (i ? 0.25 : 0), de + (i ? 0.25 : 0.4), ate - 0.25, ate + 0.25], [0, 1, 1, i === TITULOS.length - 1 ? 1 : 0], clamp);
     const y = interpolate(t, [de - 0.25, de + 0.35], [18, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
     return <div key={i} style={{ position: "absolute", left: 60, right: 60, top: 440, opacity: op, transform: `translateY(${y}px)` }}>
-      <div style={{ fontFamily: MONT, fontWeight: 800, fontSize: 56, lineHeight: 1.1, color: C.osso, textShadow: "0 4px 18px rgba(0,0,0,0.9)" }}>{l1}</div>
+      <div style={{ fontFamily: MONT, fontWeight: 800, fontSize: 50, lineHeight: 1.1, color: C.osso, whiteSpace: "nowrap", textShadow: "0 4px 18px rgba(0,0,0,0.9)" }}>{l1}</div>
       <div style={{ display: "inline-block", marginTop: 10, background: C.lacre, padding: "2px 14px", fontFamily: MONT, fontWeight: 800, fontSize: 38, color: C.osso }}>{l2}</div>
     </div>;
   })}</>;
