@@ -93,10 +93,7 @@ const Rec: React.FC = () => {
 // título da parte da história
 const TITULOS: [number, number, string, string][] = [
   [0, 6.45, "O ÚLTIMO REGISTRO", "VALENÇA (BA) · 27 DE NOVEMBRO"],
-  [6.45, 34.5, "QUEM ERA JANAÍNA", "TERAPEUTA OCUPACIONAL"],
-  [34.5, 52, "O QUE ACONTECEU", "27 DE NOVEMBRO A 1º DE DEZEMBRO"],
-  [52, 65, "A INVESTIGAÇÃO", "O QUE A POLÍCIA INFORMOU ATÉ AGORA"],
-  [65, 76.5, "JANAÍNA", "A MEMÓRIA DE JANAÍNA"],
+  [6.45, 76.5, "JANAÍNA DE ARGOLO DE JESUS", "TERAPEUTA OCUPACIONAL"],
 ];
 const Titulos: React.FC = () => {
   const t = useS();
@@ -112,29 +109,17 @@ const Titulos: React.FC = () => {
 };
 
 // frases curtas embaixo do quadro (sem narração); [de, ate, texto, palavra em destaque]
+// só 2 frases no vídeo inteiro (sem legenda, sem narração: o usuário põe a música)
 const FRASES: [number, number, string, string?][] = [
-  [0.3, 3.1, "Essa é a última imagem de Janaína.", "Janaína"],
-  [3.2, 6.3, "Ela entrou no banco de trás de um carro branco.", "carro branco"],
-  [6.7, 10.2, "E nunca mais voltou pra casa.", "nunca mais"],
-  [10.7, 14.2, "Janaína de Argolo de Jesus.", "Janaína"],
-  [14.7, 18.2, "Terapeuta ocupacional.", ""],
-  [18.7, 22.2, "O trabalho dela era cuidar de outras pessoas.", "cuidar"],
-  [22.7, 26.2, "Ela tinha uma vida inteira pela frente.", "vida inteira"],
-  [30.8, 34.2, "Valença, Bahia. Ali ela foi vista pela última vez.", "última vez"],
-  [34.8, 38.7, "Uma mulher que ela mal conhecia ofereceu a carona.", "carona"],
-  [39.3, 43.2, "Dias depois, Janaína foi encontrada sem vida.", "sem vida"],
-  [43.8, 47.7, "A polícia investiga o caso como feminicídio.", "feminicídio"],
-  [48.3, 51.8, "Ela tinha se separado do ex‑companheiro dois meses antes.", "ex‑companheiro"],
-  [52.3, 56.2, "O ex‑companheiro foi preso.", "preso"],
-  [56.8, 60.7, "A suspeita é que a carona foi uma emboscada paga.", "emboscada"],
-  [61.3, 64.8, "Ninguém foi julgado até agora.", "julgado"],
+  [6.8, 11.5, "Ela nunca mais voltou pra casa.", "nunca mais"],
+  [69.0, 76.5, "Que a justiça seja feita.", "justiça"],
 ];
 const Frases: React.FC = () => {
   const t = useS();
   const f = FRASES.find(([de, ate]) => t >= de - 0.3 && t <= ate + 0.3);
   if (!f) return null;
   const [de, ate, txt, chave] = f;
-  const k = interpolate(t, [de - 0.3, de + 0.15, ate - 0.1, ate + 0.3], [0, 1, 1, 0], clamp);
+  const k = interpolate(t, [de - 0.3, de + 0.4, ate - 0.3, ate + 0.3], [0, 1, 1, ate >= 76.5 ? 1 : 0], clamp);
   const partes = chave ? txt.split(chave) : [txt];
   return <div style={{ position: "absolute", left: 70, right: 70, top: BAND_TOP + BAND_H + 44, textAlign: "center", opacity: k, transform: `translateY(${(1 - k) * 10}px)`, fontFamily: SANS, fontWeight: 800, fontSize: 54, lineHeight: 1.2, color: "#fff", textShadow: "0 3px 14px rgba(0,0,0,0.95)" }}>
     {partes[0]}{chave ? <span style={{ color: "#FF4D57" }}>{chave}</span> : null}{partes[1] ?? ""}
@@ -187,7 +172,6 @@ export const Janaina: React.FC = () => {
     </div>
     <Titulos />
     <Frases />
-    <Final />
     <Clarao />
     <div style={{ position: "absolute", left: 60, right: 60, top: 1700, fontFamily: SANS, fontWeight: 600, fontSize: 19, color: "rgba(236,231,220,0.6)" }}>Reprodução · câmera de segurança · redes sociais de Janaína · Record TV Bahia · Metrópoles · Aratu On</div>
     <div style={{ position: "absolute", left: 60, right: 60, top: 1735, fontFamily: COURIER, fontWeight: 700, fontSize: 24, color: "rgba(236,231,220,0.55)", letterSpacing: "0.08em" }}>toda história tem um álibi.</div>
