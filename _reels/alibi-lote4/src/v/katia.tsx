@@ -138,7 +138,7 @@ export const Katia: React.FC = () => (
       <Faixa r={47.4} texto="AMEAÇADA COM UM CANIVETE" top={1060} size={50} />
     </Plano>
     <Plano r={[49.39, 53.21]}>
-      <BgVid src="kt-forum-c" r0={49.39} from={18} a={0.5} />
+      <BgVid src="kt-forum-c" r0={49.39} from={44.5} a={0.5} />
       <Provas top={420} itens={[[49.4, "MÃOS AMARRADAS"], [51.0, "LEVADA PARA DENTRO DA CASA"]]} />
     </Plano>
     <Plano r={[53.21, 58.41]}>
@@ -163,7 +163,7 @@ export const Katia: React.FC = () => (
     </Plano>
     <Plano r={[67.37, 72.13]}>
       <BgVid src="kt-forum-c" r0={67.37} from={36} a={0.45} />
-      <Retrato src="kt-carro" r={[70.5, 72.13]} ar={AR_CA} w={640} top={700} credito={CR_CARRO} />
+      <Retrato src="kt-carro" r={[70.5, 72.13]} ar={AR_CA} w={640} top={780} credito={CR_CARRO} />
       <Rotulo r={67.4} texto="E FICOU COM TUDO" top={300} size={44} />
       <Provas top={400} itens={[[68.95, "A BOLSA"], [69.89, "OS DOIS CELULARES"], [71.21, "O CARRO DELA"]]} />
     </Plano>
