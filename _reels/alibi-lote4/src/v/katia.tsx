@@ -88,7 +88,7 @@ export const Katia: React.FC = () => (
       <Faixa r={13.8} texto="A ÚLTIMA CORRIDA" top={1070} size={60} />
     </Plano>
     <Plano r={[15.43, 18.85]}>
-      <BgVid src="kt-noite-c" r0={15.43} from={2} />
+      <BgVid src="kt-forum-c" r0={15.43} from={30} a={0.5} />
       <Rotulo r={15.5} texto="ISSO ACONTECEU NESTA SEMANA" top={260} size={42} />
       <Rota r={16.6} chega={18.2} de={{ x: 780, y: 560, nome: "CUIABÁ", sub: "capital" }} ate={{ x: 300, y: 920, nome: "CÁCERES (MT)", sub: "~220 km", lx: 120 }} />
     </Plano>
@@ -128,7 +128,7 @@ export const Katia: React.FC = () => (
       <Provas top={400} itens={[[37.9, "DUAS PARADAS"], [39.4, "1 · AGÊNCIA BANCÁRIA"]]} />
     </Plano>
     <Plano r={[41.59, 44.95]}>
-      <BgVid src="kt-noite-c" r0={41.59} from={4} />
+      <BgVid src="kt-forum-c" r0={41.59} from={48} a={0.5} />
       <Rota r={41.7} chega={43.8} de={{ x: 760, y: 480, nome: "AGÊNCIA BANCÁRIA" }} ate={{ x: 320, y: 880, nome: "CASA DELE", sub: "bairro Cavalhada", lx: 120 }} />
     </Plano>
     {/* o crime, segundo a polícia */}
@@ -138,7 +138,7 @@ export const Katia: React.FC = () => (
       <Faixa r={47.4} texto="AMEAÇADA COM UM CANIVETE" top={1060} size={50} />
     </Plano>
     <Plano r={[49.39, 53.21]}>
-      <BgVid src="kt-noite-c" r0={49.39} from={8} />
+      <BgVid src="kt-forum-c" r0={49.39} from={18} a={0.5} />
       <Provas top={420} itens={[[49.4, "MÃOS AMARRADAS"], [51.0, "LEVADA PARA DENTRO DA CASA"]]} />
     </Plano>
     <Plano r={[53.21, 58.41]}>
@@ -162,12 +162,13 @@ export const Katia: React.FC = () => (
       <Faixa r={64.6} texto="PRA DIFICULTAR A IDENTIFICAÇÃO" top={1020} size={44} />
     </Plano>
     <Plano r={[67.37, 72.13]}>
-      <BgVid src="kt-noite-c" r0={67.37} from={14} a={0.4} />
+      <BgVid src="kt-forum-c" r0={67.37} from={36} a={0.45} />
+      <Retrato src="kt-carro" r={[70.5, 72.13]} ar={AR_CA} w={640} top={700} credito={CR_CARRO} />
       <Rotulo r={67.4} texto="E FICOU COM TUDO" top={300} size={44} />
       <Provas top={400} itens={[[68.95, "A BOLSA"], [69.89, "OS DOIS CELULARES"], [71.21, "O CARRO DELA"]]} />
     </Plano>
     <Plano r={[72.13, 77.67]}>
-      <BgVid src="kt-noite-c" r0={72.13} from={24} a={0.35} />
+      <BgVid src="kt-forum-c" r0={72.13} from={42} a={0.45} />
       <Rotulo r={72.8} texto="PIX DA CONTA DELA" top={380} size={44} />
       <Contador r={73.3} ate={74.6} valor={240} prefixo="R$ " top={470} size={170} cor={C.verm} />
       <Faixa r={75.9} texto="PARA A CONTA DA IRMÃ DELE" top={760} size={48} />
@@ -230,7 +231,7 @@ export const Katia: React.FC = () => (
       <Faixa r={116.6} texto="ADMITIU QUE PLANEJOU" top={1060} size={56} />
     </Plano>
     <Plano r={[118.43, 123.65]}>
-      <BgVid src="kt-noite-c" r0={118.43} from={36} a={0.35} />
+      <BgVid src="kt-forum-c" r0={118.43} from={30.5} a={0.45} />
       <Rotulo r={118.5} texto="O CASO É INVESTIGADO COMO" top={300} size={40} />
       <Provas top={400} itens={[[119.81, "LATROCÍNIO"], [120.95, "SEQUESTRO"], [121.85, "OCULTAÇÃO DE CADÁVER"]]} />
     </Plano>
@@ -272,7 +273,7 @@ export const Katia: React.FC = () => (
       <Carimbo r={150.0} texto="PRISÃO PREVENTIVA" y={1000} size={64} rot={-4} />
     </Plano>
     <Plano r={[151.17, 155.48]}>
-      <BgVid src="kt-noite-c" r0={151.17} from={38} a={0.35} />
+      <BgVid src="kt-forum-c" r0={151.17} from={18.5} a={0.5} />
       <Rotulo r={151.2} texto="NESTE SÁBADO · 5 DE DEZEMBRO" top={260} size={38} />
       <Rota r={152.2} chega={154.6} de={{ x: 300, y: 900, nome: "CÁCERES", lx: 100 }} ate={{ x: 780, y: 560, nome: "VÁRZEA GRANDE", sub: "penitenciária", lx: 520 }} />
     </Plano>
