@@ -1,7 +1,7 @@
 import React from "react";
-import { AbsoluteFill, Easing, OffthreadVideo, Sequence, staticFile } from "remotion";
+import { AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, staticFile } from "remotion";
 import palavras from "../../public/palavras-janaina2.json";
-import { C, Carimbo, Contador, Faixa, Fundo, Grande, MONT, Plano, Reel, Rotulo, Titulo, lin, mkCtx, q, useT } from "../kit";
+import { C, Carimbo, SANS, SERIF, Contador, Faixa, Fundo, Grande, MONT, Plano, Reel, Rotulo, Titulo, lin, mkCtx, q, useT } from "../kit";
 import { Calendario, Circulo, Cred, Flash, FotoCheia, Manchete, Provas, Retrato, Rota, Selo } from "../cenas";
 import { Manchetes, Mural } from "../dossie";
 
@@ -234,4 +234,31 @@ export const Janaina2: React.FC = () => (
       <Faixa r={165.18} texto="JUSTIÇA POR JANAÍNA" top={1100} size={58} />
     </Plano>
   </Reel>
+);
+
+// ── CAPA ──
+export const CapaJ2: React.FC = () => (
+  <AbsoluteFill style={{ background: C.preto }}>
+    <Img src={staticFile("img/j2-cam.jpg")} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", filter: "blur(40px) brightness(0.3) grayscale(0.5)", transform: "scale(1.2)" }} />
+    <div style={{ position: "absolute", left: 60, right: 60, top: 250, textAlign: "center", fontFamily: MONT, fontWeight: 800, fontSize: 96, lineHeight: 1.02, color: C.osso, textShadow: "0 6px 28px rgba(0,0,0,0.95)" }}>
+      ELA ENTROU NO CARRO PORQUE <span style={{ color: C.verm }}>CONFIAVA</span>
+    </div>
+    <div style={{ position: "absolute", left: 40, top: 640, width: 1000, height: 654, border: "10px solid #D9D2C0", boxSizing: "border-box", overflow: "hidden", boxShadow: "0 30px 90px rgba(0,0,0,0.9)" }}>
+      <Img src={staticFile("img/j2-cam.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "contrast(1.08) saturate(0.85)" }} />
+      <div style={{ position: "absolute", left: 18, top: 18, padding: "6px 14px", background: C.lacre, color: C.osso, fontFamily: MONT, fontWeight: 800, fontSize: 28 }}>● CÂMERA DE SEGURANÇA</div>
+    </div>
+    <svg width="1080" height="1920" style={{ position: "absolute", left: 0, top: 0 }}>
+      <ellipse cx={860} cy={900} rx={150} ry={115} fill="none" stroke={C.verm} strokeWidth="11" transform="rotate(-12 860 900)" style={{ filter: "drop-shadow(0 0 12px rgba(224,53,63,0.8))" }} />
+    </svg>
+    <div style={{ position: "absolute", left: 720, top: 700, padding: "6px 18px", background: C.verm, fontFamily: MONT, fontWeight: 800, fontSize: 40, color: C.osso, transform: "rotate(-4deg)", boxShadow: "0 10px 30px rgba(0,0,0,0.7)" }}>A “AMIGA”</div>
+    <div style={{ position: "absolute", left: 70, top: 1150, width: 300, background: "#ECE7DC", padding: "12px 12px 0", transform: "rotate(-5deg)", boxShadow: "0 24px 60px rgba(0,0,0,0.85)" }}>
+      <Img src={staticFile("img/j2-f1.jpg")} style={{ width: "100%", height: 300, objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+      <div style={{ padding: "10px 0 14px", textAlign: "center", fontFamily: MONT, fontWeight: 800, fontSize: 32, color: C.tinta }}>JANAÍNA, 33</div>
+    </div>
+    <div style={{ position: "absolute", left: 420, right: 50, top: 1390, fontFamily: SANS, fontWeight: 800, fontSize: 44, lineHeight: 1.2, color: C.osso, textShadow: "0 4px 18px #000" }}>
+      Terapeuta ocupacional · Valença (BA)
+      <div style={{ display: "inline-block", marginTop: 16, padding: "6px 20px 10px", background: C.lacre, fontFamily: MONT, fontWeight: 800, fontSize: 46, whiteSpace: "nowrap" }}>A HISTÓRIA COMPLETA</div>
+    </div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1640, textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 42, letterSpacing: "0.12em", color: C.osso }}>ÁLIBI</div>
+  </AbsoluteFill>
 );
