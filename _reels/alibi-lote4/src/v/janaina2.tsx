@@ -130,18 +130,18 @@ export const Janaina2: React.FC = () => (
     </Plano>
     <Plano r={[65.4, 68.8]}>
       <Vid src="j2-rua" r0={65.4} ar={1080 / 706} top={600} pb={0.6} />
-      <Contador r={65.5} ate={67.2} valor={300} sufixo=" METROS" top={300} size={150} />
+      <Contador r={65.5} ate={67.2} valor={300} sufixo=" METROS" top={330} size={118} />
       <Rotulo r={67.8} texto="…E O CARRO PARA" top={1150} size={40} />
     </Plano>
     <Plano r={[68.8, 77.0]}>
       <Vid src="j2-rua" r0={68.8} from={3.4} ar={1080 / 706} />
-      <Rotulo r={68.88} texto="A AMIGA DESCE" top={300} size={40} />
+      <Rotulo r={68.9} texto="OUTRA CÂMERA · A MESMA NOITE" top={300} size={36} />
       <Faixa r={74.56} texto="A CRIANÇA RESISTE" top={1090} size={58} />
     </Plano>
     <Plano r={[77.0, 82.0]}>
       <Retrato src="j2-f3" r={[77.0, 82.0]} ar={1000 / 940} w={820} top={230} credito={CR_FAM} pb={cinzaAte(77.5, 80)} />
       <Faixa r={80.0} texto="PRA ELA NÃO DESCONFIAR" top={1060} size={56} />
-      <Rotulo r={80.3} texto="SEGUNDO A POLÍCIA" top={1170} />
+      <Rotulo r={80.3} texto="SEGUNDO A POLÍCIA" top={1190} />
     </Plano>
     {/* a investigação */}
     <Plano r={[82.0, 87.9]}>
@@ -196,13 +196,13 @@ export const Janaina2: React.FC = () => (
       <Provas top={600} itens={[[124.84, "CARRO ALUGADO"], [125.96, "PLACA TROCADA"], [127.16, "AMIGA NO BANCO DA FRENTE"]]} />
     </Plano>
     <Plano r={[129.3, 135.8]} soco={false}>
-      <Mural camera={[[129.3, 1.0, 0, 0], [135.8, 1.05, 0, -20]]}
+      <Mural camera={[[129.3, 1.0, 0, 0], [135.8, 1.05, 0, 10]]}
         itens={[
-          { id: "jan", r: 129.4, x: 390, y: 230, w: 300, h: 340, img: "j2-f1", titulo: "JANAÍNA", sub: "33 anos", cinza: false },
-          { id: "ex", r: 130.42, x: 40, y: 760, w: 340, titulo: "O EX", sub: "preso em 30/11", rot: -3 },
-          { id: "amiga", r: 130.8, x: 700, y: 760, w: 340, titulo: "A AMIGA", sub: "presa em 2/12", rot: 3 },
-          { id: "seg", r: 131.2, x: 40, y: 1010, w: 340, titulo: "2º SUSPEITO", sub: "preso em 1/12", rot: 2 },
-          { id: "carro", r: 131.6, x: 700, y: 1010, w: 340, titulo: "O CARRO", sub: "alugado · placa adulterada", rot: -2 },
+          { id: "jan", r: 129.4, x: 390, y: 700, w: 300, h: 340, img: "j2-f1", titulo: "JANAÍNA", sub: "33 anos", cinza: false },
+          { id: "ex", r: 130.42, x: 40, y: 230, w: 340, titulo: "O EX", sub: "preso em 30/11", rot: -3 },
+          { id: "amiga", r: 130.8, x: 700, y: 230, w: 340, titulo: "A AMIGA", sub: "presa em 2/12", rot: 3 },
+          { id: "seg", r: 131.2, x: 40, y: 450, w: 340, titulo: "2º SUSPEITO", sub: "preso em 1/12", rot: 2 },
+          { id: "carro", r: 131.6, x: 700, y: 450, w: 340, titulo: "O CARRO", sub: "alugado · placa adulterada", rot: -2 },
         ]}
         fios={[{ a: "ex", b: "jan", r: 130.6 }, { a: "amiga", b: "jan", r: 131.0 }, { a: "seg", b: "jan", r: 131.4 }, { a: "carro", b: "jan", r: 131.8 }, { a: "ex", b: "carro", r: 132.4 }]} />
       <Rotulo r={133.62} texto="UMA REDE DE PESSOAS, DIZ O DELEGADO" top={1180} size={34} />
@@ -225,7 +225,8 @@ export const Janaina2: React.FC = () => (
       <Retrato src="j2-p55_4" r={[150.3, 155.0]} ar={1080 / 1388} w={740} top={220} pos="50% 35%" credito={CR_FAM} />
     </Plano>
     <Plano r={[155.0, 161.2]}>
-      <Retrato src="j2-p10_3" r={[155.0, 161.2]} ar={1080 / 1388} w={740} top={220} pos="50% 35%" credito={CR_FAM} />
+      <Vid src="j2-tras" r0={155.0} from={4} ar={1080 / 706} pb={1} />
+      <Circulo r={155.5} cx={860} cy={640} rx={140} ry={110} />
       <Faixa r={156.02} texto="UM ROSTO CONHECIDO" top={1100} size={56} />
     </Plano>
     <Plano r={[161.2, 169.75]}>
