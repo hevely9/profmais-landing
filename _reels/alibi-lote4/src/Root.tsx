@@ -18,6 +18,7 @@ import { Antuerpia, CapaAntu, ctxAn } from "./v/antuerpia";
 import { CorteGloria, GLORIA_TOTAL } from "./v/corte-gloria";
 import { CapaDp30, CorteGloria2, GLORIA2_TOTAL } from "./v/corte-gloria2";
 import { Janaina, JANAINA_TOTAL } from "./v/janaina";
+import { Janaina2, ctxJ2 } from "./v/janaina2";
 import { CapaSob, SobInvestigacao, SOB_TOTAL } from "./v/sobinv";
 import { EditEliza, ELIZA_TOTAL } from "./v/eliza";
 import { MOLDURAS, LACO } from "./molduras";
@@ -69,6 +70,7 @@ export const Root: React.FC = () => (
     {comp("052-Eloa", Eloa, ctxEl.TOTAL)}
     {comp("053-Trianon", Trianon, ctxTri.TOTAL)}
     {comp("054-Mangione", Mangione, ctxMg.TOTAL)}
+    {comp("Janaina-Narrado", Janaina2, ctxJ2.TOTAL)}
     {comp("D4vd", D4vd, ctxDv.TOTAL)}
     {comp("Susan", Susan, ctxSs.TOTAL)}
     {comp("Morin", Morin, ctxMo.TOTAL)}
