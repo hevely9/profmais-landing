@@ -31,7 +31,7 @@ const CR_RS = "Reprodução · redes sociais";
 const CR_SBT = "Reprodução · SBT";
 const CR_TVG = "Reprodução · TV Guarapari";
 const CR_LOC = "Foto: Wikimedia Commons (CC BY-SA)";
-const AR_CAM = 1200 / 720, AR_ELEV = 600 / 650, AR_RET = 600 / 800, AR_ROM = 520 / 800, AR_DEL = 1280 / 330, AR_OC = 600 / 670, AR_PB = 675 / 450;
+const AR_CAM2 = 1170 / 410, AR_C2 = 640 / 350, AR_CAM = 1200 / 720, AR_ELEV = 600 / 650, AR_RET = 600 / 800, AR_ROM = 520 / 800, AR_DEL = 1280 / 330, AR_OC = 600 / 670, AR_PB = 675 / 450;
 
 export const Padre: React.FC = () => (
   <Reel ctx={ctxPD}>
@@ -47,9 +47,10 @@ export const Padre: React.FC = () => (
       <Rota r={7.8} chega={9.2} de={{ x: 780, y: 520, nome: "VILA VELHA" }} ate={{ x: 330, y: 960, nome: "GUARAPARI", sub: "Espírito Santo", lx: 120 }} />
     </Plano>
     <Plano r={[11.5, 17.5]}>
-      <FotoCheia src="pd-x-camera" r={[11.5, 17.5]} credito={CR_CAM} a={0.25} pos="18% 30%" zoom={[1.1, 1.22]} />
-      <Rotulo r={11.6} texto="NO BANCO DO PASSAGEIRO" top={300} size={44} />
-      <Faixa r={14.4} texto="CONHECIA HAVIA 15 DIAS" top={1060} size={56} />
+      <Retrato src="pd-x-camera" r={[11.5, 17.5]} ar={AR_CAM} w={1000} top={560} credito={CR_CAM} zoom={0.14} />
+      <Rotulo r={11.6} texto="NO BANCO DO PASSAGEIRO" top={380} size={44} />
+      <Marcador r={12.2} x={240} y={690} texto="QUEM?" />
+      <Faixa r={14.4} texto="CONHECIA HAVIA 15 DIAS" top={1240} size={56} />
     </Plano>
     <Plano r={[17.5, 22.5]}>
       <FotoCheia src="pd-x-setiba" r={[17.5, 22.5]} credito={CR_MET} a={0.4} zoom={[1.05, 1.2]} />
@@ -76,7 +77,7 @@ export const Padre: React.FC = () => (
       <Faixa r={36.8} texto="PARÓQUIA SANTA MÃE DE DEUS" top={1060} size={50} />
     </Plano>
     <Plano r={[38.3, 41.4]}>
-      <FotoCheia src="pd-padre-es" r={[38.3, 41.4]} credito={CR_RS} a={0.4} pos="20% 50%" zoom={[1.2, 1.3]} />
+      <FotoCheia src="pd-padre-es" r={[38.3, 41.4]} credito={CR_RS} a={0.4} pos="50% 25%" zoom={[1.3, 1.42]} />
       <Rotulo r={39.0} texto="BAIRRO IBES · VILA VELHA" top={300} size={44} />
     </Plano>
     <Plano r={[41.4, 46.9]}>
@@ -98,7 +99,7 @@ export const Padre: React.FC = () => (
     </Plano>
     {/* a segunda-feira */}
     <Plano r={[58.2, 62.4]}>
-      <FotoCheia src="pd-padre-regis" r={[58.2, 62.4]} credito={CR_RS} a={0.6} pb={0.6} pos="60% 40%" />
+      <FotoCheia src="pd-padre-regis" r={[58.2, 62.4]} credito={CR_RS} a={0.6} pb={0.6} pos="45% 35%" zoom={[1.2, 1.3]} />
       <Calendario r={59.7} dia="7" mes="DEZ" sub="SEGUNDA · DIA DE FOLGA" top={300} />
     </Plano>
     <Plano r={[62.4, 65.9]}>
@@ -118,8 +119,8 @@ export const Padre: React.FC = () => (
       <Marcador r={74.0} x={690} y={680} texto="O PADRE" />
     </Plano>
     <Plano r={[75.8, 80.5]}>
-      <FotoCheia src="pd-x-camera2" r={[75.8, 80.5]} credito={CR_SBT} a={0.5} pos="60% 50%" />
-      <Rotulo r={75.8} texto="SEGUNDO A POLÍCIA" top={300} size={44} />
+      <Retrato src="pd-x-camera2" r={[75.8, 80.5]} ar={AR_CAM2} w={1040} top={600} credito={CR_SBT} zoom={0.12} />
+      <Rotulo r={75.8} texto="SEGUNDO A POLÍCIA" top={440} size={44} />
       <Faixa r={77.8} texto="ELE NÃO FOI OBRIGADO" top={1060} size={58} />
     </Plano>
     <Plano r={[80.5, 84.8]}>
@@ -144,7 +145,7 @@ export const Padre: React.FC = () => (
       <Faixa r={99.3} texto="UMA EXPLOSÃO" top={1060} size={70} />
     </Plano>
     <Plano r={[100.1, 106.1]} forte>
-      <FotoCheia src="pd-x-carro2" r={[100.1, 106.1]} credito={CR_SBT} a={0.3} zoom={[1.15, 1.3]} />
+      <FotoCheia src="pd-x-carro" r={[100.1, 106.1]} credito={CR_MET} a={0.3} zoom={[1.05, 1.2]} />
       <Rotulo r={100.6} texto="QUANDO AMANHECEU" top={300} size={44} />
       <Faixa r={103.4} texto="O CARRO DO PADRE, QUEIMADO" top={1060} size={54} />
     </Plano>
@@ -154,8 +155,8 @@ export const Padre: React.FC = () => (
       <Rotulo r={109.5} texto="QUEBRADOS, SEM UMA DAS LENTES" top={1230} size={34} />
     </Plano>
     <Plano r={[112.1, 114.5]}>
-      <FotoCheia src="pd-x-carro" r={[112.1, 114.5]} credito={CR_MET} a={0.55} pb={1} />
-      <Titulo r={112.4} top={700} size={96}>Mas o padre não estava lá.</Titulo>
+      <Retrato src="pd-x-carro2" r={[112.1, 114.5]} ar={AR_C2} w={1000} top={380} credito={CR_SBT} pb={() => 1} />
+      <Titulo r={112.4} top={1000} size={96}>Mas o padre não estava lá.</Titulo>
     </Plano>
     <Plano r={[114.5, 118.4]}>
       <FotoCheia src="pd-c-rodsol2" r={[114.5, 118.4]} credito={CR_LOC} a={0.55} noite pos="30% 50%" zoom={[1.2, 1.3]} />
@@ -167,8 +168,8 @@ export const Padre: React.FC = () => (
       <Rotulo r={118.8} texto="NA MESMA DIREÇÃO DO CARRO" top={300} size={42} />
     </Plano>
     <Plano r={[121.2, 126.1]}>
-      <Retrato src="pd-x-delegacia" r={[121.2, 126.1]} ar={AR_DEL} w={1000} top={600} credito={CR_TVG} />
-      <Rotulo r={121.5} texto="ATÉ AGORA" top={420} size={44} />
+      <FotoCheia src="pd-c-rodsol2" r={[121.2, 126.1]} credito={CR_LOC} a={0.6} noite pos="70% 50%" zoom={[1.3, 1.4]} />
+      <Rotulo r={121.5} texto="ATÉ AGORA" top={300} size={44} />
       <Faixa r={123.3} texto="LIGAÇÃO NÃO CONFIRMADA" top={1060} size={56} />
     </Plano>
     {/* o suspeito */}
@@ -221,13 +222,13 @@ export const Padre: React.FC = () => (
       <Provas top={420} itens={[[171.6, "TENTOU TOMAR A ARMA"], [174.0, "BALEADO NA PERNA"]]} />
     </Plano>
     <Plano r={[175.8, 179.6]}>
-      <FotoCheia src="pd-x-camera2" r={[175.8, 179.6]} credito={CR_SBT} a={0.55} pos="25% 50%" />
-      <Rotulo r={175.8} texto="PRIMEIRA VERSÃO" top={300} size={44} />
+      <Retrato src="pd-x-camera2" r={[175.8, 179.6]} ar={AR_CAM2} w={1040} top={500} credito={CR_SBT} pb={() => 0.6} />
+      <Rotulo r={175.8} texto="PRIMEIRA VERSÃO" top={360} size={44} />
       <Faixa r={177.3} texto="“O PADRE DEIXOU O CARRO COMIGO”" top={1060} size={44} />
     </Plano>
     <Plano r={[179.6, 185.3]}>
-      <Retrato src="pd-x-delegacia" r={[179.6, 185.3]} ar={AR_DEL} w={1000} top={560} credito={CR_TVG} />
-      <Rotulo r={180.4} texto="JÁ NO HOSPITAL" top={420} size={44} />
+      <FotoCheia src="pd-x-romulo" r={[179.6, 185.3]} credito={CR_RS} a={0.6} pb={1} pos="50% 70%" zoom={[1.1, 1.2]} />
+      <Rotulo r={180.4} texto="JÁ NO HOSPITAL" top={300} size={44} />
       <Carimbo r={184.4} texto="CONFESSOU" y={1060} size={104} />
     </Plano>
     <Plano r={[185.3, 189.9]}>
@@ -248,8 +249,8 @@ export const Padre: React.FC = () => (
       <Rotulo r={201.6} texto="SEGUNDO A POLÍCIA" top={300} size={42} />
     </Plano>
     <Plano r={[205.7, 212.2]}>
-      <Retrato src="pd-x-delegacia" r={[205.7, 212.2]} ar={AR_DEL} w={1000} top={300} credito={CR_TVG} pb={() => 0.5} />
-      <Provas top={720} itens={[[206.9, "PERÍCIA: CAUSA DA MORTE"], [210.1, "SEM DEPOIMENTO FORMAL"]]} />
+      <FotoCheia src="pd-x-carro" r={[205.7, 212.2]} credito={CR_MET} a={0.65} pb={1} pos="50% 30%" zoom={[1.2, 1.3]} />
+      <Provas top={420} itens={[[206.9, "PERÍCIA: CAUSA DA MORTE"], [210.1, "SEM DEPOIMENTO FORMAL"]]} />
     </Plano>
     {/* o que falta */}
     <Plano r={[212.2, 216.5]}>
@@ -258,8 +259,8 @@ export const Padre: React.FC = () => (
       <Faixa r={214.8} texto="NÃO FOI POR ACASO" top={1240} size={60} />
     </Plano>
     <Plano r={[216.5, 220.3]}>
-      <Retrato src="pd-x-delegacia" r={[216.5, 220.3]} ar={AR_DEL} w={1000} top={600} credito={CR_TVG} />
-      <Rotulo r={217.4} texto="DELEGADO TARCÍSIO OTONI" top={420} size={42} />
+      <Retrato src="pd-x-delegacia" r={[216.5, 220.3]} ar={AR_DEL} w={1060} top={760} credito={CR_TVG} zoom={0.15} />
+      <Rotulo r={217.4} texto="DELEGADO TARCÍSIO OTONI" top={620} size={42} />
     </Plano>
     <Plano r={[220.3, 224.4]}>
       <Retrato src="pd-x-camera" r={[220.3, 224.4]} ar={AR_CAM} w={1000} top={300} credito={CR_CAM} pb={() => 0.5} zoom={0.15} />
@@ -280,7 +281,7 @@ export const Padre: React.FC = () => (
       <Provas top={380} itens={[[232.8, "HOMICÍDIO OU LATROCÍNIO?"]]} />
     </Plano>
     <Plano r={[237.0, 240.0]}>
-      <FotoCheia src="pd-x-carro2" r={[237.0, 240.0]} credito={CR_SBT} a={0.65} pb={1} />
+      <FotoCheia src="pd-x-carro" r={[237.0, 240.0]} credito={CR_MET} a={0.65} pb={1} pos="50% 80%" zoom={[1.3, 1.4]} />
       <Provas top={380} itens={[[232.8, "HOMICÍDIO OU LATROCÍNIO?"], [237.3, "QUEM QUEIMOU O CARRO?"], [238.8, "ALGUÉM AJUDOU?"]]} />
     </Plano>
     {/* despedida */}
