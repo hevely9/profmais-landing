@@ -28,8 +28,8 @@ const blocos: Bloco[] = [
 ];
 
 const AR: Record<string, number> = { "us-fh-2013": 2.17, "us-fh-2013b": 1.93, "us-fh-amb": 2.37, "us-fh-army1": 0.6, "us-fh-army2": 1.17, "us-fh-army3": 1.02, "us-fh-corps": 1.66, "us-fh-families": 2.12,
-  "us-fh-gate": 2.22, "us-fh-gate2": 1.62, "us-fh-hegseth": 1.9, "us-fh-hegseth2": 2.67, "us-fh-lawyers": 1.78, "us-fh-mem1": 1.7, "us-fh-mem2": 1.78, "us-fh-mug1": 1.19, "us-fh-mug2": 1.78,
-  "us-fh-munley": 1.38, "us-fh-names": 1.52, "us-fh-plaque": 1.25, "us-fh-sketch": 2.38, "us-fh-sketch2": 3.24, "us-fh-stone": 2.4, "us-fh-todd": 1.43, "us-fh-trump": 0.81 };
+  "us-fh-gate": 2.22, "us-fh-gate2": 1.62, "us-fh-hegseth": 1.42, "us-fh-hegseth2": 2.67, "us-fh-lawyers": 1.78, "us-fh-mem1": 1.7, "us-fh-mem2": 1.78, "us-fh-mug1": 1.19, "us-fh-mug2": 1.78,
+  "us-fh-munley": 1.38, "us-fh-names": 1.32, "us-fh-plaque": 1.25, "us-fh-sketch": 2.38, "us-fh-sketch2": 3.24, "us-fh-stone": 2.4, "us-fh-todd": 1.43, "us-fh-trump": 0.81 };
 const M: React.FC<{ s: string; r: [number, number]; pos?: string; z?: [number, number]; dx?: number; pb?: number; escuro?: number }> = ({ s, ...p }) => <Mold src={`us-fh-${s}`} ar={AR[`us-fh-${s}`]} {...p} />;
 const F: React.FC<{ s: string; r: [number, number]; a?: number; pos?: string }> = ({ s, ...p }) => <Fundo src={`us-fh-${s}`} {...p} />;
 

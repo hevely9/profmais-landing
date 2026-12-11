@@ -28,7 +28,7 @@ const blocos: Bloco[] = [
 
 const AR: Record<string, number> = { "us-cb-altar": 1.64, "us-cb-bca": 2.62, "us-cb-bell1": 1.84, "us-cb-bell2": 1.57, "us-cb-bell3": 1.82, "us-cb-bell4": 0.78, "us-cb-casual": 0.89,
   "us-cb-flag": 2.08, "us-cb-machado": 1.03, "us-cb-mem1": 2.23, "us-cb-mem2": 2.87, "us-cb-mem3": 2.03, "us-cb-moriarty": 0.98, "us-cb-moriarty2": 2.22, "us-cb-night": 1.78,
-  "us-cb-presser": 2.62, "us-cb-proc": 2.62, "us-cb-susp": 0.75, "us-cb-susp2": 1.01 };
+  "us-cb-presser": 2.62, "us-cb-proc": 2.62, "us-cb-susp": 1.15, "us-cb-susp2": 1.5 };
 const M: React.FC<{ s: string; r: [number, number]; pos?: string; z?: [number, number]; dx?: number; pb?: number; escuro?: number }> = ({ s, ...p }) => <Mold src={`us-cb-${s}`} ar={AR[`us-cb-${s}`]} {...p} />;
 const F: React.FC<{ s: string; r: [number, number]; a?: number; pos?: string }> = ({ s, ...p }) => <Fundo src={`us-cb-${s}`} {...p} />;
 const fuga = [
@@ -55,7 +55,7 @@ export const CraigBell: React.FC = () => (
     <Plano r={[6.1, 10.2]}>
       <F s="night" r={[6.1, 10.2]} a={0.7} pos="30% 50%" />
       <Onda r={6.1} corta={9.25} />
-      <Card r={7.4} texto="UMA LUTA" size={46} />
+      <Card r={7.4} texto="UMA LUTA" size={42} top={SLOT - 30} />
       <Faixa r={9.1} texto="TRÊS TIROS" top={SLOT2 + 20} size={56} />
     </Plano>
     <Plano r={[10.2, 15.2]}>
