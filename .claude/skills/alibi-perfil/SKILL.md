@@ -194,3 +194,11 @@ sozinha já faça a pessoa querer ver o vídeo.
      cortes no ritmo da música, revelação final que "fecha" o que foi aberto no começo.
   4. Ritmo de trailer quando couber: cartelas curtas, batidas graves nas viradas, trilha crescendo.
   5. Se a cena ficou cansativa ou repetitiva na revisão quadro a quadro, refazer antes de entregar.
+
+- **ÁREA SEGURA DO CELULAR (11/12, print do usuário no TikTok — vale para TODO vídeo e capa):** no iPhone o TikTok preenche a
+  tela e **corta ~100 px de cada lado** do vídeo 1080×1920; a barra de busca e o status cobrem o topo (~0–240 px); nome, legenda
+  e botões cobrem o rodapé (abaixo de ~1500) e a coluna direita (x > ~900). Texto sempre em x 110–970 e y 250–1500;
+  rosto/assunto principal centrado, nunca encostado na borda. Conferir com as guias desenhadas sobre um quadro antes de renderizar.
+- **Lomotif de casos RECENTES (11/12, usuário):** quando pedir "casos novos", buscar o que aconteceu na semana (prisão, morte,
+  reviravolta), sem data antiga na manchete e sem repetir caso já postado. Caso em andamento: só o que a polícia confirmou,
+  sem nome de suspeito, sem acusar ninguém.
