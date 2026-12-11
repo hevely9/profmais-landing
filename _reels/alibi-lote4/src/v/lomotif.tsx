@@ -12,7 +12,7 @@ const Foto: React.FC<{ src: string; x: number; t0: number; pos: string }> = ({ s
   const t = useCurrentFrame() / 30;
   const k = Math.min(1, Math.max(0, (t - t0) / 4));
   const o = t0 === 0 ? 1 : interpolate(t - t0, [0, 0.5], [0, 1], cl);
-  return <div style={{ position: "absolute", left: x, top: 480, width: 535, height: 540, overflow: "hidden", background: "#111", opacity: o }}>
+  return <div style={{ position: "absolute", left: x, top: 510, width: 535, height: 540, overflow: "hidden", background: "#111", opacity: o }}>
     <Img src={staticFile(`img/${src}.jpg`)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transform: `scale(${1 + 0.07 * k})` }} />
   </div>;
 };
@@ -23,7 +23,7 @@ const Larga: React.FC<{ src: string; t0: number; d: number; i: number }> = ({ sr
   const k = Math.min(1, Math.max(0, (t - t0) / d));
   const o = t0 === 0 ? 1 : interpolate(t - t0, [0, 0.6], [0, 1], cl);
   const dx = (i % 2 ? -1 : 1) * 18 * k;
-  return <div style={{ position: "absolute", left: 0, top: 1030, width: 1080, height: 540, overflow: "hidden", background: "#111", opacity: o }}>
+  return <div style={{ position: "absolute", left: 0, top: 1060, width: 1080, height: 540, overflow: "hidden", background: "#111", opacity: o }}>
     <Img src={staticFile(`img/${src}.jpg`)} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", filter: "blur(24px) brightness(0.5)", transform: "scale(1.2)" }} />
     <Img src={staticFile(`img/${src}.jpg`)} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "contain", transform: `scale(${1.02 + 0.08 * k}) translateX(${dx}px)` }} />
   </div>;
@@ -42,56 +42,66 @@ export const Lomotif: React.FC<{ c: Lomo }> = ({ c }) => {
   const larg = c.largas.map((s, i) => [i * DL, s] as [number, string]).filter((p) => t >= p[0]).slice(-2);
   const pos = (s: string) => c.pos?.[s] ?? "50% 25%";
   return <AbsoluteFill style={{ background: "#000" }}>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 200, height: 270, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 36px", boxSizing: "border-box" }}>
-      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: c.manchete.length > 115 ? 40 : 45, lineHeight: 1.16, color: "#000", textAlign: "center", textTransform: "uppercase" }}>{c.manchete}</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 170, height: 330, background: "#fff", padding: "22px 36px 0", boxSizing: "border-box" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+        <div style={{ width: 78, height: 78, borderRadius: "50%", overflow: "hidden", flex: "none" }}><Img src={staticFile("img/perfil.png")} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>
+        <div style={{ lineHeight: 1.1 }}>
+          <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 36, color: "#000" }}>Álibi · Casos Reais</div>
+          <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 28, color: "#666" }}>@alibi.criminal</div>
+        </div>
+      </div>
+      <div style={{ height: 200, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: c.manchete.length > 115 ? 37 : 41, lineHeight: 1.15, color: "#000", textAlign: "center", textTransform: "uppercase" }}>{c.manchete}</div>
+      </div>
     </div>
     {vis.map((p) => <React.Fragment key={p[0]}>
       <Foto src={p[1]} x={0} t0={p[0]} pos={pos(p[1])} />
       <Foto src={p[2]} x={545} t0={p[0]} pos={pos(p[2])} />
     </React.Fragment>)}
     {larg.map((p) => <Larga key={p[0]} src={p[1]} t0={p[0]} d={DL} i={Math.round(p[0] / DL)} />)}
-    <div style={{ position: "absolute", left: 30, top: 1584, fontFamily: SANS, fontWeight: 600, fontSize: 22, color: "rgba(255,255,255,0.55)" }}>{c.credito}</div>
   </AbsoluteFill>;
 };
 
 export const LOMOS: Lomo[] = [
   {
-    id: "Lomo-Padre",
+    id: "Lomo-Padre", T: 66,
     manchete: "🚨 Padre Paulo Régis, de 65 anos, é encontrado mort0 no Espírito Santo; homem que estava no carro com ele confessou, diz a polícia",
-    fotos: ["pd-x-padre-sorri", "pd-x-camera", "pd-padre-es", "pd-x-romulo", "pd-x-padre-camisa", "pd-x-elevador", "pd-padre-regis", "pd-x-pb"],
-    largas: ["pd-x-camera", "pd-x-camera2", "pd-x-carro2", "pd-c-rodsol2", "pd-x-delegacia", "pd-x-carro"],
-    credito: "Imagens: reprodução · Metrópoles, câmeras de segurança e redes sociais",
-    pos: { "pd-x-camera": "62% 40%", "pd-x-padre-sorri": "50% 20%", "pd-padre-es": "50% 25%" },
+    fotos: ["pd-x-padre-sorri", "pd-x-camera", "pd-padre-es", "pd-x-romulo", "pd-x-padre-camisa", "pd-x-elevador", "pd-padre-regis", "pd-x-pb",
+      "pd-padre-paulo-regis", "pd-x-setiba", "pd-x-padre-sorri", "pd-x-oculos", "pd-padre-es", "pd-x-core"],
+    largas: ["pd-x-camera", "pd-x-camera2", "pd-camera-de-monitoramento-mostra-padre-em-carro-apos-religioso-desaparecer", "pd-x-carro2", "pd-c-rodsol2",
+      "pd-carro-queimado-e-o-oculos-do-padre", "pd-x-delegacia", "pd-padre-e-encontrado-morto", "pd-x-carro", "pd-suspeito-preso-indicou-localizacao-de-padre-morto", "pd-x-camera"],
+    credito: "",
+    pos: { "pd-x-camera": "62% 40%", "pd-x-padre-sorri": "50% 20%", "pd-padre-es": "50% 25%", "pd-padre-paulo-regis": "40% 30%" },
   },
   {
-    id: "Lomo-Mercia",
+    id: "Lomo-Mercia", T: 66,
     manchete: "🚨 2010: a advogada Mércia Nakashima desaparece em SP; o carro dela é achado dentro de uma represa e o ex-namorado é condenado",
-    fotos: ["lm-me-q3", "lm-me-q6", "lm-me-q2", "lm-me-q7", "lm-me-q5", "lm-me-q1", "lm-me-q4", "lm-me-q6"],
-    largas: ["lm-me-w1", "lm-me-w2", "lm-me-w1"],
-    credito: "Imagens: reprodução · TV e imprensa de SP",
+    fotos: ["lm-me-q3", "lm-me-q6", "lm-me-q2", "lm-me-q7", "lm-me-q5", "lm-me-q8", "lm-me-q11", "lm-me-q1", "lm-me-q9", "lm-me-q4", "lm-me-q10", "lm-me-q12"],
+    largas: ["lm-me-w1", "lm-me-w2", "lm-me-w4", "lm-me-w1", "lm-me-q11", "lm-me-w2"],
+    credito: "",
     pos: { "lm-me-q6": "30% 40%", "lm-me-q1": "45% 60%" },
   },
   {
-    id: "Lomo-Eliza",
-    manchete: "🚨 2010: Eliza Samudio desaparece depois de pedir na Justiça o reconhecimento do filho; o corp0 dela nunca foi encontrado",
-    fotos: ["lm-el-q1", "lm-el-q5", "lm-el-q3", "lm-el-q7", "lm-el-q2", "lm-el-q4"],
-    largas: ["lm-el-w1", "lm-el-w2", "lm-el-w1"],
-    credito: "Imagens: reprodução · TV e imprensa",
-    pos: { "lm-el-q5": "62% 30%" },
+    id: "Lomo-Angela", T: 66,
+    manchete: "🚨 1976: Ângela Diniz, a “Pantera de Minas”, é mort4 pelo namorado em Búzios; no 1º júri, a defesa disse que ele agiu “em defesa da honra”",
+    fotos: ["lm-ad-q1", "lm-ad-q8", "lm-ad-q2", "lm-ad-q3", "lm-ad-q6", "lm-ad-q4", "lm-ad-q7", "lm-ad-q5"],
+    largas: ["lm-ad-w3", "lm-ad-w1", "lm-ad-q2", "lm-ad-w3", "lm-ad-w1", "lm-ad-q3"],
+    credito: "",
   },
   {
-    id: "Lomo-DomBruno",
+    id: "Lomo-DomBruno", T: 66,
     manchete: "🚨 2022: o jornalista Dom Phillips e o indigenista Bruno Pereira desaparecem na Amazônia; 10 dias depois, um pescador confessa o cr1me",
-    fotos: ["lm-db-q1", "lm-db-q2", "lm-db-q5", "lm-db-q4", "lm-db-q3", "lm-db-q6", "lm-db-q7", "lm-db-q1"],
-    largas: ["lm-db-w4", "lm-db-w1", "lm-db-w4"],
-    credito: "Imagens: reprodução · TV e imprensa",
+    fotos: ["lm-db-q1", "lm-db-q2", "lm-db-q5", "lm-db-q4", "lm-db-q3", "lm-db-q8", "lm-db-q6", "lm-db-q9", "lm-db-q7", "lm-db-q1"],
+    largas: ["lm-db-w4", "lm-db-w5", "lm-db-w1", "lm-db-w7", "lm-db-w6", "lm-db-w4"],
+    credito: "",
+    pos: { "lm-db-q2": "50% 5%" },
   },
   {
-    id: "Lomo-Acioli",
+    id: "Lomo-Acioli", T: 66,
     manchete: "🚨 2011: a juíza Patrícia Acioli, que mandava prender policiais, é executada na porta de casa; quem atirou eram policiais militares",
-    fotos: ["lm-pa-q4", "lm-pa-q1", "lm-pa-q2", "lm-pa-q3"],
-    largas: ["lm-pa-w1", "lm-pa-w3", "lm-pa-w2"],
-    credito: "Imagens: reprodução · TV e imprensa do RJ",
+    fotos: ["lm-pa-q4", "lm-pa-q1", "lm-pa-q2", "lm-pa-q7", "lm-pa-q3", "lm-pa-q6", "lm-pa-q9", "lm-pa-q4"],
+    largas: ["lm-pa-w1", "lm-pa-w3", "lm-pa-w2", "lm-pa-w1", "lm-pa-w3", "lm-pa-w2"],
+    credito: "",
     pos: { "lm-pa-q1": "15% 50%" },
   },
 ];
