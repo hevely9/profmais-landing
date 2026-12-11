@@ -8,7 +8,7 @@ export const CapaUS: React.FC<{ img: string; pos?: string; topo: string; linha: 
   return <AbsoluteFill style={{ background: "#000" }}>
     <Img src={staticFile(`img/${img}.jpg`)} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: h, objectFit: "cover", objectPosition: pos, filter: "grayscale(0.85) contrast(1.15) brightness(0.62)" }} />
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.92) 85%)" }} />
-    <div style={{ position: "absolute", left: 110, top: 330 + m, display: "flex", alignItems: "center", gap: 16 }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 960 + m, display: "flex", justifyContent: "center", alignItems: "center", gap: 16 }}>
       <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 52, letterSpacing: "0.12em", color: "#fff" }}>ÁLIBI</div>
       <div style={{ background: VERM, color: "#fff", fontFamily: MONT, fontWeight: 800, fontSize: 28, letterSpacing: "0.12em", padding: "8px 14px" }}>CASO REAL</div>
     </div>

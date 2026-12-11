@@ -5,7 +5,7 @@ import { FortHood, ctxFH } from "./v/fortHood";
 import { CraigBell, ctxCB } from "./v/craigBell";
 import { CapaUS } from "./v/capaUS";
 // entrada isolada: casos dos EUA (Fort Hood e Craig Bell), formato telejornal
-const fh = { img: "us-fh-mug1", pos: "50% 25%", topo: "17 ANOS DEPOIS", linha: "O atirador de Fort Hood foi fuzilado no mesmo lugar do ataque." };
+const fh = { img: "us-fh-army1", pos: "50% 20%", topo: "17 ANOS DEPOIS", linha: "O atirador de Fort Hood foi fuzilado no mesmo lugar do ataque." };
 const cb = { img: "us-cb-bell4", pos: "50% 20%", topo: "DE FOLGA", linha: "O chefe de polícia flagrou ladrões na porta de casa." };
 export const RootUS: React.FC = () => <>
   <Composition id="FortHood" component={FortHood} durationInFrames={ctxFH.TOTAL} fps={FPS} width={1080} height={1920} />
