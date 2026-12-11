@@ -4,7 +4,7 @@ import { MONT, SANS, SERIF, q } from "../kit";
 
 // ÁLIBI · PILOTO "O NARRADOR" (formato apresentador): o narrador no estúdio, e as imagens
 // entram no tempo da fala (na frente do peito ou em tela cheia). Voz provisória (TTS local).
-const T = 31;
+const T = 35.5;
 export const PL_FRAMES = q(T);
 const VERM = "#E0353F", OSSO = "#ECE7DC";
 
@@ -103,10 +103,22 @@ const Fim: React.FC = () => {
   return <AbsoluteFill style={{ background: `rgba(5,5,6,${0.92 * k})`, alignItems: "center", justifyContent: "center", opacity: k }}>
     <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 150, letterSpacing: ".14em", color: OSSO }}>ÁLIBI</div>
     <div style={{ fontFamily: MONT, fontWeight: 800, fontSize: 40, color: VERM, letterSpacing: ".12em", marginTop: 10 }}>O NARRADOR</div>
+    <BoasVindas />
   </AbsoluteFill>;
 };
 
-const sfx: [string, number, number][] = [["whoosh", 2.3, .35], ["whoosh", 5.6, .35], ["tique", 9.4, .4], ["whoosh", 13.05, .35], ["tique", 15.7, .4], ["impacto", 17.8, .55], ["whoosh", 20.2, .35], ["carimbo", 22.62, .6], ["impacto", 28.4, .5]];
+const BoasVindas: React.FC = () => {
+  const t = useS();
+  const k = interpolate(t, [30.6, 31.4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const k2 = interpolate(t, [31.6, 32.4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return <div style={{ position: "absolute", left: 80, right: 80, top: 1180, textAlign: "center", opacity: k, transform: `translateY(${(1 - k) * 30}px)` }}>
+    <div style={{ fontFamily: "Courier", fontWeight: 700, fontSize: 32, letterSpacing: ".2em", color: "rgba(236,231,220,.7)" }}>BEM-VINDO AO TIME</div>
+    <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 92, color: OSSO, marginTop: 18, lineHeight: 1.05 }}>Iderlindo Lopes</div>
+    <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 700, fontSize: 40, color: "rgba(236,231,220,.8)", marginTop: 40, opacity: k2 }}>com carinho, Cauê & Claude</div>
+  </div>;
+};
+
+const sfx: [string, number, number][] = [["whoosh", 2.3, .35], ["whoosh", 5.6, .35], ["tique", 9.4, .4], ["whoosh", 13.05, .35], ["tique", 15.7, .4], ["impacto", 17.8, .55], ["whoosh", 20.2, .35], ["carimbo", 22.62, .6], ["impacto", 28.4, .5], ["carimbo", 30.6, .35]];
 
 export const Piloto: React.FC = () => <AbsoluteFill style={{ background: "#000" }}>
   <Narrador />
