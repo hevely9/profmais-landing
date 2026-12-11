@@ -21,15 +21,18 @@ const W: [string, number, number][] = [
 ];
 const CHAVE = /^(corrida|kátia|36|motorista|aplicativo|cáceres|passageiro|paradas|casa|voltou|colegas|carro|abandonado|polícia|hoje)/i;
 // legenda em blocos de até 3 palavras, quebrando no fim de frase
-const blocos: { a: number; b: number; ws: [string, number, number][] }[] = [];
-{
+type Bloco = { a: number; b: number; ws: [string, number, number][] };
+const mkBlocos = (W: [string, number, number][]) => {
+  const blocos: Bloco[] = [];
   let cur: [string, number, number][] = [];
   W.forEach((w, i) => {
     cur.push(w);
     const fim = /[.,]$/.test(w[0]) || cur.length === 3 || i === W.length - 1;
     if (fim) { blocos.push({ a: cur[0][1], b: cur[cur.length - 1][2], ws: cur }); cur = []; }
   });
-}
+  return blocos;
+};
+const BLOCOS = mkBlocos(W);
 
 const useS = () => useCurrentFrame() / 30;
 
@@ -87,7 +90,7 @@ const Cheia: React.FC<{ r: [number, number]; src: string; tag: string; cinza?: b
   </AbsoluteFill>;
 };
 
-const Legenda: React.FC = () => {
+const Legenda: React.FC<{ blocos: Bloco[] }> = ({ blocos }) => {
   const t = useS();
   const b = blocos.find((x) => t >= x.a - 0.05 && t <= x.b + 0.35);
   if (!b) return null;
@@ -120,7 +123,8 @@ const BoasVindas: React.FC = () => {
 
 const sfx: [string, number, number][] = [["whoosh", 2.3, .35], ["whoosh", 5.6, .35], ["tique", 9.4, .4], ["whoosh", 13.05, .35], ["tique", 15.7, .4], ["impacto", 17.8, .55], ["whoosh", 20.2, .35], ["carimbo", 22.62, .6], ["impacto", 28.4, .5], ["carimbo", 30.6, .35]];
 
-export const Piloto: React.FC = () => <AbsoluteFill style={{ background: "#000" }}>
+export type PilotoProps = { voz?: string; palavras?: [string, number, number][]; rotulo?: string };
+export const Piloto: React.FC<PilotoProps> = ({ voz = "audio/pl-voz.mp3", palavras, rotulo = "● PILOTO · VOZ PROVISÓRIA" }) => <AbsoluteFill style={{ background: "#000" }}>
   <Narrador />
   <Pop r={[2.4, 5.55]} src="kt-katia2" nome="Kátia Aparecida, 36 anos" />
   <Cheia r={[5.6, 9.3]} src="kt-selfie" tag="MOTORISTA DE APLICATIVO · CÁCERES (MT)" />
@@ -129,11 +133,11 @@ export const Piloto: React.FC = () => <AbsoluteFill style={{ background: "#000" 
   <Cartao r={[15.7, 17.75]} l1="SEGUNDA PARADA" l2="A CASA DELE" />
   <Cheia r={[17.8, 20.1]} src="kt-katia" tag="KÁTIA NUNCA MAIS VOLTOU" cinza />
   <Pop r={[20.2, 24.7]} src="kt-carro" nome="O carro dela" w={600} h={470} rot={-2} carimbo={[22.62, "ABANDONADO"]} />
-  <Legenda />
-  <div style={{ position: "absolute", top: 90, left: 60, fontFamily: "Courier", fontWeight: 700, fontSize: 26, letterSpacing: ".18em", color: "rgba(236,231,220,.7)" }}>● PILOTO · VOZ PROVISÓRIA</div>
+  <Legenda blocos={palavras ? mkBlocos(palavras) : BLOCOS} />
+  <div style={{ position: "absolute", top: 90, left: 60, fontFamily: "Courier", fontWeight: 700, fontSize: 26, letterSpacing: ".18em", color: "rgba(236,231,220,.7)" }}>{rotulo}</div>
   <div style={{ position: "absolute", top: 86, right: 60, fontFamily: SERIF, fontWeight: 900, fontSize: 40, letterSpacing: ".14em", color: OSSO }}>ÁLIBI</div>
   <Fim />
-  <Audio src={staticFile("audio/pl-voz.mp3")} />
+  <Audio src={staticFile(voz)} />
   <Audio src={staticFile("audio/kt-trilha-mix.mp3")} volume={0.16} />
   {sfx.map(([s, r, v], i) => <Sequence key={i} from={q(r)} durationInFrames={q(2.5)}><Audio src={staticFile(`audio/${s}.mp3`)} volume={v} /></Sequence>)}
 </AbsoluteFill>;
