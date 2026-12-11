@@ -69,7 +69,7 @@ export const LOMOS: Lomo[] = [
     fotos: ["lm-me-q3", "lm-me-q6", "lm-me-q2", "lm-me-q7", "lm-me-q5", "lm-me-q1", "lm-me-q4", "lm-me-q6"],
     largas: ["lm-me-w1", "lm-me-w2", "lm-me-w1"],
     credito: "Imagens: reprodução · TV e imprensa de SP",
-    pos: { "lm-me-q6": "30% 40%" },
+    pos: { "lm-me-q6": "30% 40%", "lm-me-q1": "45% 60%" },
   },
   {
     id: "Lomo-Eliza",
@@ -92,5 +92,6 @@ export const LOMOS: Lomo[] = [
     fotos: ["lm-pa-q4", "lm-pa-q1", "lm-pa-q2", "lm-pa-q3"],
     largas: ["lm-pa-w1", "lm-pa-w3", "lm-pa-w2"],
     credito: "Imagens: reprodução · TV e imprensa do RJ",
+    pos: { "lm-pa-q1": "15% 50%" },
   },
 ];
