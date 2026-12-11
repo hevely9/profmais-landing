@@ -286,9 +286,10 @@ export const Padre: React.FC = () => (
     </Plano>
     {/* despedida */}
     <Plano r={[240.0, 244.1]}>
-      <FotoCheia src="pd-padre-es" r={[240.0, 244.1]} credito={CR_RS} a={0.45} pos="50% 30%" />
-      <Rotulo r={240.2} texto="BISPO AUXILIAR DE VITÓRIA" top={260} size={40} />
-      <Faixa r={242.3} texto="DOM ANDERSON FRANKLIN" top={1060} size={52} />
+      <FotoCheia src="pd-c-rodsol" r={[240.0, 244.1]} credito={CR_LOC} a={0.5} zoom={[1.05, 1.15]} />
+      <Rotulo r={240.2} texto="BISPO AUXILIAR DE VITÓRIA" top={760} size={40} />
+      <Faixa r={242.3} texto="DOM ANDERSON FRANKLIN" top={860} size={52} />
+      <Rotulo r={242.8} texto="SOBRE O PADRE:" top={980} size={36} />
     </Plano>
     <Plano r={[244.1, 248.8]}>
       <FotoCheia src="pd-padre-paulo-regis" r={[244.1, 248.8]} credito={CR_RS} a={0.45} pos="45% 35%" />
