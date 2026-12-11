@@ -39,7 +39,7 @@ drone = lp(drone, 420) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.05 * t))
 ar = lp(rng.standard_normal(N), 900) ; ar = hp(ar, 200) * 0.25
 g_drone = env([(0, .55), (21, .7), (23, .35), (60, .4), (64, .6), (99, .85), (101, .6), (128, .55), (150, .75), (184, .85), (186, .45),
                (229, .7), (240, .3), (250, .25), (252.2, .15), (255.3, 0)])
-add((drone * 0.11 + ar * 0.05) * g_drone)
+add((drone * 0.08 + ar * 0.035) * g_drone)
 
 # ── 2. PAD de acordes (Dm – Bb – Gm – A), entra nas partes humanas ──
 prog = [[50, 53, 57], [46, 50, 53], [43, 46, 50], [45, 49, 52]]
@@ -55,9 +55,22 @@ for k in range(int(DUR / CH) + 1):
             i = int(t0 * SR); j = min(N, i + len(x))
             (pad if side == 0 else padR)[i:j] += x[: j - i]
 pad = lp(pad, 1400); padR = lp(padR, 1400)
-g_pad = env([(0, 0), (20, 0), (24, .9), (58, .9), (64, .35), (95, .3), (99, 0), (126, 0), (130, .3), (150, .2), (185, .2), (188, .45),
-             (228, .45), (231, .2), (239, .3), (242, 1.0), (251, 1.0), (254, .5), (255.3, 0)])
+g_pad = env([(0, 0), (1.5, .55), (22, .55), (24, .85), (58, .85), (64, .6), (99, .5), (128, .55), (185, .55), (188, .7), (240, .7), (242, .9), (251, .9), (254.5, .4), (255.3, 0)])
 L += pad * g_pad * 0.022; R += padR * g_pad * 0.022
+
+
+# ── 2b. ARPEJO contínuo e leve (o "fundo musical" do vídeo inteiro) ──
+def ep(f, d=1.6):
+    s_ = np.arange(int(d * SR)) / SR
+    x = (np.sin(2 * np.pi * f * s_) + 0.25 * np.sin(2 * np.pi * 2 * f * s_) * np.exp(-s_ * 6)) * np.exp(-s_ * 2.2)
+    return x * np.minimum(1, s_ / 0.006)
+passo = CH / 8
+for k in range(int(DUR / passo)):
+    x0 = k * passo
+    if x0 < 1.0 or x0 > 252.0: continue
+    ac = prog[int(x0 // CH) % 4]
+    m = (ac + [ac[0] + 12])[[0, 1, 2, 3, 2, 1, 2, 1][k % 8]] + 12
+    add(lp(ep(nota(m)), 2500), x0, 0.032 * (0.85 if k % 2 else 1.0), pan=(0.25 if k % 2 else -0.25))
 
 # ── 3. PIANO (motivo em Ré menor), parte do padre e homenagem final ──
 def piano(f, d=3.5):
