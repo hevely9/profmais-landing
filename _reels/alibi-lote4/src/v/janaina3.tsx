@@ -118,8 +118,12 @@ export const Janaina3: React.FC = () => (
       <Numeros top={560} size={170} itens={[{ r: 30.2, v: 4, rot: "DIAS DEPOIS" }]} />
       <Card r={32.0} texto="ZONA RURAL DE TAPEROÁ (BA)" size={42} />
     </Plano>
-    <Plano r={[35.3, 41.2]}>
-      <Fundo src="j2-f2" r={[35.3, 41.2]} a={0.75} />
+    <Plano r={[35.3, 37.6]}>
+      <M s="j2-f2" r={[35.3, 37.6]} z={[1.0, 1.1]} />
+      <Card r={35.4} texto="SEGUNDO O DELEGADO" size={42} />
+    </Plano>
+    <Plano r={[37.6, 41.2]}>
+      <Fundo src="j2-f2" r={[37.6, 41.2]} a={0.75} />
       <Rebobina r={37.6} de={27} ate={13} fmt={(n) => `${n}/11`} sub="A DISCUSSÃO" />
     </Plano>
 
