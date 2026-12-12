@@ -4,12 +4,17 @@ import { FPS } from "./kit";
 import { FortHood, ctxFH } from "./v/fortHood";
 import { CraigBell, ctxCB } from "./v/craigBell";
 import { CapaUS } from "./v/capaUS";
+import { Janaina3, ctxJ3 } from "./v/janaina3";
 // entrada isolada: casos dos EUA (Fort Hood e Craig Bell), formato telejornal
 const fh = { img: "us-fh-army1", pos: "50% 20%", topo: "17 ANOS DEPOIS", linha: "O atirador de Fort Hood foi fuzilado no mesmo lugar do ataque." };
 const cb = { img: "us-cb-bell4", pos: "50% 20%", topo: "DE FOLGA", linha: "O chefe de polícia flagrou ladrões na porta de casa." };
+const j3 = { img: "j2-f1", pos: "50% 22%", topo: "SEIS PRESOS", linha: "A polícia diz que a morte da Janaína foi planejada por um grupo." };
 export const RootUS: React.FC = () => <>
   <Composition id="FortHood" component={FortHood} durationInFrames={ctxFH.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="CraigBell" component={CraigBell} durationInFrames={ctxCB.TOTAL} fps={FPS} width={1080} height={1920} />
+  <Composition id="Janaina3" component={Janaina3} durationInFrames={ctxJ3.TOTAL} fps={FPS} width={1080} height={1920} />
+  <Composition id="Capa-J3" component={CapaUS} defaultProps={j3} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+  <Composition id="Capa34-J3" component={CapaUS} defaultProps={{ ...j3, h: 1440 }} durationInFrames={1} fps={FPS} width={1080} height={1440} />
   <Composition id="Capa-FH" component={CapaUS} defaultProps={fh} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa-CB" component={CapaUS} defaultProps={cb} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa34-FH" component={CapaUS} defaultProps={{ ...fh, h: 1440 }} durationInFrames={1} fps={FPS} width={1080} height={1440} />

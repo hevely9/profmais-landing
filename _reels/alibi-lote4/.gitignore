@@ -36,3 +36,6 @@ public/img/tc-*
 public/img/lm-*
 public/img/us-*
 public/audio/us-*
+
+# Janaína (coletiva): transcrição com nomes de investigados fica só local
+public/palavras-jan3.json
