@@ -200,8 +200,12 @@ export const Lancini: React.FC = () => (
       <M s="jl-jess2" r={[65.2, 68.5]} z={[1.0, 1.08]} pb={0.7} />
       <Carimbo r={66.8} texto="FORAGIDA" y={1035} size={80} rot={-5} />
     </Plano>
-    <Plano r={[68.5, 75.3]}>
-      <VBox src="jl-bars" r0={68.5} z={[1.0, 1.15]} dur={6.8} />
+    <Plano r={[68.5, 72.0]}>
+      <VBox src="jl-bars" r0={68.5} z={[1.0, 1.12]} dur={3.5} />
+      <Numeros top={965} itens={[{ r: 70.6, v: 30, rot: "ANOS · JESSICA" }, { r: 73.82, v: 14, rot: "ANOS · A MÃE" }]} />
+    </Plano>
+    <Plano r={[72.0, 75.3]} soco={false}>
+      <VBox src="jl-corr3" r0={72.0} z={[1.0, 1.1]} dur={3.3} />
       <Numeros top={965} itens={[{ r: 70.6, v: 30, rot: "ANOS · JESSICA" }, { r: 73.82, v: 14, rot: "ANOS · A MÃE" }]} />
     </Plano>
     <Plano r={[75.3, 79.4]}>
@@ -223,7 +227,7 @@ export const Lancini: React.FC = () => (
       <Card r={85.8} texto="PRISÃO DE HAREN · BRUXELAS" size={42} />
     </Plano>
     <Plano r={[89.4, 93.3]}>
-      <VBox src="jl-vis" r0={89.4} z={[1.0, 1.12]} />
+      <VBox src="jl-vis" r0={89.4} ar={1080 / 770} z={[1.0, 1.12]} />
       <Card r={89.6} texto="VISITA DE DOMINGO" size={46} />
     </Plano>
     <Plano r={[93.3, 98.3]}>
@@ -268,7 +272,7 @@ export const Lancini: React.FC = () => (
       <Cr t={CR_COM} />
     </Plano>
     <Plano r={[125.9, 129.7]}>
-      <VBox src="jl-corr3" r0={125.9} z={[1.0, 1.1]} />
+      <VBox src="jl-corr3" r0={125.9} from={4.5} z={[1.0, 1.1]} />
       <Card r={127.3} texto="AS FILHAS SABIAM DO PLANO?" size={42} />
     </Plano>
     <Plano r={[129.7, 133.0]}>

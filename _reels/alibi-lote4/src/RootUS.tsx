@@ -10,7 +10,7 @@ import { Lancini, ctxJL } from "./v/lancini";
 const fh = { img: "us-fh-army1", pos: "50% 20%", topo: "17 ANOS DEPOIS", linha: "O atirador de Fort Hood foi fuzilado no mesmo lugar do ataque." };
 const cb = { img: "us-cb-bell4", pos: "50% 20%", topo: "DE FOLGA", linha: "O chefe de polícia flagrou ladrões na porta de casa." };
 const j3 = { img: "j2-f1", pos: "50% 22%", topo: "SEIS PRESOS", linha: "A polícia diz que a morte da Janaína foi planejada por um grupo." };
-const jl = { img: "jl-selfie", pos: "50% 30%", topo: "NO LUGAR DA FILHA", linha: "Condenada a 30 anos, ela saiu da prisão com a roupa da filha de 15." };
+const jl = { img: "jl-capa", pos: "50% 30%", topo: "NO LUGAR DA FILHA", linha: "Condenada a 30 anos, ela saiu da prisão com a roupa da filha de 15." };
 export const RootUS: React.FC = () => <>
   <Composition id="FortHood" component={FortHood} durationInFrames={ctxFH.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="CraigBell" component={CraigBell} durationInFrames={ctxCB.TOTAL} fps={FPS} width={1080} height={1920} />
