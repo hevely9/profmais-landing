@@ -8,11 +8,14 @@ import { Janaina3, ctxJ3 } from "./v/janaina3";
 import { Lancini, ctxJL } from "./v/lancini";
 import { Priscila, ctxPB } from "./v/priscila";
 import { BoaVista, ctxBV } from "./v/boavista";
+import { CarTele } from "./v/cartele";
 // entrada isolada: casos dos EUA (Fort Hood e Craig Bell), formato telejornal
 const fh = { img: "us-fh-army1", pos: "50% 20%", topo: "17 ANOS DEPOIS", linha: "O atirador de Fort Hood foi fuzilado no mesmo lugar do ataque." };
 const cb = { img: "us-cb-bell4", pos: "50% 20%", topo: "DE FOLGA", linha: "O chefe de polícia flagrou ladrões na porta de casa." };
 const j3 = { img: "j2-f1", pos: "50% 22%", topo: "SEIS PRESOS", linha: "A polícia diz que a morte da Janaína foi planejada por um grupo." };
 const bv = { img: "bv-risoleide", pos: "50% 25%", topo: "ELA TINHA MEDIDA PROTETIVA", linha: "Mulher e irmão mortos a facão em Boa Vista (RR)." };
+const cbv = (id: string, p: React.ComponentProps<typeof CarTele>) => <Composition id={id} component={CarTele as React.FC<any>} defaultProps={p} durationInFrames={1} fps={FPS} width={1080} height={1920} />;
+const G1 = "Reprodução · g1 RR / arquivo pessoal";
 const pb = { img: "pb-vitorufc", pos: "50% 15%", topo: "22 ANOS SEM RESPOSTA", linha: "A irmã de Vitor Belfort saiu para almoçar e sumiu." };
 const jl = { img: "jl-capa", pos: "50% 30%", topo: "NO LUGAR DA FILHA", linha: "Condenada a 30 anos, ela saiu da prisão com a roupa da filha de 15." };
 export const RootUS: React.FC = () => <>
@@ -28,6 +31,10 @@ export const RootUS: React.FC = () => <>
   <Composition id="Lancini" component={Lancini} durationInFrames={ctxJL.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa-JL" component={CapaUS} defaultProps={jl} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa34-JL" component={CapaUS} defaultProps={{ ...jl, h: 1440 }} durationInFrames={1} fps={FPS} width={1080} height={1440} />
+  {cbv("Car-BV-1", { img: "bv-risoleide", ar: 2600 / 2001, pos: "50% 30%", n: 1, total: 4, hora: "SÁB 12/12 · BOA VISTA (RR)", sec: "URGENTE · RORAIMA", credito: "Reprodução · g1 RR", size: 78, linhas: [{ t: "Ela tinha" }, { t: "MEDIDA PROTETIVA", d: true }, { t: "contra o ex." }], sub: "Risoleide da Silva Alho, 32 anos." })}
+  {cbv("Car-BV-2", { img: "bv-suspeito", ar: 1632 / 1974, pos: "50% 30%", n: 2, total: 4, hora: "O SUSPEITO · 31 ANOS", sec: "O EX-COMPANHEIRO", credito: G1, linhas: [{ t: "Ele usava" }, { t: "TORNOZELEIRA", d: true }, { t: "eletrônica." }], sub: "E já cumpria pena por outros crimes, segundo a SESP." })}
+  {cbv("Car-BV-3", { img: "bv-facao", ar: 1000 / 756, n: 3, total: 4, hora: "SÁB · 10H15", sec: "DISTRITO INDUSTRIAL", credito: G1, linhas: [{ t: "Pulou o muro" }, { t: "COM UM FACÃO", d: true }, { t: "e invadiu a casa." }], sub: "Risoleide estava com o irmão, Luiz Carlos, 34." })}
+  {cbv("Car-BV-4", { img: "bv-preso", ar: 1632 / 1974, pos: "50% 25%", n: 4, total: 4, hora: "PRESO NA MESMA NOITE", sec: "A VIRADA", credito: G1, size: 76, linhas: [{ t: "Mas o primeiro" }, { t: "a ser atacado" }, { t: "NÃO ERA ELA.", d: true }], final: { pergunta: "Quer saber por quê?", palavra: "RORAIMA", resto: "que a reportagem completa vai pro perfil." } })}
   <Composition id="BoaVista" component={BoaVista} durationInFrames={ctxBV.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa-BV" component={CapaUS} defaultProps={bv} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa34-BV" component={CapaUS} defaultProps={{ ...bv, h: 1440 }} durationInFrames={1} fps={FPS} width={1080} height={1440} />
