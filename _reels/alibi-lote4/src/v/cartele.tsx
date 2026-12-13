@@ -11,10 +11,11 @@ export type CarTeleProps = {
   img: string; ar: number; pos?: string; n: number; total: number; hora: string; sec: string;
   linhas: { t: string; d?: boolean }[]; size?: number; sub?: string; credito: string;
   final?: { pergunta: string; palavra: string; resto: string };
+  fim?: string;
 };
 
 const W = 900;
-export const CarTele: React.FC<CarTeleProps> = ({ img, ar, pos = "50% 35%", n, total, hora, sec, linhas, size = 86, sub, credito, final }) => {
+export const CarTele: React.FC<CarTeleProps> = ({ img, ar, pos = "50% 35%", n, total, hora, sec, linhas, size = 86, sub, credito, final, fim }) => {
   const src = staticFile(`img/${img}.jpg`);
   const maxH = final ? 520 : 600;
   let w = W, h = W / ar;
@@ -51,7 +52,7 @@ export const CarTele: React.FC<CarTeleProps> = ({ img, ar, pos = "50% 35%", n, t
     <div style={{ position: "absolute", left: 0, right: 0, top: top + maxH + 50 }}>
       <div style={{ marginLeft: 90, marginRight: 90, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
         <div style={{ background: "#fff", padding: "6px 16px", fontFamily: MONT, fontWeight: 800, fontSize: 28, color: VERM, letterSpacing: "0.05em" }}>{sec}</div>
-        {!final && <div style={{ fontFamily: MONT, fontWeight: 800, fontSize: 32, color: "#fff", display: "flex", alignItems: "center", gap: 10, paddingBottom: 4 }}>arrasta <span style={{ fontSize: 44, color: VERM, lineHeight: 0.8 }}>→</span></div>}
+        {!final && !fim && <div style={{ fontFamily: MONT, fontWeight: 800, fontSize: 32, color: "#fff", display: "flex", alignItems: "center", gap: 10, paddingBottom: 4 }}>arrasta <span style={{ fontSize: 44, color: VERM, lineHeight: 0.8 }}>→</span></div>}
       </div>
       <div style={{ height: 10, background: `linear-gradient(90deg, ${VERM} 0%, ${VERM} 80%, #8E0F14 100%)`, marginTop: 0 }} />
       <div style={{ marginLeft: 90, marginRight: 90, marginTop: 26 }}>
@@ -59,6 +60,7 @@ export const CarTele: React.FC<CarTeleProps> = ({ img, ar, pos = "50% 35%", n, t
           <div style={{ fontFamily: MONT, fontWeight: 800, fontSize: size, lineHeight: 1.06, color: l.d ? "#111" : "#fff", background: l.d ? "#fff" : "none", padding: l.d ? "2px 16px 8px" : "0 0 2px", margin: l.d ? "8px 0" : 0, boxShadow: l.d ? `-10px 0 0 ${VERM}` : "none", textShadow: l.d ? "none" : "0 4px 22px rgba(0,0,0,0.95)" }}>{l.t}</div>
         </div>)}
         {sub && <div style={{ marginTop: 18, fontFamily: SANS, fontWeight: 600, fontSize: 38, lineHeight: 1.25, color: "rgba(255,255,255,0.88)" }}>{sub}</div>}
+        {fim && <div style={{ marginTop: 26, padding: "18px 24px", borderLeft: `10px solid ${VERM}`, background: "rgba(255,255,255,0.1)", fontFamily: SANS, fontWeight: 800, fontSize: 36, color: "#fff" }}>{fim}</div>}
         {final && <div style={{ marginTop: 26, padding: "22px 26px", borderLeft: `10px solid ${VERM}`, background: "rgba(255,255,255,0.1)" }}>
           <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 40, color: "#fff", lineHeight: 1.2 }}>{final.pergunta}</div>
           <div style={{ marginTop: 10, fontFamily: SANS, fontWeight: 800, fontSize: 40, color: "#fff", lineHeight: 1.2 }}>Comenta <span style={{ background: VERM, padding: "0 12px" }}>{final.palavra}</span> {final.resto}</div>
