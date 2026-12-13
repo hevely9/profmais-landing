@@ -6,10 +6,12 @@ import { CraigBell, ctxCB } from "./v/craigBell";
 import { CapaUS } from "./v/capaUS";
 import { Janaina3, ctxJ3 } from "./v/janaina3";
 import { Lancini, ctxJL } from "./v/lancini";
+import { Priscila, ctxPB } from "./v/priscila";
 // entrada isolada: casos dos EUA (Fort Hood e Craig Bell), formato telejornal
 const fh = { img: "us-fh-army1", pos: "50% 20%", topo: "17 ANOS DEPOIS", linha: "O atirador de Fort Hood foi fuzilado no mesmo lugar do ataque." };
 const cb = { img: "us-cb-bell4", pos: "50% 20%", topo: "DE FOLGA", linha: "O chefe de polícia flagrou ladrões na porta de casa." };
 const j3 = { img: "j2-f1", pos: "50% 22%", topo: "SEIS PRESOS", linha: "A polícia diz que a morte da Janaína foi planejada por um grupo." };
+const pb = { img: "pb-vitorufc", pos: "50% 15%", topo: "22 ANOS SEM RESPOSTA", linha: "A irmã de Vitor Belfort saiu para almoçar e sumiu." };
 const jl = { img: "jl-capa", pos: "50% 30%", topo: "NO LUGAR DA FILHA", linha: "Condenada a 30 anos, ela saiu da prisão com a roupa da filha de 15." };
 export const RootUS: React.FC = () => <>
   <Composition id="FortHood" component={FortHood} durationInFrames={ctxFH.TOTAL} fps={FPS} width={1080} height={1920} />
@@ -24,4 +26,7 @@ export const RootUS: React.FC = () => <>
   <Composition id="Lancini" component={Lancini} durationInFrames={ctxJL.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa-JL" component={CapaUS} defaultProps={jl} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa34-JL" component={CapaUS} defaultProps={{ ...jl, h: 1440 }} durationInFrames={1} fps={FPS} width={1080} height={1440} />
+  <Composition id="Priscila" component={Priscila} durationInFrames={ctxPB.TOTAL} fps={FPS} width={1080} height={1920} />
+  <Composition id="Capa-PB" component={CapaUS} defaultProps={pb} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+  <Composition id="Capa34-PB" component={CapaUS} defaultProps={{ ...pb, h: 1440 }} durationInFrames={1} fps={FPS} width={1080} height={1440} />
 </>;
