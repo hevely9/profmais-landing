@@ -136,4 +136,20 @@ export const LOMOS: Lomo[] = [
     credito: "",
     pos: {},
   },
+  {
+    id: "Lomo-Gabrielle", T: 66, passo: 4,
+    manchete: "🚨 Gabrielle, de 24 anos, gravou um vídeo contando que estava sendo perseguida pelo ex; três dias depois, foi encontrada sem vida dentro de casa, no RJ. O ex-namorado foi preso",
+    fotos: ["lm-gb-q1", "lm-gb-q3", "lm-gb-q2", "lm-gb-q4"],
+    largas: ["lm-gb-w1", "lm-gb-w2", "lm-gb-w1", "lm-gb-w2", "lm-gb-w1", "lm-gb-w2"],
+    credito: "",
+    pos: { "lm-gb-q1": "50% 40%", "lm-gb-q2": "50% 45%", "lm-gb-q3": "60% 40%", "lm-gb-q4": "55% 40%" },
+  },
+  {
+    id: "Lomo-Bianca", T: 66, passo: 4,
+    manchete: "🚨 Cantora sertaneja Bianca Almeida, de 25 anos, é encontrada desacordada em casa, no interior de SP, e não resiste; dois meses antes, ela tinha perdido a mãe",
+    fotos: ["lm-bi-q2", "lm-bi-q4", "lm-bi-q3", "lm-bi-q1", "lm-bi-q4", "lm-bi-q2", "lm-bi-q1", "lm-bi-q3"],
+    largas: ["lm-bi-w1", "lm-bi-w2", "lm-bi-w3", "lm-bi-w4", "lm-bi-w1", "lm-bi-w3"],
+    credito: "",
+    pos: { "lm-bi-q1": "50% 8%", "lm-bi-q2": "50% 20%", "lm-bi-q3": "50% 30%", "lm-bi-q4": "50% 10%" },
+  },
 ];
