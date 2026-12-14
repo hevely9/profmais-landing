@@ -8,6 +8,7 @@ import { Janaina3, ctxJ3 } from "./v/janaina3";
 import { Lancini, ctxJL } from "./v/lancini";
 import { Priscila, ctxPB } from "./v/priscila";
 import { BoaVista, ctxBV } from "./v/boavista";
+import { Danilo, ctxDN } from "./v/danilo";
 import { CarTele } from "./v/cartele";
 // entrada isolada: casos dos EUA (Fort Hood e Craig Bell), formato telejornal
 const fh = { img: "us-fh-army1", pos: "50% 20%", topo: "17 ANOS DEPOIS", linha: "O atirador de Fort Hood foi fuzilado no mesmo lugar do ataque." };
@@ -40,6 +41,7 @@ export const RootUS: React.FC = () => <>
   {cbv("Car-LV-3", { img: "lv-brincos", ar: 880 / 1260, n: 3, total: 4, hora: "GALERIA DE APOLO", sec: "O QUE LEVARAM", credito: "Foto: Shonagon · Wikimedia Commons (CC0)", size: 80, linhas: [{ t: "8 joias avaliadas em" }, { t: "€ 88 MILHÕES", d: true }], sub: "Entre elas, estes brincos de esmeralda da imperatriz Maria Luísa." })}
   {cbv("Car-LV-4", { img: "lv-apolo2", ar: 1240 / 1036, n: 4, total: 4, hora: "A FUGA", sec: "O DESFECHO", credito: "Foto: Wilfredor · Wikimedia Commons (CC0)", size: 76, linhas: [{ t: "Na fuga, eles" }, { t: "deixaram cair" }, { t: "A COROA DA", d: true }, { t: "IMPERATRIZ.", d: true }], sub: "Ela foi achada danificada perto do museu. As outras 7 joias ainda não foram recuperadas.", fim: "Segue o Álibi pra mais casos reais." })}
   <Composition id="BoaVista" component={BoaVista} durationInFrames={ctxBV.TOTAL} fps={FPS} width={1080} height={1920} />
+  <Composition id="Danilo" component={Danilo} durationInFrames={ctxDN.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa-BV" component={CapaUS} defaultProps={bv} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa34-BV" component={CapaUS} defaultProps={{ ...bv, h: 1440 }} durationInFrames={1} fps={FPS} width={1080} height={1440} />
   <Composition id="Priscila" component={Priscila} durationInFrames={ctxPB.TOTAL} fps={FPS} width={1080} height={1920} />
