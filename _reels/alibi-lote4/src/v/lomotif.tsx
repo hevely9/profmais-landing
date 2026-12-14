@@ -6,16 +6,17 @@ import { SANS, q } from "../kit";
 // ÁREA SEGURA (11/12, print do usuário): no celular o TikTok corta ~100 px de cada lado e a barra de busca cobre o topo;
 // texto em x 110–970, caixa a partir de y 250, nada importante abaixo de y 1500 (legenda do post).
 // duas fotos reais lado a lado trocando a cada PASSO s, imagem larga embaixo. Sem áudio: a música entra no app.
-export type Lomo = { id: string; manchete: string; fotos: string[]; largas: string[]; credito: string; T?: number; passo?: number; pos?: Record<string, string> };
+export type Lomo = { id: string; manchete: string; fotos: string[]; largas: string[]; credito: string; T?: number; passo?: number; pos?: Record<string, string>; inteira?: boolean };
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-const Foto: React.FC<{ src: string; x: number; t0: number; pos: string }> = ({ src, x, t0, pos }) => {
+const Foto: React.FC<{ src: string; x: number; t0: number; pos: string; inteira?: boolean }> = ({ src, x, t0, pos, inteira }) => {
   const t = useCurrentFrame() / 30;
   const k = Math.min(1, Math.max(0, (t - t0) / 4));
   const o = t0 === 0 ? 1 : interpolate(t - t0, [0, 0.5], [0, 1], cl);
   return <div style={{ position: "absolute", left: x, top: 600, width: 535, height: 470, overflow: "hidden", background: "#111", opacity: o }}>
-    <Img src={staticFile(`img/${src}.jpg`)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transform: `scale(${1 + 0.07 * k})` }} />
+    {inteira && <Img src={staticFile(`img/${src}.jpg`)} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", filter: "blur(22px) brightness(0.55)", transform: "scale(1.2)" }} />}
+    <Img src={staticFile(`img/${src}.jpg`)} style={{ position: "absolute", width: "100%", height: "100%", objectFit: inteira ? "contain" : "cover", objectPosition: pos, transform: `scale(${1 + 0.07 * k})` }} />
   </div>;
 };
 
@@ -57,8 +58,8 @@ export const Lomotif: React.FC<{ c: Lomo }> = ({ c }) => {
       </div>
     </div>
     {vis.map((p) => <React.Fragment key={p[0]}>
-      <Foto src={p[1]} x={0} t0={p[0]} pos={pos(p[1])} />
-      <Foto src={p[2]} x={545} t0={p[0]} pos={pos(p[2])} />
+      <Foto src={p[1]} x={0} t0={p[0]} pos={pos(p[1])} inteira={c.inteira} />
+      <Foto src={p[2]} x={545} t0={p[0]} pos={pos(p[2])} inteira={c.inteira} />
     </React.Fragment>)}
     {larg.map((p) => <Larga key={p[0]} src={p[1]} t0={p[0]} d={DL} i={Math.round(p[0] / DL)} />)}
   </AbsoluteFill>;
@@ -128,11 +129,11 @@ export const LOMOS: Lomo[] = [
     credito: "",
   },
   {
-    id: "Lomo-Irmaos", T: 66, passo: 4,
+    id: "Lomo-Irmaos", T: 66, passo: 4, inteira: true,
     manchete: "🚨 Irmãos de 21 e 18 anos saíram da Bahia para trabalhar em SP e ajudar a mãe; os dois perderam a vida juntos voltando do trabalho, e um doador anônimo pagou o traslado",
     fotos: ["lm-ir-q1", "lm-ir-q2", "lm-ir-q3", "lm-ir-q4"],
     largas: ["lm-ir-w1", "lm-ir-w2", "lm-ir-w1", "lm-ir-w2", "lm-ir-w1", "lm-ir-w2"],
     credito: "",
-    pos: { "lm-ir-q1": "50% 62%", "lm-ir-q2": "50% 62%", "lm-ir-q3": "50% 75%", "lm-ir-q4": "50% 75%" },
+    pos: {},
   },
 ];
