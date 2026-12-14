@@ -5,10 +5,10 @@ import { C, Carimbo, Faixa, Plano, Reel, SANS, Titulo, TituloVivo, lin, mkCtx, q
 import { Bloco, Card, Divide, Etapas, Fundo, Mold, Nome, Numeros, SLOT, Selo, Tarja } from "./tele";
 
 // ÁLIBI · CASO DANILO (Goiânia, 2020). Modelo: vídeo que viralizou abrindo com o próprio menino falando.
-// Abre com o vídeo real do Danilo (voz dele, 3,9 s); depois a narração James. Formato telejornal.
+// Abre como a referência: vídeo real do Danilo (voz dele) + trecho da reportagem com o áudio original; depois a narração James. Formato telejornal.
 // Fontes: Polícia Civil de GO, TJGO, Mais Goiás, Jornal Opção, O Popular. Hian foi ABSOLVIDO: nunca tratar como culpado.
 type Ws = { words: { text: string; start: number; end: number }[] };
-const LEAD = 3.9;
+const LEAD = 15.15; // abertura: menino falando (3,85 s) + reportagem com o áudio original (11,3 s), como no vídeo de referência
 
 export const ctxDN = mkCtx({
   caso: "", audio: "dn-voz", words: (palavras as Ws).words, lead: LEAD, fimVozRaw: 105.1, final: "alibi", proximo: "NO PERFIL", cta: ["", ""], semHud: true,
@@ -21,8 +21,8 @@ const CR_V = "Reprodução · redes sociais / imprensa de Goiás";
 const CR_F = "Reprodução · arquivo da família (via imprensa)";
 const Cr: React.FC<{ t: string }> = ({ t }) => <div style={{ position: "absolute", right: 110, top: 1262, fontFamily: "Inter", fontWeight: 600, fontSize: 17, color: "rgba(236,231,220,0.6)", textShadow: "0 1px 4px #000" }}>{t}</div>;
 
-const DUR: Record<string, number> = { "dn-boy": 3.9, "dn-boy2": 7.4, "dn-boy3": 5.6, "dn-iml": 3.6, "dn-noite": 4.2, "dn-mata": 2.5, "dn-pol": 3.2 };
-const ARV: Record<string, number> = { "dn-boy": 904 / 800, "dn-boy2": 566 / 720, "dn-boy3": 566 / 720 };
+const DUR: Record<string, number> = { "dn-abre": 15.15, "dn-boy2": 7.4, "dn-boy3": 5.6, "dn-iml": 3.6, "dn-noite": 4.2, "dn-mata": 2.5, "dn-pol": 3.2 };
+const ARV: Record<string, number> = { "dn-abre": 1, "dn-boy2": 566 / 720, "dn-boy3": 566 / 720 };
 
 // vídeo real numa caixa (ele mesmo desfocado ao fundo). r = início em tempo de narração.
 const VBox: React.FC<{ src: string; r: number; from?: number; top?: number; maxH?: number; z?: [number, number]; foco?: string; cr?: string }> =
@@ -62,13 +62,15 @@ const M: React.FC<{ s: string; r: [number, number]; pos?: string; z?: [number, n
 const Fu: React.FC<{ s: string; r: [number, number]; a?: number }> = ({ s, r, a = 0.62 }) => <><Fundo src={s} r={r} a={a} pos="50% 30%" /><Cr t={CR_F} /></>;
 
 // legenda da fala do próprio menino (abertura), mesmo estilo da legenda do kit
-const FALA: [number, number, string[]][] = [[0.0, 1.1, ["Eu", "quero", "muito"]], [1.1, 1.8, ["leite,", "muito", "leite"]], [1.8, 2.9, ["pro", "meu", "irmãozinho,"]], [2.9, 3.85, ["que", "tem", "microcefalia."]]];
+const FALA: [number, number, string[]][] = [[0.0, 1.1, ["Eu", "quero", "muito"]], [1.1, 1.8, ["leite,", "muito", "leite"]], [1.8, 2.9, ["pro", "meu", "irmãozinho,"]], [2.9, 3.85, ["que", "tem", "microcefalia."]],
+  [3.85, 4.95, ["No", "final", "da", "tarde,"]], [4.95, 5.76, ["vem", "uma", "notícia"]], [5.76, 7.8, ["que", "ninguém", "queria", "acreditar."]], [7.8, 9.56, ["O", "corpo", "de", "um", "menino"]],
+  [9.56, 10.96, ["foi", "encontrado."]], [10.96, 12.96, ["Possivelmente", "de", "Danilo"]], [12.96, 14.1, ["de", "Sousa", "Silva,"]], [14.1, 15.15, ["de", "7", "anos."]]];
 const FalaMenino: React.FC = () => {
   const { t } = useT();
   const p = FALA.find(([a, b]) => t >= a && t < b);
   if (!p) return null;
   return <div style={{ position: "absolute", left: 70, right: 170, top: 1340, display: "flex", justifyContent: "center", flexWrap: "wrap", columnGap: 16 }}>
-    {p[2].map((w, i) => <span key={i} style={{ fontFamily: SANS, fontWeight: 800, fontSize: 56, lineHeight: 1.15, color: /leite|microcefalia/i.test(w) ? C.verm : C.osso, textShadow: "0 3px 14px rgba(0,0,0,0.95), 0 0 2px #000" }}>{w.replace(/[,]$/, "")}</span>)}
+    {p[2].map((w, i) => <span key={i} style={{ fontFamily: SANS, fontWeight: 800, fontSize: 56, lineHeight: 1.15, color: /leite|microcefalia|corpo|menino|danilo|encontrado/i.test(w) ? C.verm : C.osso, textShadow: "0 3px 14px rgba(0,0,0,0.95), 0 0 2px #000" }}>{w.replace(/[,]$/, "")}</span>)}
   </div>;
 };
 
@@ -84,10 +86,10 @@ const blocos: Bloco[] = [
 export const Danilo: React.FC = () => (
   <Reel ctx={ctxDN}>
     {/* 0 · O VÍDEO REAL DO MENINO (voz dele) */}
-    <Sequence from={0} durationInFrames={q(LEAD)}><Audio src={staticFile("audio/dn-boy.mp3")} volume={0.85} /></Sequence>
+    <Sequence from={0} durationInFrames={q(LEAD)}><Audio src={staticFile("audio/dn-abre.mp3")} volume={0.9} /></Sequence>
     <Plano r={[-LEAD, 0]} forte>
-      <VBox src="dn-boy" r={-LEAD} top={480} maxH={780} z={[1.0, 1.06]} />
-      <TituloVivo top={318} size={58} destaque="DESAPARECEU" linhas={[[["DIAS", -3.7], ["DEPOIS,", -3.4], ["ESSE", -3.0], ["MENINO", -2.6]], [["DESAPARECEU", -1.9]]]} />
+      <VBox src="dn-abre" r={-LEAD} top={480} maxH={780} z={[1.0, 1.08]} />
+      <TituloVivo top={318} size={58} destaque="DESAPARECEU" linhas={[[["DIAS", -14.95], ["DEPOIS,", -14.65], ["ESSE", -14.25], ["MENINO", -13.85]], [["DESAPARECEU", -13.15]]]} />
     </Plano>
     <FalaMenino />
 
