@@ -8,7 +8,7 @@ import { Bloco, Card, Divide, Etapas, Fundo, Mold, Nome, Numeros, SLOT, Selo, Ta
 // Abre como a referência: vídeo real do Danilo (voz dele) + trecho da reportagem com o áudio original; depois a narração James. Formato telejornal.
 // Fontes: Polícia Civil de GO, TJGO, Mais Goiás, Jornal Opção, O Popular. Hian foi ABSOLVIDO: nunca tratar como culpado.
 type Ws = { words: { text: string; start: number; end: number }[] };
-const LEAD = 15.5; // abertura: menino falando até o fim da frase (4,25 s) + reportagem com o áudio original (11,3 s), como no vídeo de referência
+const LEAD = 15.41; // abertura: menino falando até o fim da frase (4,16 s) + reportagem com o áudio original (11,3 s), como no vídeo de referência
 
 export const ctxDN = mkCtx({
   caso: "", audio: "dn-voz", words: (palavras as Ws).words, lead: LEAD, fimVozRaw: 105.1, final: "alibi", proximo: "NO PERFIL", cta: ["", ""], semHud: true,
@@ -21,7 +21,7 @@ const CR_V = "Reprodução · redes sociais / imprensa de Goiás";
 const CR_F = "Reprodução · arquivo da família (via imprensa)";
 const Cr: React.FC<{ t: string }> = ({ t }) => <div style={{ position: "absolute", right: 110, top: 1262, fontFamily: "Inter", fontWeight: 600, fontSize: 17, color: "rgba(236,231,220,0.6)", textShadow: "0 1px 4px #000" }}>{t}</div>;
 
-const DUR: Record<string, number> = { "dn-abre": 15.5, "dn-boy2": 7.4, "dn-boy3": 5.6, "dn-iml": 3.6, "dn-noite": 4.2, "dn-mata": 2.5, "dn-pol": 3.2 };
+const DUR: Record<string, number> = { "dn-abre": 15.41, "dn-boy2": 7.4, "dn-boy3": 5.6, "dn-iml": 3.6, "dn-noite": 4.2, "dn-mata": 2.5, "dn-pol": 3.2 };
 const ARV: Record<string, number> = { "dn-abre": 1, "dn-boy2": 566 / 720, "dn-boy3": 566 / 720 };
 
 // vídeo real numa caixa (ele mesmo desfocado ao fundo). r = início em tempo de narração.
@@ -62,9 +62,9 @@ const M: React.FC<{ s: string; r: [number, number]; pos?: string; z?: [number, n
 const Fu: React.FC<{ s: string; r: [number, number]; a?: number }> = ({ s, r, a = 0.62 }) => <><Fundo src={s} r={r} a={a} pos="50% 30%" /><Cr t={CR_F} /></>;
 
 // legenda da fala do próprio menino (abertura), mesmo estilo da legenda do kit
-const FALA: [number, number, string[]][] = [[0.0, 1.1, ["Eu", "quero", "muito"]], [1.1, 1.8, ["leite,", "muito", "leite"]], [1.8, 2.9, ["pro", "meu", "irmãozinho,"]], [2.9, 4.25, ["que", "tem", "microcefalia."]],
-  [4.25, 5.35, ["No", "final", "da", "tarde,"]], [5.35, 6.16, ["vem", "uma", "notícia"]], [6.16, 8.2, ["que", "ninguém", "queria", "acreditar."]], [8.2, 9.96, ["O", "corpo", "de", "um", "menino"]],
-  [9.96, 11.36, ["foi", "encontrado."]], [11.36, 13.36, ["Possivelmente", "de", "Danilo"]], [13.36, 14.5, ["de", "Sousa", "Silva,"]], [14.5, 15.5, ["de", "7", "anos."]]];
+const FALA: [number, number, string[]][] = [[0.0, 1.1, ["Eu", "quero", "muito"]], [1.1, 1.8, ["leite,", "muito", "leite"]], [1.8, 2.9, ["pro", "meu", "irmãozinho,"]], [2.9, 4.16, ["que", "tem", "microcefalia."]],
+  [4.16, 5.26, ["No", "final", "da", "tarde,"]], [5.26, 6.07, ["vem", "uma", "notícia"]], [6.07, 8.11, ["que", "ninguém", "queria", "acreditar."]], [8.11, 9.87, ["O", "corpo", "de", "um", "menino"]],
+  [9.87, 11.27, ["foi", "encontrado."]], [11.27, 13.27, ["Possivelmente", "de", "Danilo"]], [13.27, 14.41, ["de", "Sousa", "Silva,"]], [14.41, 15.41, ["de", "7", "anos."]]];
 const FalaMenino: React.FC = () => {
   const { t } = useT();
   const p = FALA.find(([a, b]) => t >= a && t < b);
