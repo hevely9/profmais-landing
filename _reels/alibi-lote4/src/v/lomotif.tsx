@@ -6,7 +6,7 @@ import { SANS, q } from "../kit";
 // ÁREA SEGURA (11/12, print do usuário): no celular o TikTok corta ~100 px de cada lado e a barra de busca cobre o topo;
 // texto em x 110–970, caixa a partir de y 250, nada importante abaixo de y 1500 (legenda do post).
 // duas fotos reais lado a lado trocando a cada PASSO s, imagem larga embaixo. Sem áudio: a música entra no app.
-export type Lomo = { id: string; manchete: string; fotos: string[]; largas: string[]; credito: string; T?: number; passo?: number; pos?: Record<string, string>; inteira?: boolean };
+export type Lomo = { id: string; manchete: string; fotos: string[]; largas: string[]; credito: string; T?: number; passo?: number; pos?: Record<string, string>; inteira?: boolean; unica?: string };
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -57,11 +57,15 @@ export const Lomotif: React.FC<{ c: Lomo }> = ({ c }) => {
         <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: c.manchete.length > 115 ? 33 : 36, lineHeight: 1.15, color: "#000", textAlign: "center", textTransform: "uppercase" }}>{c.manchete}</div>
       </div>
     </div>
-    {vis.map((p) => <React.Fragment key={p[0]}>
+    {c.unica && <div style={{ position: "absolute", left: 0, top: 600, width: 1080, height: 900, overflow: "hidden", background: "#111" }}>
+      <Img src={staticFile(`img/${c.unica}.jpg`)} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", filter: "blur(26px) brightness(0.5)", transform: "scale(1.2)" }} />
+      <Img src={staticFile(`img/${c.unica}.jpg`)} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "contain" }} />
+    </div>}
+    {!c.unica && vis.map((p) => <React.Fragment key={p[0]}>
       <Foto src={p[1]} x={0} t0={p[0]} pos={pos(p[1])} inteira={c.inteira} />
       <Foto src={p[2]} x={545} t0={p[0]} pos={pos(p[2])} inteira={c.inteira} />
     </React.Fragment>)}
-    {larg.map((p) => <Larga key={p[0]} src={p[1]} t0={p[0]} d={DL} i={Math.round(p[0] / DL)} />)}
+    {!c.unica && larg.map((p) => <Larga key={p[0]} src={p[1]} t0={p[0]} d={DL} i={Math.round(p[0] / DL)} />)}
   </AbsoluteFill>;
 };
 
@@ -137,7 +141,7 @@ export const LOMOS: Lomo[] = [
     pos: {},
   },
   {
-    id: "Lomo-Gabrielle", T: 66, passo: 4,
+    id: "Lomo-Gabrielle", T: 66, passo: 4, unica: "lm-gb-w1",
     manchete: "🚨 Gabrielle, de 24 anos, gravou um vídeo contando que estava sendo perseguida pelo ex; três dias depois, foi encontrada sem vida dentro de casa, no RJ. O ex-namorado foi preso",
     fotos: ["lm-gb-q1", "lm-gb-q3", "lm-gb-q2", "lm-gb-q4"],
     largas: ["lm-gb-w1", "lm-gb-w2", "lm-gb-w1", "lm-gb-w2", "lm-gb-w1", "lm-gb-w2"],
