@@ -127,4 +127,12 @@ export const LOMOS: Lomo[] = [
     largas: ["lm-gm-w2", "lm-gm-w1", "lm-gm-w4", "lm-gm-w3", "lm-gm-w2", "lm-gm-w1"],
     credito: "",
   },
+  {
+    id: "Lomo-Irmaos", T: 66, passo: 4,
+    manchete: "🚨 Irmãos de 21 e 18 anos saíram da Bahia para trabalhar em SP e ajudar a mãe; os dois perderam a vida juntos voltando do trabalho, e um doador anônimo pagou o traslado",
+    fotos: ["lm-ir-q1", "lm-ir-q2", "lm-ir-q3", "lm-ir-q4"],
+    largas: ["lm-ir-w1", "lm-ir-w2", "lm-ir-w1", "lm-ir-w2", "lm-ir-w1", "lm-ir-w2"],
+    credito: "",
+    pos: { "lm-ir-q1": "50% 62%", "lm-ir-q2": "50% 62%", "lm-ir-q3": "50% 75%", "lm-ir-q4": "50% 75%" },
+  },
 ];
