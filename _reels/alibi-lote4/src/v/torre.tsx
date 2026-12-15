@@ -106,12 +106,12 @@ export const Torre: React.FC = () => {
     <Sequence from={s(13.1)} durationInFrames={s(16.9)}><Vid src="tr-b" vol={1} /><Rotulo nome="O MESMO SORRISO" sub="vídeo gravado por ele no trabalho" /></Sequence>
     <Sequence from={0} durationInFrames={s(30)}><Cab txt={M1} /><Credito t="Vídeos: redes sociais / Itatiaia" /></Sequence>
     {/* PARTE 2 · a notícia */}
-    <Sequence from={s(30)} durationInFrames={s(36)}><Cab txt={M2} /><Credito t="Fotos: Corpo de Bombeiros de MG" /></Sequence>
+    <Sequence from={s(30)} durationInFrames={s(36)}><Cab txt={M2} /><Credito t="Fotos: Corpo de Bombeiros de MG / Metrópoles" /></Sequence>
     <Sequence from={s(30)} durationInFrames={s(6)}><Foto src="tr-b4" d={6} /><Info a="9 de dezembro · 12h10" b="Zona rural de Engenheiro Navarro, no Norte de Minas" /></Sequence>
     <Sequence from={s(36)} durationInFrames={s(6)}><Foto src="tr-b1" d={6} /><Info a="A torre estava em montagem" b="Ainda não tinha energia. Cerca de 150 pessoas trabalhavam na obra" /></Sequence>
     <Sequence from={s(42)} durationInFrames={s(6)}><Foto src="tr-b3" d={6} /><Info a="Eles estavam a cerca de 30 metros de altura" b="Instalavam os cabos quando a estrutura cedeu" /></Sequence>
     <Sequence from={s(48)} durationInFrames={s(10)}><Vitimas /></Sequence>
     <Sequence from={s(58)} durationInFrames={s(4)}><Foto src="tr-b5" d={8} /><Info a="A Polícia Civil investiga a causa" b="O delegado deu prazo de 30 dias para concluir" /></Sequence>
-    <Sequence from={s(62)} durationInFrames={s(4)}><Foto src="tr-b2" d={4} /><Info a="A despedida" b="Os corpos foram levados de avião para os estados de origem" /></Sequence>
+    <Sequence from={s(62)} durationInFrames={s(4)}><Foto src="tr-b6" d={4} /><Info a="A despedida" b="Os corpos foram levados de avião para os estados de origem" /></Sequence>
   </AbsoluteFill>;
 };
