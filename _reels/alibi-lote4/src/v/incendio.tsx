@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, OffthreadVideo, staticFile } from "remotion";
 import palavras from "../../public/palavras-ic.json";
 import { Carimbo, Faixa, Plano, Reel, TituloVivo, lin, mkCtx, useT } from "../kit";
-import { Card, Etapas, Fundo, Mold, Nome, Numeros, Selo } from "./tele";
+import { Card, Etapas, Mold, Nome, Numeros, Selo } from "./tele";
 
 // ÁLIBI · INCÊNDIO DO WILTON PAES DE ALMEIDA (SP, 01/05/2018) · parte 1, com o apresentador (vídeo do usuário, 15/12).
 // O apresentador fica de base; as fotos reais cobrem a fala. Entre 32 e 41 s o rosto dele muda (bigode) no vídeo gerado: fica coberto por imagens.
@@ -20,9 +20,10 @@ export const ctxIC = mkCtx({
 
 const Cr: React.FC<{ t?: string }> = ({ t = "Fotos: Wikimedia Commons (CC BY)" }) => <div style={{ position: "absolute", right: 110, top: 1290, fontFamily: "Inter", fontWeight: 600, fontSize: 17, color: "rgba(236,231,220,0.6)", textShadow: "0 1px 4px #000" }}>{t}</div>;
 const TV = "Reprodução · TV";
-const AR: Record<string, number> = { "ic-predio": 1100 / 535, "ic-fogo": 800 / 720, "ic-escada": 630 / 480 };
-const M: React.FC<{ s: string; r: [number, number]; pos?: string; z?: [number, number] }> = ({ s, pos = "50% 40%", ...p }) => <><Mold src={s} ar={AR[s]} pos={pos} {...p} /><Cr t={TV} /></>;
-const Fu: React.FC<{ s: string; r: [number, number]; a?: number; cr?: string }> = ({ s, r, a = 0.35, cr }) => <><Fundo src={s} r={r} a={a} pos="50% 40%" pb={0.15} /><Cr t={cr} /></>;
+const AR: Record<string, number> = { "ic-fogo": 800 / 720, "ic-predio2": 1280 / 1530, "ic-predio3": 1280 / 1130, "ic-abandon": 1, "ic-w10": 1280 / 1706, "ic-w11": 4 / 3, "ic-w12": 4 / 3, "ic-w13": 4 / 3, "ic-w15": 4 / 3, "ic-w16": 4 / 3 };
+const WM = "Fotos: Wikimedia Commons (CC BY)", UN = "Foto: Unsplash";
+// foto sempre INTEIRA na moldura (nada fora do enquadramento); zoom bem leve
+const M: React.FC<{ s: string; r: [number, number]; z?: [number, number]; cr?: string; top?: number; maxH?: number }> = ({ s, cr = WM, z = [1.0, 1.04], ...p }) => <><Mold src={s} ar={AR[s]} pos="50% 50%" z={z} {...p} /><Cr t={cr} /></>;
 
 // apresentador de base, com "punch-in" nas frases fortes
 const ZOOM: [number, number, number][] = [[7.2, 10.4, 1.16], [17.0, 20.1, 1.06], [26.6, 30.3, 1.14]];
@@ -54,17 +55,17 @@ export const Incendio: React.FC = () => (
 
     {/* GANCHO */}
     <Plano r={[0, 2.0]} forte>
-      <M s="ic-fogo" r={[0, 2.0]} z={[1.35, 1.1]} />
+      <M s="ic-fogo" r={[0, 2.0]} z={[1.06, 1.0]} cr={TV} />
       <TituloVivo top={700} size={110} destaque="ANDARES" linhas={[[["24", 0.98]], [["ANDARES", 1.5]]]} />
     </Plano>
     <Plano r={[2.0, 4.3]}>
-      <M s="ic-predio" r={[2.0, 4.3]} z={[1.0, 1.1]} />
-      <Card r={2.9} texto="CENTRO DE SÃO PAULO" size={46} />
+      <M s="ic-predio2" r={[2.0, 4.3]} top={330} maxH={630} cr={UN} />
+      <Card r={2.9} texto="CENTRO DE SÃO PAULO" top={990} size={46} />
     </Plano>
     <Plano r={[4.3, 7.2]} forte>
-      <Fu s="ic-w12" r={[4.3, 7.2]} a={0.3} />
+      <M s="ic-w12" r={[4.3, 7.2]} />
       <Faixa r={4.6} texto="MENOS DE 1H30" top={620} size={78} />
-      <Carimbo r={6.0} texto="VEIO ABAIXO" y={1000} size={92} rot={-6} />
+      <Carimbo r={6.0} texto="VEIO ABAIXO" y={1070} size={92} rot={-6} />
     </Plano>
     <Brasa r={[0, 7.2]} />
     <Flash em={[0, 1.5, 4.3, 6.0]} />
@@ -76,14 +77,14 @@ export const Incendio: React.FC = () => (
 
     {/* QUANDO E ONDE */}
     <Plano r={[10.4, 14.0]}>
-      <Fu s="ic-w16" r={[10.4, 14.0]} a={0.4} />
-      <Card r={10.6} texto="MADRUGADA" top={560} size={54} />
-      <Card r={11.3} texto="1º DE MAIO DE 2018" size={50} />
+      <M s="ic-w16" r={[10.4, 14.0]} />
+      <Card r={10.6} texto="MADRUGADA" size={54} />
+      <Card r={11.3} texto="1º DE MAIO DE 2018" top={1075} size={50} />
     </Plano>
     <Plano r={[14.0, 17.0]}>
-      <Fu s="ic-w15" r={[14.0, 17.0]} a={0.4} />
-      <Card r={14.2} texto="LARGO DO PAISSANDU" top={560} size={54} />
-      <Card r={15.4} texto="CENTRO DE SÃO PAULO" size={44} />
+      <M s="ic-w15" r={[14.0, 17.0]} />
+      <Card r={14.2} texto="LARGO DO PAISSANDU" size={54} />
+      <Card r={15.4} texto="CENTRO DE SÃO PAULO" top={1075} size={44} />
     </Plano>
     <Plano r={[17.0, 20.1]} soco={false}>
       <Nome r={17.3} nome="EDIFÍCIO WILTON PAES DE ALMEIDA" cargo="24 andares · centro de SP" />
@@ -91,12 +92,12 @@ export const Incendio: React.FC = () => (
 
     {/* O PRÉDIO */}
     <Plano r={[20.1, 23.4]}>
-      <Fu s="ic-predio" r={[20.1, 23.4]} a={0.55} cr={TV} />
-      <Etapas top={440} itens={ET_PR} />
+      <M s="ic-predio3" r={[20.1, 23.4]} top={330} maxH={370} cr={UN} />
+      <Etapas top={730} itens={ET_PR} />
     </Plano>
     <Plano r={[23.4, 26.6]} soco={false}>
-      <Fu s="ic-w19" r={[23.4, 26.6]} a={0.55} />
-      <Etapas top={440} itens={ET_PR} />
+      <M s="ic-abandon" r={[23.4, 26.6]} top={330} maxH={370} />
+      <Etapas top={730} itens={ET_PR} />
     </Plano>
     <Plano r={[26.6, 30.3]} soco={false}>
       <Faixa r={26.8} texto="ELE NÃO ESTAVA VAZIO" top={1040} size={56} />
@@ -105,31 +106,31 @@ export const Incendio: React.FC = () => (
 
     {/* O FOGO */}
     <Plano r={[30.3, 32.6]}>
-      <M s="ic-fogo" r={[30.3, 32.6]} z={[1.0, 1.12]} />
+      <M s="ic-fogo" r={[30.3, 32.6]} cr={TV} />
       <Card r={31.4} texto="COMEÇOU NO 5º ANDAR" size={46} />
     </Plano>
     <Plano r={[32.6, 35.6]} forte>
-      <M s="ic-fogo" r={[32.6, 35.6]} z={[1.12, 1.24]} />
+      <M s="ic-fogo" r={[32.6, 35.6]} z={[1.04, 1.08]} cr={TV} />
       <Card r={32.8} texto="HIPÓTESE DA POLÍCIA" top={330} size={46} />
       <Faixa r={34.7} texto="CURTO-CIRCUITO" top={780} size={80} />
     </Plano>
     <Plano r={[35.6, 40.4]}>
-      <Fu s="ic-w10" r={[35.6, 40.4]} a={0.55} />
-      <Etapas top={460} itens={ET_GATO} />
+      <M s="ic-w10" r={[35.6, 40.4]} top={330} maxH={630} />
+      <Etapas top={985} itens={ET_GATO} />
     </Plano>
     <Plano r={[40.4, 43.8]}>
-      <Fu s="ic-w13" r={[40.4, 43.8]} a={0.45} />
-      <Card r={41.0} texto="PAREDES INTERNAS" top={560} size={50} />
-      <Faixa r={42.0} texto="DIVISÓRIAS DE MADEIRA" top={760} size={66} />
+      <M s="ic-w13" r={[40.4, 43.8]} />
+      <Card r={41.0} texto="PAREDES INTERNAS" size={50} />
+      <Faixa r={42.0} texto="DIVISÓRIAS DE MADEIRA" top={1070} size={66} />
     </Plano>
     <Plano r={[43.8, 46.2]} forte>
-      <M s="ic-fogo" r={[43.8, 46.2]} z={[1.3, 1.08]} />
+      <M s="ic-fogo" r={[43.8, 46.2]} z={[1.08, 1.0]} cr={TV} />
       <Faixa r={44.7} texto="ANDAR POR ANDAR" top={760} size={80} />
     </Plano>
     <Brasa r={[43.8, 46.2]} />
     <Flash em={[44.7]} />
     <Plano r={[46.2, 51.0]}>
-      <M s="ic-escada" r={[46.2, 51.0]} z={[1.0, 1.1]} />
+      <M s="ic-w11" r={[46.2, 51.0]} />
       <Card r={46.5} texto="OS BOMBEIROS CHEGARAM EM MINUTOS" size={38} />
     </Plano>
 
