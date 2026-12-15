@@ -11,6 +11,7 @@ import { BoaVista, ctxBV } from "./v/boavista";
 import { Danilo, ctxDN } from "./v/danilo";
 import { Nikko, ctxNJ } from "./v/nikko";
 import { Ceasa, ctxCE } from "./v/ceasa";
+import { Torre, TOTAL_TR } from "./v/torre";
 import { CarTele } from "./v/cartele";
 // entrada isolada: casos dos EUA (Fort Hood e Craig Bell), formato telejornal
 const fh = { img: "us-fh-army1", pos: "50% 20%", topo: "17 ANOS DEPOIS", linha: "O atirador de Fort Hood foi fuzilado no mesmo lugar do ataque." };
@@ -46,6 +47,7 @@ export const RootUS: React.FC = () => <>
   <Composition id="Danilo" component={Danilo} durationInFrames={ctxDN.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Nikko" component={Nikko} durationInFrames={ctxNJ.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Ceasa" component={Ceasa} durationInFrames={ctxCE.TOTAL} fps={FPS} width={1080} height={1920} />
+  <Composition id="Torre" component={Torre} durationInFrames={TOTAL_TR} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa-BV" component={CapaUS} defaultProps={bv} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa34-BV" component={CapaUS} defaultProps={{ ...bv, h: 1440 }} durationInFrames={1} fps={FPS} width={1080} height={1440} />
   <Composition id="Priscila" component={Priscila} durationInFrames={ctxPB.TOTAL} fps={FPS} width={1080} height={1920} />
