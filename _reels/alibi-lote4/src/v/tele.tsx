@@ -174,9 +174,9 @@ export const Divide: React.FC<{ a: { r: number; tit: string; txt: string }; b: {
   return <div style={{ position: "absolute", left: 110, right: 110, top: 460, display: "flex", gap: 24 }}>{lado(a, 0)}{lado(b, 1)}</div>;
 };
 // etapas que acendem em sequência, com linha vermelha correndo (linha do tempo / rota de fuga)
-export const Etapas: React.FC<{ itens: { r: number; t: string; s?: string }[]; top?: number }> = ({ itens, top = 430 }) => {
+export const Etapas: React.FC<{ itens: { r: number; t: string; s?: string }[]; top?: number; H?: number }> = ({ itens, top = 430, H = 128 }) => {
   const { t, o } = useT();
-  const n = itens.length, H = 128;
+  const n = itens.length;
   const alt = itens.slice(1).reduce((acc, it) => acc + lin(t, o(it.r) - 0.45, o(it.r), Easing.inOut(Easing.cubic)) * H, 0);
   return <div style={{ position: "absolute", left: 150, right: 110, top }}>
     <div style={{ position: "absolute", left: 28, top: 30, width: 6, height: (n - 1) * H, background: "rgba(255,255,255,0.25)" }} />
@@ -196,18 +196,18 @@ export const Etapas: React.FC<{ itens: { r: number; t: string; s?: string }[]; t
   </div>;
 };
 // onda sonora de ligação (gráfico, não é o áudio real); "cortar" achata a onda
-export const Onda: React.FC<{ r: number; corta?: number; volta?: number; rotulo?: string }> = ({ r, corta, volta, rotulo = "LIGAÇÃO PARA A EMERGÊNCIA" }) => {
+export const Onda: React.FC<{ r: number; corta?: number; volta?: number; rotulo?: string; top?: number; alto?: number }> = ({ r, corta, volta, rotulo = "LIGAÇÃO PARA A EMERGÊNCIA", top = 420, alto = 300 }) => {
   const { t, o } = useT();
   const k = lin(t, o(r), o(r) + 0.3);
   const plano = corta !== undefined && t >= o(corta) && (volta === undefined || t < o(volta));
   const bars = 46;
-  return <div style={{ position: "absolute", left: 110, right: 110, top: 420, opacity: k }}>
+  return <div style={{ position: "absolute", left: 110, right: 110, top, opacity: k }}>
     <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: MONT, fontWeight: 800, fontSize: 30, color: "#fff", letterSpacing: "0.06em" }}>
       <span style={{ width: 18, height: 18, borderRadius: 9, background: VERM, opacity: Math.floor(t * 2) % 2 ? 1 : 0.3 }} />{rotulo}</div>
-    <div style={{ marginTop: 30, height: 300, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+    <div style={{ marginTop: 30, height: alto, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
       {Array.from({ length: bars }).map((_, i) => {
         const a = plano ? 0.02 : Math.abs(Math.sin(t * 7.3 + i * 0.7) * Math.sin(t * 2.1 + i * 0.23)) * (0.35 + 0.65 * Math.abs(Math.sin(i * 0.37 + t)));
-        return <div key={i} style={{ width: 9, height: Math.max(6, a * 290), background: plano ? "rgba(255,255,255,0.5)" : VERM, borderRadius: 4 }} />;
+        return <div key={i} style={{ width: 9, height: Math.max(6, a * (alto - 10)), background: plano ? "rgba(255,255,255,0.5)" : VERM, borderRadius: 4 }} />;
       })}
     </div>
     <div style={{ marginTop: 18, textAlign: "right", fontFamily: SANS, fontWeight: 600, fontSize: 20, color: "rgba(255,255,255,0.6)" }}>representação gráfica · não é o áudio original</div>
