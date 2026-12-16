@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, staticFile } from "remotion";
 import palavras from "../../public/palavras-go.json";
-import { Carimbo, Faixa, Plano, Reel, TituloVivo, lin, mkCtx, useT } from "../kit";
+import { Faixa, Plano, Reel, TituloVivo, lin, mkCtx, useT } from "../kit";
 import { Bloco, Card, Cita, Etapas, Mold, Nome, Numeros, Selo, Tarja } from "./tele";
 
 // ÁLIBI · POSSE (GO), 12–16/12/2026 — Wemisley Pablo Soares Marcolino, 26, estudante de Agronomia (IF Goiano), morto em casa.
@@ -258,7 +258,7 @@ export const Posse2: React.FC = () => (
     <Plano r={[143.22, 148.94]}>
       <M s="go-jan" r={[143.22, 148.94]} pb={0.3} />
       <Card r={146.5} texto="PRESÍDIO FEMININO DE FORMOSA" top={330} size={38} />
-      <Carimbo r={143.8} texto="PRISÃO PREVENTIVA" y={1035} size={70} rot={-4} />
+      <Faixa r={143.8} texto="PRISÃO PREVENTIVA" top={985} size={60} />
     </Plano>
     <Plano r={[148.94, 157.7]}>
       <M s="go-wem" r={[148.94, 157.7]} z={[1.0, 1.04]} />
