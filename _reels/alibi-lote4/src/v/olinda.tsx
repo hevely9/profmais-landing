@@ -148,7 +148,7 @@ export const Olinda: React.FC = () => (
       <Card r={64.9} texto="BAIRRO DE ÁGUAS COMPRIDAS" size={42} />
     </Plano>
     <Plano r={[66.0, 72.4]}>
-      <Fu s="ol-cam" r={[66.0, 72.4]} a={0.62} />
+      <Fu s="ol-cam" r={[66.0, 72.4]} a={0.4} />
       <Card r={66.2} texto="SUSPEITA DA FAMÍLIA" top={520} size={44} />
       <Faixa r={68.6} texto="FALSA PROPOSTA DE EMPREGO" top={660} size={54} />
       <Card r={70.6} texto="A POLÍCIA AINDA INVESTIGA" top={820} size={42} />
@@ -163,7 +163,7 @@ export const Olinda: React.FC = () => (
       <Faixa r={76.4} texto="TIRO DE ESPINGARDA" top={680} size={66} />
     </Plano>
     <Plano r={[78.6, 83.7]}>
-      <Fu s="ol-viatura" r={[78.6, 83.7]} a={0.55} />
+      <Fu s="ol-bairro" r={[78.6, 83.7]} a={0.3} />
       <Card r={78.8} texto="SAMU" top={520} size={50} />
       <Card r={80.0} texto="HOSPITAL DA RESTAURAÇÃO · RECIFE" top={640} size={38} />
       <Faixa r={82.4} texto="ELA NÃO RESISTIU" top={780} size={60} />
@@ -180,7 +180,7 @@ export const Olinda: React.FC = () => (
       <Nome r={87.2} nome="AMAURY GALDINO DE OLIVEIRA" cargo="34 anos · suspeito" />
     </Plano>
     <Plano r={[91.3, 95.0]}>
-      <Fu s="ol-viatura" r={[91.3, 95.0]} a={0.6} />
+      <Fu s="ol-cam" r={[91.3, 95.0]} a={0.35} />
       <Card r={91.4} texto="NAS REDES SOCIAIS" top={560} size={48} />
       <Card r={93.0} texto="SEGUNDO A IMPRENSA" top={680} size={38} />
     </Plano>
@@ -196,7 +196,7 @@ export const Olinda: React.FC = () => (
 
     {/* A PRISÃO */}
     <Plano r={[102.1, 105.0]}>
-      <Fu s="ol-viatura" r={[102.1, 105.0]} a={0.55} />
+      <Fu s="ol-bairro" r={[102.1, 105.0]} a={0.3} />
       <Card r={102.2} texto="TERÇA-FEIRA · 15/12" top={560} size={48} />
       <Faixa r={103.5} texto="SUSPEITO ENCONTRADO" top={690} size={60} />
     </Plano>
@@ -219,7 +219,7 @@ export const Olinda: React.FC = () => (
 
     {/* DESFECHO */}
     <Plano r={[116.0, 118.7]} forte>
-      <Fu s="ol-viatura" r={[116.0, 118.7]} a={0.55} />
+      <Fu s="ol-cam" r={[116.0, 118.7]} a={0.35} />
       <Card r={116.1} texto="POLÍCIA CIVIL DE PERNAMBUCO" top={520} size={42} />
       <Carimbo r={117.5} texto="FEMINICÍDIO" y={760} size={100} rot={-6} />
     </Plano>
@@ -229,7 +229,7 @@ export const Olinda: React.FC = () => (
       <Faixa r={121.7} texto="SEGUE PRESO" top={985} size={60} />
     </Plano>
     <Plano r={[123.3, 125.9]}>
-      <Fu s="ol-cam" r={[123.3, 125.9]} a={0.62} />
+      <Fu s="ol-cam" r={[123.3, 125.9]} a={0.35} />
       <Card r={123.4} texto="A ARMA NÃO FOI ENCONTRADA" top={640} size={46} />
     </Plano>
     <Plano r={[125.9, 132.8]}>
