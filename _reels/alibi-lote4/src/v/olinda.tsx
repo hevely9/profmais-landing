@@ -24,9 +24,9 @@ export const ctxOL = mkCtx({
 const TV = "Reprodução · SBT / TV Jornal";
 const Cr: React.FC<{ t?: string }> = ({ t = TV }) => <div style={{ position: "absolute", right: 110, top: 1290, fontFamily: "Inter", fontWeight: 600, fontSize: 17, color: "rgba(236,231,220,0.6)", textShadow: "0 1px 4px #000" }}>{t}</div>;
 const CRS: Record<string, string> = { "ol-viv": "Foto: reprodução · redes sociais", "ol-mapa": "Mapa: Wikimedia Commons", "ol-bairro": "Águas Compridas · reprodução YouTube" };
-const AR: Record<string, number> = { "ol-viv": 450 / 800, "ol-amaury": 480 / 520, "ol-cam": 1280 / 365, "ol-bairro": 1280 / 255, "ol-viatura": 1, "ol-mapa": 1280 / 1255 };
-const M: React.FC<{ s: string; r: [number, number]; z?: [number, number]; pb?: number }> = ({ s, z = [1.0, 1.05], ...p }) => <><Mold src={s} ar={AR[s]} pos="50% 50%" z={z} {...p} /><Cr t={CRS[s]} /></>;
-const Fu: React.FC<{ s: string; r: [number, number]; a?: number }> = ({ s, r, a = 0.55 }) => <><Fundo src={s} r={r} a={a} pos="50% 35%" pb={0.2} /><Cr t={CRS[s]} /></>;
+const AR: Record<string, number> = { "ol-viv": 458 / 800, "ol-amaury": 670 / 490, "ol-cam": 1280 / 365, "ol-bairro": 1280 / 255, "ol-viatura": 1, "ol-mapa": 1280 / 1255 };
+const M: React.FC<{ s: string; r: [number, number]; z?: [number, number]; pb?: number }> = ({ s, z = [1.0, 1.02], ...p }) => <><Mold src={s} ar={AR[s]} pos="50% 50%" z={z} {...p} /><Cr t={CRS[s]} /></>;
+const Fu: React.FC<{ s: string; r: [number, number]; a?: number }> = ({ s, r, a = 0.55 }) => <><Mold src={s} r={r} ar={AR[s]} pos="50% 50%" z={[1.0, 1.02]} escuro={a} pb={0.2} /><Cr t={CRS[s]} /></>;
 
 const Flash: React.FC<{ em: number[] }> = ({ em }) => {
   const { t, o } = useT();
@@ -56,16 +56,16 @@ export const Olinda: React.FC = () => (
   <Reel ctx={ctxOL}>
     {/* GANCHO */}
     <Plano r={[0, 2.2]} forte>
-      <M s="ol-viv" r={[0, 2.2]} z={[1.12, 1.0]} />
+      <M s="ol-viv" r={[0, 2.2]} z={[1.04, 1.0]} />
       <TituloVivo top={985} size={84} destaque="18" linhas={[[["ELA", 0.0], ["TINHA", 0.28], ["18", 0.52], ["ANOS", 1.02]]]} />
     </Plano>
     <Plano r={[2.2, 5.0]} forte>
-      <M s="ol-cam" r={[2.2, 5.0]} z={[1.08, 1.0]} />
+      <M s="ol-cam" r={[2.2, 5.0]} z={[1.04, 1.0]} />
       <TituloVivo top={985} size={78} destaque="PADARIA" linhas={[[["NUMA", 2.06], ["PADARIA", 2.26]]]} />
       <Card r={3.3} texto="ATRÁS DE UM EMPREGO" top={330} size={44} />
     </Plano>
     <Plano r={[5.0, 8.0]} forte>
-      <M s="ol-amaury" r={[5.0, 8.0]} z={[1.1, 1.0]} />
+      <M s="ol-amaury" r={[5.0, 8.0]} z={[1.04, 1.0]} />
       <Faixa r={6.8} texto="O PRÓPRIO IRMÃO" top={985} size={70} />
     </Plano>
     <Vermelho r={[0, 8.0]} />
@@ -127,12 +127,12 @@ export const Olinda: React.FC = () => (
       <Card r={47.4} texto="PARA OS VIZINHOS NÃO OUVIREM" top={840} size={38} />
     </Plano>
     <Plano r={[49.0, 55.4]}>
-      <M s="ol-amaury" r={[49.0, 55.4]} z={[1.0, 1.1]} />
+      <M s="ol-amaury" r={[49.0, 55.4]} z={[1.0, 1.03]} />
       <Card r={49.3} texto="EM MENSAGENS, SEGUNDO A IMPRENSA" top={330} size={34} />
       <Card r={51.9} texto="ADMITIU DESEJAR A IRMÃ" size={44} />
     </Plano>
     <Plano r={[55.4, 59.1]}>
-      <M s="ol-viv" r={[55.4, 59.1]} z={[1.0, 1.08]} />
+      <M s="ol-viv" r={[55.4, 59.1]} z={[1.0, 1.03]} />
       <Card r={55.4} texto="E PEDIU PERDÃO" top={330} size={44} />
       <Card r={56.2} texto="AOS 18, ELA SAIU DE CASA" size={44} />
     </Plano>
@@ -143,7 +143,7 @@ export const Olinda: React.FC = () => (
 
     {/* A PADARIA */}
     <Plano r={[61.6, 66.0]}>
-      <M s="ol-bairro" r={[61.6, 66.0]} z={[1.0, 1.08]} />
+      <M s="ol-bairro" r={[61.6, 66.0]} z={[1.0, 1.03]} />
       <Card r={61.7} texto="SÁBADO À NOITE" top={330} size={46} />
       <Card r={64.9} texto="BAIRRO DE ÁGUAS COMPRIDAS" size={42} />
     </Plano>
@@ -154,7 +154,7 @@ export const Olinda: React.FC = () => (
       <Card r={70.6} texto="A POLÍCIA AINDA INVESTIGA" top={820} size={42} />
     </Plano>
     <Plano r={[72.4, 76.0]} forte>
-      <M s="ol-cam" r={[72.4, 76.0]} z={[1.0, 1.1]} />
+      <M s="ol-cam" r={[72.4, 76.0]} z={[1.0, 1.03]} />
       <Card r={72.6} texto="CÂMERA DE SEGURANÇA" top={330} size={42} />
       <Card r={73.9} texto="ELA CORRE DENTRO DA PADARIA" size={40} />
     </Plano>
@@ -211,7 +211,7 @@ export const Olinda: React.FC = () => (
       <Faixa r={110.0} texto="POR QUÊ?" top={700} size={110} />
     </Plano>
     <Plano r={[112.9, 116.0]} forte>
-      <M s="ol-amaury" r={[112.9, 116.0]} z={[1.0, 1.12]} />
+      <M s="ol-amaury" r={[112.9, 116.0]} z={[1.0, 1.03]} />
       <Cita r={113.0} texto="Me apaixonei por ela." quem="AMAURY, AO SER PRESO" size={62} />
     </Plano>
     <Vermelho r={[112.9, 116.0]} />
@@ -233,7 +233,7 @@ export const Olinda: React.FC = () => (
       <Card r={123.4} texto="A ARMA NÃO FOI ENCONTRADA" top={640} size={46} />
     </Plano>
     <Plano r={[125.9, 132.8]}>
-      <M s="ol-viv" r={[125.9, 132.8]} z={[1.0, 1.1]} />
+      <M s="ol-viv" r={[125.9, 132.8]} z={[1.0, 1.03]} />
       <Card r={126.0} texto="A PERGUNTA QUE FICA" top={330} size={42} />
       <Faixa r={127.5} texto="QUEM MARCOU O ENCONTRO?" top={985} size={54} />
     </Plano>

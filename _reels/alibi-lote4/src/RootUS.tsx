@@ -12,6 +12,7 @@ import { Danilo, ctxDN } from "./v/danilo";
 import { Nikko, ctxNJ } from "./v/nikko";
 import { Ceasa, ctxCE } from "./v/ceasa";
 import { Torre, TOTAL_TR } from "./v/torre";
+import { Kremer, TOTAL_KR } from "./v/kremer";
 import { Incendio, ctxIC } from "./v/incendio";
 import { Olinda, ctxOL } from "./v/olinda";
 import { CarTele } from "./v/cartele";
@@ -50,6 +51,7 @@ export const RootUS: React.FC = () => <>
   <Composition id="Nikko" component={Nikko} durationInFrames={ctxNJ.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Ceasa" component={Ceasa} durationInFrames={ctxCE.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Torre" component={Torre} durationInFrames={TOTAL_TR} fps={FPS} width={1080} height={1920} />
+  <Composition id="Kremer" component={Kremer} durationInFrames={TOTAL_KR} fps={FPS} width={1080} height={1920} />
   <Composition id="Incendio" component={Incendio} durationInFrames={ctxIC.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Olinda" component={Olinda} durationInFrames={ctxOL.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa-BV" component={CapaUS} defaultProps={bv} durationInFrames={1} fps={FPS} width={1080} height={1920} />
