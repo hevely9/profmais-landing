@@ -59,7 +59,7 @@ const Vermelho: React.FC<{ r: [number, number] }> = ({ r }) => {
 
 const F = "Fontes: Polícia Civil de SP, Record TV, imprensa regional";
 const blocos: Bloco[] = [
-  { r: 0.0, sec: "CASO REAL · BARRETOS (SP)", txt: "Jovem confessa ter matado a ex-patroa e ri", fonte: F },
+  { r: 0.0, sec: "CASO REAL · BARRETOS (SP)", txt: "Jovem confessa ter matado a ex-patroa", fonte: F },
   { r: 21.32, sec: "A VÍTIMA", txt: "Nilza, 62 anos, morava sozinha", fonte: F },
   { r: 50.98, sec: "O EMPREGADO", txt: "Leonardo morou 3 meses na casa dela", fonte: F },
   { r: 84.94, sec: "O CRIME", txt: "Ele voltou a Barretos e invadiu a casa", fonte: F },
@@ -74,7 +74,7 @@ const CENAS: C[] = [
   [7.95, 11.4, "ni-rec", 28.0, 0.45, 0, null, null, [8.3, "LEONARDO SILVA", "18 anos na época"]],
   [11.4, 17.36, "ni-rec", 0.2, 0.9, 0, [11.5, "ELE CONFESSOU O CRIME"], [14.8, "SEM ARREPENDIMENTO", true, 58]],
   [17.36, 21.32, "ni-rec", 38.0, 0.5, 0, [17.4, "PRA ENTENDER ESSE CASO"], [18.9, "VOLTAMOS ALGUNS MESES", false, 44]],
-  [21.32, 24.8, "ni-rec", 21.0, 0.9, 0, [21.4, "A VÍTIMA"], null, [21.8, "NILZA COSTA PINGOUD", "62 anos"]],
+  [21.32, 24.8, "ni-rec", 21.6, 0.4, 0, [21.4, "A VÍTIMA"], null, [21.8, "NILZA COSTA PINGOUD", "62 anos"]],
   [24.8, 28.4, "ni-rec", 32.5, 0.38, 0, [25.0, "MORAVA SOZINHA"], [26.4, "BARRETOS · INTERIOR DE SP", false, 42]],
   [28.4, 34.3, "ni-rec", 60.6, 0.45, 0, [28.6, "APOSENTADA · DONA DE IMÓVEIS"], [32.3, "VIÚVA DESDE 2019", false, 46]],
   [34.3, 41.38, "ni-rec", 69.5, 0.46, 0, [34.4, "SEGUNDO A FAMÍLIA"], [37.0, "DEPRESSÃO E ISOLAMENTO", true, 52]],
