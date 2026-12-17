@@ -19,6 +19,7 @@ import { Olinda, ctxOL } from "./v/olinda";
 import { Posse2, ctxGO } from "./v/posse2";
 import { OlindaNoticia, TOTAL_OLN } from "./v/olinda-noticia";
 import { STORIES, Story } from "./v/stories";
+import { Nilza, ctxNI } from "./v/nilza";
 import { CarTele } from "./v/cartele";
 // entrada isolada: casos dos EUA (Fort Hood e Craig Bell), formato telejornal
 const fh = { img: "us-fh-army1", pos: "50% 20%", topo: "17 ANOS DEPOIS", linha: "O atirador de Fort Hood foi fuzilado no mesmo lugar do ataque." };
@@ -60,6 +61,7 @@ export const RootUS: React.FC = () => <>
   <Composition id="Incendio" component={Incendio} durationInFrames={ctxIC.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="PosseNarrado" component={Posse2} durationInFrames={ctxGO.TOTAL} fps={FPS} width={1080} height={1920} />
   {Object.entries(STORIES).map(([id, p]) => <Still key={id} id={id} component={Story} defaultProps={p} width={1080} height={1920} />)}
+  <Composition id="Nilza" component={Nilza} durationInFrames={ctxNI.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="OlindaNoticia" component={OlindaNoticia} durationInFrames={TOTAL_OLN} fps={FPS} width={1080} height={1920} />
   <Composition id="Olinda" component={Olinda} durationInFrames={ctxOL.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa-BV" component={CapaUS} defaultProps={bv} durationInFrames={1} fps={FPS} width={1080} height={1920} />
