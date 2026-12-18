@@ -63,7 +63,7 @@ const Info: React.FC<{ a: string; b?: string; bEm?: number }> = ({ a, b, bEm = 1
 const Credito: React.FC<{ t: string }> = ({ t }) => <div style={{ position: "absolute", right: 110, top: 1470, fontFamily: SANS, fontWeight: 600, fontSize: 20, color: "rgba(255,255,255,0.6)" }}>{t}</div>;
 
 const FALAS: [number, string][] = [
-  [0.6, "“Como ele é um psicopata que gosta de aparecer, todo mundo sabe onde ele está…”"],
+  [0.0, "“Como ele é um psicopata que gosta de aparecer, todo mundo sabe onde ele está…”"],
   [6.35, "“…mas ela não.”"],
   [8.6, "“Ela casou novamente. E se você ver o documentário…”"],
   [13.1, "“…você vai ver o demônio no julgamento, disfarçada de anjinho.”"],
@@ -97,8 +97,7 @@ const Falas: React.FC = () => {
 const SBT = "Reprodução · The Noite (SBT) · entrevista de 2022", FOT = "Fotos: reprodução · arquivo de família / TV";
 // imagens por cima da fala (o áudio da entrevista continua)
 const VIS: [number, number, string, string | undefined][] = [
-  [0, 6.35, "dp-casal", "GUILHERME DE PÁDUA COM DANIELLA, NA NOVELA"],
-  [6.35, 74.8, "dp-raul", undefined],
+  [0, 74.8, "dp-raul", undefined],
   [74.8, 79.75, "dp30/f150", "DANIELLA PEREZ, 22 ANOS"],
   [79.75, ENT, "dp-raul", undefined],
 ];
