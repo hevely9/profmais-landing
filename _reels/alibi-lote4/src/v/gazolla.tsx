@@ -3,15 +3,15 @@ import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, static
 import { SANS } from "../kit";
 
 // ÁLIBI · CASO DANIELLA PEREZ — formato notícia SEM narração: entrevista de Raul Gazolla (viúvo) ao The Noite (SBT, 2022).
-// Cortado o trecho em que ele diz o nome novo de Paula Thomaz e fala do marido e dos filhos dela (terceiros) + a frase de ameaça.
+// Fala COMPLETA (pedido do usuário). Paula foi condenada pelo júri em 05/1997 e saiu em condicional em 1999; usa o nome de casada (noticiado pela imprensa).
 // Fatos: Guilherme de Pádua e Paula Thomaz foram CONDENADOS por homicídio qualificado. Guilherme dizia que foi ela; ela nega.
 const FPS = 30;
 const s = (x: number) => Math.round(x * FPS);
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const ENT = 38.95;
-export const TOTAL_GZ = s(58);
+const ENT = 83.8;
+export const TOTAL_GZ = s(104);
 
-const H1 = "🚨 Viúvo de Daniella Perez sobre Paula Thomaz, condenada pela morte da atriz: “o demônio disfarçado de anjinho”";
+const H1 = "🚨 Viúvo de Daniella Perez revela o novo nome de Paula Thomaz, condenada pela morte da atriz";
 
 const Cab: React.FC<{ txt: string }> = ({ txt }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top: 250, height: 340, background: "#fff", padding: "22px 110px 0", boxSizing: "border-box" }}>
@@ -63,15 +63,24 @@ const Info: React.FC<{ a: string; b?: string; bEm?: number }> = ({ a, b, bEm = 1
 const Credito: React.FC<{ t: string }> = ({ t }) => <div style={{ position: "absolute", right: 110, top: 1470, fontFamily: SANS, fontWeight: 600, fontSize: 20, color: "rgba(255,255,255,0.6)" }}>{t}</div>;
 
 const FALAS: [number, string][] = [
-  [0.0, "“Como ele é um psicopata que gosta de aparecer, todo mundo sabe onde ele está…”"],
-  [6.4, "“…mas ela não.”"],
-  [8.5, "“Ela casou novamente. E se você ver o documentário…”"],
+  [0.6, "“Como ele é um psicopata que gosta de aparecer, todo mundo sabe onde ele está…”"],
+  [6.35, "“…mas ela não.”"],
+  [8.6, "“Ela casou novamente. E se você ver o documentário…”"],
   [13.1, "“…você vai ver o demônio no julgamento, disfarçada de anjinho.”"],
   [20.3, "“Com aquela voz: ‘eu não, eu gosto de passear no shopping’.”"],
-  [24.6, "“Como todo psicopata.”"],
-  [26.9, "“Entendeu? É isso. É simples assim.”"],
-  [30.75, "“Infelizmente a gente tem que conviver com a fragilidade das nossas leis…”"],
-  [35.6, "“…com esses vermes, esses assassinos, soltos por aí.”"],
+  [24.6, "“Como todo psicopata: ‘não fiz nada, não estava lá’.”"],
+  [28.55, "“Então eu vou deixar claro pra algumas pessoas que acham que estão convivendo…”"],
+  [33.3, "“…com a moça chamada Paula Nogueira Peixoto.”"],
+  [36.2, "“Porque ela trocou o nome. Era Paula Thomaz, agora é Paula Nogueira Peixoto.”"],
+  [41.0, "“Casou com um rapaz, teve dois filhos com ele, uma menina e um menino…”"],
+  [47.9, "“…que acha que ela é inocente, que ela não tem culpa de nada.”"],
+  [51.95, "“Então, só pra vocês saberem: essa moça que vocês acham que é inocente…”"],
+  [58.0, "“…é o demônio.”"],
+  [60.0, "“E, meu parceiro, vou te dizer uma coisa: você que casou com ela…”"],
+  [64.4, "“…não dorme errado não, porque tu não vai acordar.”"],
+  [68.9, "“Entendeu? É isso. É simples assim.”"],
+  [74.8, "“Infelizmente a gente tem que conviver com a fragilidade das nossas leis…”"],
+  [79.75, "“…com esses vermes, esses assassinos, soltos por aí.”"],
 ];
 const Falas: React.FC = () => {
   const t = useCurrentFrame() / FPS;
@@ -85,26 +94,25 @@ const Falas: React.FC = () => {
   </div>;
 };
 
-const SBT = "Reprodução · The Noite (SBT), 2022", FOT = "Fotos: reprodução · arquivo de família / TV";
+const SBT = "Reprodução · The Noite (SBT) · entrevista de 2022", FOT = "Fotos: reprodução · arquivo de família / TV";
 // imagens por cima da fala (o áudio da entrevista continua)
 const VIS: [number, number, string, string | undefined][] = [
-  [0, 14.8, "dp-raul", undefined],
-  [14.8, 20.2, "dp30/f150", "DANIELLA PEREZ, 22 ANOS"],
-  [20.2, 26.9, "dp-raul", undefined],
-  [26.9, 30.75, "dp30/f161", "DANIELLA PEREZ"],
-  [30.75, ENT, "dp-raul", undefined],
+  [0, 6.35, "dp-casal", "GUILHERME DE PÁDUA COM DANIELLA, NA NOVELA"],
+  [6.35, 74.8, "dp-raul", undefined],
+  [74.8, 79.75, "dp30/f150", "DANIELLA PEREZ, 22 ANOS"],
+  [79.75, ENT, "dp-raul", undefined],
 ];
 // depois da entrevista: contexto
 const FIM: [number, number, string, string, string, string][] = [
-  [ENT, 44.5, "dp-casal", "Daniella Perez foi morta em 28/12/1992, no Rio", "Tinha 22 anos e fazia a novela “De Corpo e Alma” com Guilherme", FOT],
-  [44.5, 50.0, "dp30/f157", "Guilherme e Paula foram condenados", "Ele dizia que quem atacou foi ela. Paula sempre negou. A Justiça condenou os dois", FOT],
-  [50.0, 54.5, "dp30/f150", "Guilherme de Pádua morreu em 2022", "Paula Thomaz cumpriu a pena e vive em liberdade", FOT],
-  [54.5, 58.0, "dp30/f161", "Próximo caso no perfil", "Segue o Álibi", FOT],
+  [ENT, 89.3, "dp-casal", "Daniella Perez foi morta em 28/12/1992, no Rio", "Tinha 22 anos e fazia a novela “De Corpo e Alma” com Guilherme", FOT],
+  [89.3, 95.3, "dp30/f157", "Os dois foram condenados pelo júri em 1997", "Guilherme dizia que quem atacou foi Paula. Ela sempre negou", FOT],
+  [95.3, 100.3, "dp30/f150", "Em 1999, os dois saíram em liberdade condicional", "Guilherme morreu em 2022. Paula se formou em Direito e casou de novo", FOT],
+  [100.3, 104.0, "dp30/f161", "Próximo caso no perfil", "Segue o Álibi", FOT],
 ];
 
 export const Gazolla: React.FC = () => {
   const t = useCurrentFrame() / FPS;
-  const mus = interpolate(t, [0, 1, ENT - 0.5, ENT + 0.5, 56.5, 58], [0.05, 0.06, 0.06, 0.2, 0.2, 0], cl);
+  const mus = interpolate(t, [0, 1, ENT - 0.5, ENT + 0.5, 102.5, 104], [0.05, 0.06, 0.06, 0.2, 0.2, 0], cl);
   return <AbsoluteFill style={{ background: "#000" }}>
     <Audio src={staticFile("audio/kt-trilha-mix.mp3")} volume={() => mus} />
     <Sequence from={0} durationInFrames={s(ENT)}><Audio src={staticFile("vid/dp-raul.mp4")} /></Sequence>
