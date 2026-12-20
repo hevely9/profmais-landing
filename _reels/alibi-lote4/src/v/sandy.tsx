@@ -43,21 +43,20 @@ const topo = (ar: number) => Math.max(260, Math.round((1920 - (altura(ar) + 420)
 // GANCHO: a foto mais conhecida do caso (Shannon Hicks/Newtown Bee, 10h09) + o fato concreto.
 const Gancho: React.FC = () => {
   const f = useCurrentFrame();
-  const soco = interpolate(f, [0, s(0.35)], [1.3, 1], cl) * interpolate(f, [s(0.35), s(HOOK)], [1, 1.06], cl);
-  const o2 = interpolate(f, [s(1.4), s(1.8)], [0, 1], cl);
-  const y2 = interpolate(f, [s(1.4), s(1.8)], [18, 0], cl);
+  const soco = interpolate(f, [0, s(0.3)], [1.12, 1], cl) * interpolate(f, [s(0.3), s(HOOK)], [1, 1.04], cl);
   const fo = interpolate(f, [s(HOOK) - s(0.5), s(HOOK)], [1, 0], cl);
+  const contorno = "0 0 4px #000, 0 0 4px #000, 0 3px 8px rgba(0,0,0,.9)";
   return (
     <AbsoluteFill style={{ background: "#000", opacity: fo }}>
       <AbsoluteFill style={{ overflow: "hidden" }}>
-        <Img src={staticFile("img/sh-fila.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(38px) brightness(0.3)", transform: "scale(1.25)" }} />
+        <Img src={staticFile("img/sh-fila2.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(38px) brightness(0.3)", transform: "scale(1.25)" }} />
       </AbsoluteFill>
-      <div style={{ position: "absolute", top: 330, left: 70, right: 70, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 64, color: "#fff", lineHeight: 1.15, textShadow: "0 3px 10px rgba(0,0,0,.8)" }}>Essa foto foi tirada às 10h09.</div>
-      <div style={{ position: "absolute", top: 540, left: 0, width: 1080, height: 463, overflow: "hidden" }}>
-        <Img src={staticFile("img/sh-fila.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${soco})` }} />
+      <div style={{ position: "absolute", top: 420, left: 0, width: 1080, height: 1079, overflow: "hidden" }}>
+        <Img src={staticFile("img/sh-fila2.jpg")} style={{ width: "100%", height: "100%", transform: `scale(${soco})`, transformOrigin: "50% 62%" }} />
       </div>
-      <div style={{ position: "absolute", top: 1075, left: 80, right: 80, textAlign: "center", opacity: o2, transform: `translateY(${y2}px)`, fontFamily: SANS, fontWeight: 800, fontSize: 58, color: "#fff", lineHeight: 1.2, textShadow: "0 3px 10px rgba(0,0,0,.8)" }}>
-        Lá dentro, <span style={{ color: "#F3D38A" }}>20 crianças e 6 adultos</span> já estavam mortos.
+      <div style={{ position: "absolute", top: 930, left: 70, right: 70, textAlign: "center", fontFamily: SANS, fontWeight: 700, fontSize: 58, lineHeight: 1.22, color: "#fff", textShadow: contorno }}>
+        relembrando fatos tristes sobre o massacre de Sandy Hook, que completou 14 anos no dia 14/12/2026
+        <div style={{ fontFamily: "Noto Color Emoji", fontSize: 50, marginTop: 10 }}>🤍🕊️</div>
       </div>
     </AbsoluteFill>
   );
