@@ -10,7 +10,7 @@ const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 type Cena = { img: string; t?: string; b: string; ar: number; hook?: boolean };
 const C: Cena[] = [
-  { img: "anjos", ar: 1080 / 521, hook: true, t: "eram crianças. só crianças.", b: "Sandy Hook, EUA · 14 de dezembro de 2012. 20 crianças e 6 adultos foram mortos numa escola primária." },
+  { img: "anjos", ar: 1080 / 521, hook: true, t: "eram crianças. só crianças.", b: "Sandy Hook, EUA · 14 de dezembro de 2012. Essas são as histórias de quem não saiu daquela escola." },
   { img: "porta", ar: 622 / 1080, b: "O atirador entrou atirando no vidro ao lado da porta trancada. Em menos de 5 minutos, foram 154 disparos." },
   { img: "jesse", ar: 1080 / 600, t: "Jesse Lewis, 6 anos", b: "Viu a professora ser baleada e gritou pros colegas correrem. Vários conseguiram escapar. Jesse não." },
   { img: "jesse2", ar: 1080 / 722, t: "Jesse Lewis", b: "Naquela manhã, ele escreveu “I love you” no vidro congelado do carro da mãe." },
@@ -29,14 +29,39 @@ const C: Cena[] = [
 ];
 // tempo de leitura: ~14 caracteres/s + 2,5 s de folga, mínimo 5,5 s
 const dur = (c: Cena) => Math.max(5.5, 2.5 + ((c.t || "").length + c.b.length) / 14);
+const HOOK = 6.5;
 const INI: number[] = [];
-let acc = 0;
+let acc = HOOK;
 for (const c of C) { INI.push(acc); acc += dur(c); }
 const FIM_INI = acc;
 const FIM_DUR = 7;
 export const TOTAL_SH = s(FIM_INI + FIM_DUR);
 const altura = (ar: number) => (ar >= 1 ? Math.min(860, Math.round(980 / ar)) : 860);
 const topo = (ar: number) => Math.max(260, Math.round((1920 - (altura(ar) + 420)) / 2 - 80));
+
+
+// GANCHO: a foto mais conhecida do caso (Shannon Hicks/Newtown Bee, 10h09) + o fato concreto.
+const Gancho: React.FC = () => {
+  const f = useCurrentFrame();
+  const soco = interpolate(f, [0, s(0.35)], [1.3, 1], cl) * interpolate(f, [s(0.35), s(HOOK)], [1, 1.06], cl);
+  const o2 = interpolate(f, [s(1.4), s(1.8)], [0, 1], cl);
+  const y2 = interpolate(f, [s(1.4), s(1.8)], [18, 0], cl);
+  const fo = interpolate(f, [s(HOOK) - s(0.5), s(HOOK)], [1, 0], cl);
+  return (
+    <AbsoluteFill style={{ background: "#000", opacity: fo }}>
+      <AbsoluteFill style={{ overflow: "hidden" }}>
+        <Img src={staticFile("img/sh-fila.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(38px) brightness(0.3)", transform: "scale(1.25)" }} />
+      </AbsoluteFill>
+      <div style={{ position: "absolute", top: 330, left: 70, right: 70, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 64, color: "#fff", lineHeight: 1.15, textShadow: "0 3px 10px rgba(0,0,0,.8)" }}>Essa foto foi tirada às 10h09.</div>
+      <div style={{ position: "absolute", top: 540, left: 0, width: 1080, height: 463, overflow: "hidden" }}>
+        <Img src={staticFile("img/sh-fila.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${soco})` }} />
+      </div>
+      <div style={{ position: "absolute", top: 1075, left: 80, right: 80, textAlign: "center", opacity: o2, transform: `translateY(${y2}px)`, fontFamily: SANS, fontWeight: 800, fontSize: 58, color: "#fff", lineHeight: 1.2, textShadow: "0 3px 10px rgba(0,0,0,.8)" }}>
+        Lá dentro, <span style={{ color: "#F3D38A" }}>20 crianças e 6 adultos</span> já estavam mortos.
+      </div>
+    </AbsoluteFill>
+  );
+};
 
 const Foto: React.FC<{ img: string; ar: number; d: number }> = ({ img, ar, d }) => {
   const f = useCurrentFrame();
@@ -57,8 +82,8 @@ const Foto: React.FC<{ img: string; ar: number; d: number }> = ({ img, ar, d }) 
 
 const Texto: React.FC<{ c: Cena; top: number }> = ({ c, top }) => {
   const f = useCurrentFrame();
-  const o = c.hook ? 1 : interpolate(f, [s(0.3), s(0.8)], [0, 1], cl);
-  const y = c.hook ? 0 : interpolate(f, [s(0.3), s(0.8)], [14, 0], cl);
+  const o = interpolate(f, [s(0.3), s(0.8)], [0, 1], cl);
+  const y = interpolate(f, [s(0.3), s(0.8)], [14, 0], cl);
   return (
     <div style={{ position: "absolute", top, left: 80, right: 80, textAlign: "center", opacity: o, transform: `translateY(${y}px)` }}>
       {c.t && <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: c.hook ? 66 : 50, color: c.hook ? "#fff" : "#F3D38A", marginBottom: 18, lineHeight: 1.15 }}>{c.t}</div>}
@@ -101,9 +126,11 @@ export const Sandy: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Audio src={staticFile("audio/sh-piano.mp3")} volume={vol} />
+      <Audio src={staticFile("audio/impacto.mp3")} volume={0.5} />
+      <Sequence from={0} durationInFrames={s(HOOK)}><Gancho /></Sequence>
       {C.map((c, i) => (
         <Sequence key={i} from={s(INI[i])} durationInFrames={s(dur(c))}>
-          <CenaV c={c} d={dur(c)} first={i === 0} />
+          <CenaV c={c} d={dur(c)} first={false} />
         </Sequence>
       ))}
       <Sequence from={s(FIM_INI)} durationInFrames={s(FIM_DUR)}>
