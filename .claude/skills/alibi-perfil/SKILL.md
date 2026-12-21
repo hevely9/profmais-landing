@@ -202,3 +202,9 @@ sozinha já faça a pessoa querer ver o vídeo.
 - **Lomotif de casos RECENTES (11/12, usuário):** quando pedir "casos novos", buscar o que aconteceu na semana (prisão, morte,
   reviravolta), sem data antiga na manchete e sem repetir caso já postado. Caso em andamento: só o que a polícia confirmou,
   sem nome de suspeito, sem acusar ninguém.
+
+- **IDENTIDADE ÁLIBI EM TODO VÍDEO, INCLUSIVE CORTES/REPOSTS DE REPORTAGEM (21/12, usuário — série Cabrini):** nunca entregar
+  vídeo "cru". Sempre: (1) selo no topo `ÁLIBI` (Playfair 900, branco) + pílula vermelha #C3161C `● CASO REAL` (Montserrat 800),
+  em x 110, y ~170; (2) título do caso + pílula `PARTE N` abaixo; (3) tela final da marca (foto de perfil, ÁLIBI grande,
+  "toda história tem um álibi.", chamada da próxima parte + botão "SEGUE O ÁLIBI") com a voz do James. Vermelho da marca = #C3161C.
+  Séries de cortes: voz nossa só no gancho da parte 1 e no fim de cada parte; nas outras partes o próprio corte é o gancho.
