@@ -6,6 +6,7 @@ import { CraigBell, ctxCB } from "./v/craigBell";
 import { CapaUS } from "./v/capaUS";
 import { Janaina3, ctxJ3 } from "./v/janaina3";
 import { Lancini, ctxJL } from "./v/lancini";
+import { AnaSophia, ctxAS } from "./v/anaSophia";
 import { Priscila, ctxPB } from "./v/priscila";
 import { BoaVista, ctxBV } from "./v/boavista";
 import { Danilo, ctxDN } from "./v/danilo";
@@ -43,6 +44,7 @@ export const RootUS: React.FC = () => <>
   <Composition id="Capa-CB" component={CapaUS} defaultProps={cb} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa34-FH" component={CapaUS} defaultProps={{ ...fh, h: 1440 }} durationInFrames={1} fps={FPS} width={1080} height={1440} />
   <Composition id="Capa34-CB" component={CapaUS} defaultProps={{ ...cb, h: 1440 }} durationInFrames={1} fps={FPS} width={1080} height={1440} />
+  <Composition id="AnaSophia" component={AnaSophia} durationInFrames={ctxAS.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Lancini" component={Lancini} durationInFrames={ctxJL.TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa-JL" component={CapaUS} defaultProps={jl} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   <Composition id="Capa34-JL" component={CapaUS} defaultProps={{ ...jl, h: 1440 }} durationInFrames={1} fps={FPS} width={1080} height={1440} />

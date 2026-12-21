@@ -64,3 +64,6 @@ public/audio/dv-*
 public/vid/dp-*
 public/img/dp-*
 public/img/sh-*
+
+# caso Ana Sophia: fotos de criança e imagens de terceiros ficam só locais
+public/img/as-*
