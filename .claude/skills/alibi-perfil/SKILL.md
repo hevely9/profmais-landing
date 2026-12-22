@@ -208,3 +208,9 @@ sozinha já faça a pessoa querer ver o vídeo.
   em x 110, y ~170; (2) título do caso + pílula `PARTE N` abaixo; (3) tela final da marca (foto de perfil, ÁLIBI grande,
   "toda história tem um álibi.", chamada da próxima parte + botão "SEGUE O ÁLIBI") com a voz do James. Vermelho da marca = #C3161C.
   Séries de cortes: voz nossa só no gancho da parte 1 e no fim de cada parte; nas outras partes o próprio corte é o gancho.
+
+- **ZONA SEGURA DO TOPO NO FEED (22/12, print do usuário — Isabela parte 5):** no "Para você" o TikTok desenha por cima do
+  vídeo a barra LIVE · Seguindo · Loja · Para você · lupa (até y≈260 em 1080×1920). O selo ÁLIBI • CASO REAL em y=170
+  ficou embaixo dela, ilegível. Regra: **nenhum elemento da marca ou texto acima de y≈280**. Selo em y=285, título do caso
+  em y≈352, pílula PARTE N em y≈440; texto do gancho em y≈362 (branco, ≤84 px) e y≈458 (vermelho, ≤92 px), sempre acima do
+  vídeo (que começa em y≈540). Embaixo, nada abaixo de y≈1620 (legenda e @ do app). Direita: botões em x>≈900.
