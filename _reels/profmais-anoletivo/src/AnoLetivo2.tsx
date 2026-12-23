@@ -79,12 +79,12 @@ const Faisca: React.FC<{ x: number; y: number; on: number; s?: number; rot?: num
 };
 
 // Palavra gigante cortada na borda, deslizando devagar
-const Gigante: React.FC<{ t: string; top: number; side: "left" | "right"; size?: number; color?: string; d?: number; drift?: number }> = ({ t, top, side, size = 520, color = O, d = 0, drift = 60 }) => {
+const Gigante: React.FC<{ t: string; top: number; side: "left" | "right"; size?: number; color?: string; d?: number; drift?: number }> = ({ t, top, side, size = 300, color = O, d = 0 }) => {
   const f = useCurrentFrame();
   const enter = io(f, d, d + 26);
-  const x = (1 - enter) * (side === "left" ? -400 : 400) + (side === "left" ? -1 : 1) * f * (drift / 150);
+  const x = (side === "left" ? 1 : -1) * f * 0.08;
   return (
-    <div style={{ position: "absolute", top, [side]: -size * 0.12, transform: `translateX(${x}px)`, opacity: enter, fontFamily: HEAD, fontWeight: 600, fontSize: size, color, letterSpacing: "-0.05em", lineHeight: 0.8, whiteSpace: "nowrap" }}>{t}</div>
+    <div style={{ position: "absolute", top, [side]: 90, transform: `translate(${x}px, ${(1 - enter) * 80}px)`, opacity: enter, fontFamily: HEAD, fontWeight: 600, fontSize: size, color, letterSpacing: "-0.04em", lineHeight: 0.8, whiteSpace: "nowrap" }}>{t}</div>
   );
 };
 
@@ -128,8 +128,7 @@ const C1: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: W }}>
-      <Gigante t="aulas" top={1180} side="left" size={500} d={4} />
-      <Recorte src="img/e1_bw2.png" left={300} bottom={-60} width={860} d={6} />
+      <Recorte src="img/e1_bw2.png" left={150} bottom={-60} width={820} d={6} />
       <Faisca x={300} y={1010} on={30} rot={-30} />
       <div style={{ position: "absolute", left: 90, top: 300 }}><Logo h={58} p={io(f, 0, 24, 0, 1, Easing.linear)} /></div>
       <div style={{ position: "absolute", left: 90, top: 420 }}>
@@ -150,7 +149,7 @@ const C2: React.FC = () => {
   const drift = -f * 0.5;
   return (
     <AbsoluteFill style={{ background: G }}>
-      <Gigante t="lista" top={1250} side="right" size={520} color={G2} d={0} drift={80} />
+      <Gigante t="lista" top={1330} side="left" size={300} color={G2} d={0} />
       <div style={{ position: "absolute", left: 90, top: 300 }}>
         <Bloco linhas={["Tudo pra", "*ontem:*"]} d={10} size={104} color={W} />
       </div>
@@ -182,8 +181,8 @@ const C3: React.FC = () => {
   const ring = io(f, 14, 40);
   return (
     <AbsoluteFill style={{ background: W }}>
-      <Gigante t="23h" top={760} side="right" size={480} d={6} />
-      <Recorte src="img/e2_bw.png" left={-150} bottom={-10} width={1150} d={4} />
+      <Gigante t="23h" top={740} side="left" size={300} d={6} />
+      <Recorte src="img/e2_bw.png" left={60} bottom={-10} width={960} d={4} />
       <div style={{ position: "absolute", left: 90, top: 300 }}>
         <Bloco linhas={["Domingo,", "*23h.*"]} d={10} size={104} />
       </div>
@@ -206,7 +205,7 @@ const C4: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: G }}>
-      <Gigante t="ensinar" top={1260} side="left" size={420} color={G2} d={0} drift={140} />
+      <Gigante t="ensinar" top={1340} side="left" size={230} color={G2} d={0} />
       <div style={{ position: "absolute", left: 90, top: 720, transform: `scale(${1 + f * 0.00025})`, transformOrigin: "0 0" }}>
         <Bloco linhas={["Você virou professora", "para *ensinar,*"]} d={10} size={82} color={W} gap={6} />
         <div style={{ height: 40 }} />
@@ -263,11 +262,11 @@ const C6: React.FC = () => {
         <Linha t="medida" d={10} size={170} weight={500} color={O} />
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 820, height: 700 }}>
-        <div style={{ position: "absolute", left: 70, top: 120, transform: `translateY(${(1 - rise(18)) * 900 + float(1)}px) rotate(${-12 * rise(18)}deg)` }}>
-          <Pasta color={O} label="Avaliação" vertical w={330} h={520} />
+        <div style={{ position: "absolute", left: 120, top: 140, transform: `translateY(${(1 - rise(18)) * 900 + float(1)}px) rotate(${-12 * rise(18)}deg)` }}>
+          <Pasta color={O} label="Avaliação" vertical w={290} h={480} />
         </div>
-        <div style={{ position: "absolute", right: 70, top: 120, transform: `translateY(${(1 - rise(24)) * 900 + float(2)}px) rotate(${12 * rise(24)}deg)` }}>
-          <Pasta color={O} label="Atividades" vertical w={330} h={520} />
+        <div style={{ position: "absolute", right: 120, top: 140, transform: `translateY(${(1 - rise(24)) * 900 + float(2)}px) rotate(${12 * rise(24)}deg)` }}>
+          <Pasta color={O} label="Atividades" vertical w={290} h={480} />
         </div>
         <div style={{ position: "absolute", left: 540 - 200, top: 40, transform: `translateY(${(1 - rise(30)) * 900 + float(0)}px)` }}>
           <Pasta color={G} label="Sequência didática" logo w={400} h={600} />
@@ -294,7 +293,7 @@ const C7: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: W }}>
-      <Gigante t="sua" top={1500} side="right" size={430} d={4} />
+      <Gigante t="sua" top={1480} side="right" size={260} d={4} />
       <div style={{ position: "absolute", left: 90, top: 300 }}>
         <Bloco linhas={["Do jeito da", "*sua turma.*"]} d={8} size={104} />
       </div>
@@ -350,8 +349,8 @@ const CENAS: [React.FC, number, number][] = [
 const Cam: React.FC<{ children: React.ReactNode; len: number; k: number }> = ({ children, len, k }) => {
   const f = useCurrentFrame();
   const t = f / len;
-  const sc = 1 + 0.045 * t;
-  const y = (k % 2 ? -1 : 1) * 30 * t;
+  const sc = 1 + 0.025 * t;
+  const y = (k % 2 ? -1 : 1) * 18 * t;
   return <AbsoluteFill style={{ transform: `scale(${sc}) translateY(${y}px)`, transformOrigin: "50% 45%" }}>{children}</AbsoluteFill>;
 };
 
