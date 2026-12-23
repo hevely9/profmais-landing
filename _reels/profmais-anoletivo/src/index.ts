@@ -6,6 +6,7 @@ const fonts: [string, string, string][] = [
   ["Outfit", "fonts/outfit-latin-700-normal.woff2", "700"],
   ["Outfit", "fonts/outfit-latin-800-normal.woff2", "800"],
   ["Inter", "fonts/inter-latin-500-normal.woff2", "500"],
+  ["Inter", "fonts/inter-latin-600-normal.woff2", "600"],
   ["Inter", "fonts/inter-latin-700-normal.woff2", "700"],
   ["Inter", "fonts/inter-latin-800-normal.woff2", "800"],
   ["Inter", "fonts/inter-latin-900-normal.woff2", "900"],
