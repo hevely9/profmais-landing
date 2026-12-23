@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, Sequence, interpolate, random, staticFile, useCurrentFrame, Easing } from "remotion";
+import { AbsoluteFill, Audio, Img, Sequence, interpolate, random, staticFile, useCurrentFrame, Easing } from "remotion";
 
 // Paleta tirada do logo P+ e dos posts do Instagram
 const G = "#1E4335"; // verde
@@ -9,7 +9,7 @@ const W = "#F5F0E6"; // creme
 const HEAD = "Outfit";
 const UI = "Inter";
 
-export const DUR2 = 1140; // 38 s
+export const DUR2 = 1600; // 53,3 s (narração Manoel)
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const expo = Easing.bezier(0.16, 1, 0.3, 1);
@@ -135,7 +135,7 @@ const C1: React.FC = () => {
         <Bloco linhas={["O ano letivo", "*chegou.*"]} d={8} size={104} />
       </div>
       <div style={{ position: "absolute", left: 90, top: 680 }}>
-        <Bloco linhas={["E com ele, a pilha", "de planejamento."]} d={34} size={46} font={UI} weight={500} />
+        <Bloco linhas={["E com ele, a pilha", "de planejamento."]} d={50} size={46} font={UI} weight={500} />
       </div>
       <Grao />
     </AbsoluteFill>
@@ -155,7 +155,7 @@ const C2: React.FC = () => {
       </div>
       <div style={{ position: "absolute", left: 90, top: 680, transform: `translateY(${drift}px)` }}>
         {tarefas.map((t, i) => {
-          const d = 26 + i * 16;
+          const d = [16, 47, 88, 122][i];
           const line = io(f, d + 6, d + 26);
           return (
             <div key={t} style={{ marginBottom: 34 }}>
@@ -181,13 +181,13 @@ const C3: React.FC = () => {
   const ring = io(f, 14, 40);
   return (
     <AbsoluteFill style={{ background: W }}>
-      <Gigante t="23h" top={740} side="left" size={300} d={6} />
+      <Gigante t="23h" top={740} side="left" size={300} d={80} />
       <Recorte src="img/e2_bw.png" left={60} bottom={-10} width={960} d={4} />
       <div style={{ position: "absolute", left: 90, top: 300 }}>
-        <Bloco linhas={["Domingo,", "*23h.*"]} d={10} size={104} />
+        <Bloco linhas={["Domingo,", "*23h.*"]} d={28} size={104} />
       </div>
       <div style={{ position: "absolute", left: 90, top: 560 }}>
-        <Bloco linhas={["E o planejamento", "ainda não acabou."]} d={30} size={46} font={UI} weight={500} />
+        <Bloco linhas={["E o planejamento", "ainda não acabou."]} d={134} size={46} font={UI} weight={500} />
       </div>
       {/* relógio em traço */}
       <svg width={170} height={170} viewBox="0 0 170 170" style={{ position: "absolute", left: 820, top: 300 }}>
@@ -206,10 +206,13 @@ const C4: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: G }}>
       <Gigante t="ensinar" top={1340} side="left" size={230} color={G2} d={0} />
+      <div style={{ position: "absolute", left: 90, top: 380 }}>
+        <Bloco linhas={["Ninguém escolhe essa profissão", "pra viver assim."]} d={18} size={46} color={W} font={UI} weight={500} />
+      </div>
       <div style={{ position: "absolute", left: 90, top: 720, transform: `scale(${1 + f * 0.00025})`, transformOrigin: "0 0" }}>
-        <Bloco linhas={["Você virou professora", "para *ensinar,*"]} d={10} size={82} color={W} gap={6} />
+        <Bloco linhas={["Você virou professora", "para *ensinar,*"]} d={91} size={82} color={W} gap={6} />
         <div style={{ height: 40 }} />
-        <Bloco linhas={["não para passar", "a noite *planejando.*"]} d={46} size={82} color={W} gap={6} />
+        <Bloco linhas={["não para passar", "a noite *planejando.*"]} d={153} size={82} color={W} gap={6} />
       </div>
       <Faisca x={790} y={520} on={20} rot={15} s={1.1} />
       <Grao />
@@ -224,11 +227,11 @@ const C5: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: W }}>
       <div style={{ position: "absolute", top: 560, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${sc})` }}>
-        <Logo h={250} p={io(f, 4, 40, 0, 1, Easing.linear)} />
+        <Logo h={250} p={io(f, 18, 56, 0, 1, Easing.linear)} />
       </div>
       <div style={{ position: "absolute", top: 940, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
         <div style={{ textAlign: "center" }}>
-          <Bloco linhas={["A Prof+ prepara", "*com você.*"]} d={36} size={84} />
+          <Bloco linhas={["A Prof+ prepara", "*com você.*"]} d={82} size={84} />
         </div>
       </div>
       <Faisca x={790} y={470} on={40} rot={25} />
@@ -258,22 +261,22 @@ const C6: React.FC = () => {
     <AbsoluteFill style={{ background: W }}>
       <div style={{ position: "absolute", left: 90, top: 300 }}><Logo h={58} /></div>
       <div style={{ position: "absolute", left: 90, top: 400, display: "flex", alignItems: "baseline", gap: 24 }}>
-        <Linha t="Sob" d={4} size={170} weight={700} />
-        <Linha t="medida" d={10} size={170} weight={500} color={O} />
+        <Linha t="Sob" d={22} size={170} weight={700} />
+        <Linha t="medida" d={30} size={170} weight={500} color={O} />
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 820, height: 700 }}>
-        <div style={{ position: "absolute", left: 120, top: 140, transform: `translateY(${(1 - rise(18)) * 900 + float(1)}px) rotate(${-12 * rise(18)}deg)` }}>
+        <div style={{ position: "absolute", left: 120, top: 140, transform: `translateY(${(1 - rise(53)) * 900 + float(1)}px) rotate(${-12 * rise(53)}deg)` }}>
           <Pasta color={O} label="Avaliação" vertical w={290} h={480} />
         </div>
-        <div style={{ position: "absolute", right: 120, top: 140, transform: `translateY(${(1 - rise(24)) * 900 + float(2)}px) rotate(${12 * rise(24)}deg)` }}>
+        <div style={{ position: "absolute", right: 120, top: 140, transform: `translateY(${(1 - rise(98)) * 900 + float(2)}px) rotate(${12 * rise(98)}deg)` }}>
           <Pasta color={O} label="Atividades" vertical w={290} h={480} />
         </div>
-        <div style={{ position: "absolute", left: 540 - 200, top: 40, transform: `translateY(${(1 - rise(30)) * 900 + float(0)}px)` }}>
+        <div style={{ position: "absolute", left: 540 - 200, top: 40, transform: `translateY(${(1 - rise(14)) * 900 + float(0)}px)` }}>
           <Pasta color={G} label="Sequência didática" logo w={400} h={600} />
         </div>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1490, display: "flex", justifyContent: "center", textAlign: "center" }}>
-        <Bloco linhas={["Feito por professores, *não por robô.*"]} d={52} size={44} font={UI} weight={500} />
+        <Bloco linhas={["Feito por professores, *não por robô.*"]} d={176} size={44} font={UI} weight={500} />
       </div>
       <Grao />
     </AbsoluteFill>
@@ -293,12 +296,12 @@ const C7: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: W }}>
-      <Gigante t="sua" top={1480} side="right" size={260} d={4} />
+      <Gigante t="sua" top={1480} side="right" size={260} d={239} />
       <div style={{ position: "absolute", left: 90, top: 300 }}>
         <Bloco linhas={["Do jeito da", "*sua turma.*"]} d={8} size={104} />
       </div>
       {tags.map((g, i) => {
-        const d = 30 + i * 8;
+        const d = [35, 56, 88, 145, 239, 284][i];
         const p = io(f, d, d + 18);
         const float = Math.sin((f + i * 17) / 20) * 4;
         return (
@@ -325,24 +328,24 @@ const C8: React.FC = () => {
       </div>
       <div style={{ position: "absolute", top: 1010, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 22 }}>
         {words.map((w, i) => (
-          <Linha key={w} t={i === 1 ? `*${w}*` : w} d={34 + i * 6} size={56} color={W} />
+          <Linha key={w} t={i === 1 ? `*${w}*` : w} d={[44, 75, 102][i]} size={56} color={W} />
         ))}
       </div>
-      <div style={{ position: "absolute", top: 1120, left: 0, right: 0, textAlign: "center", fontFamily: UI, fontWeight: 500, fontSize: 32, color: W, opacity: 0.75 * io(f, 56, 70) }}>@profmais.acre</div>
+      <div style={{ position: "absolute", top: 1120, left: 0, right: 0, textAlign: "center", fontFamily: UI, fontWeight: 500, fontSize: 32, color: W, opacity: 0.75 * io(f, 120, 134) }}>@profmais.acre</div>
       <Grao />
     </AbsoluteFill>
   );
 };
 
 const CENAS: [React.FC, number, number][] = [
-  [C1, 0, 140],
-  [C2, 140, 290],
-  [C3, 290, 440],
-  [C4, 440, 575],
-  [C5, 575, 690],
-  [C6, 690, 870],
-  [C7, 870, 1035],
-  [C8, 1035, 1140],
+  [C1, 0, 184],
+  [C2, 184, 374],
+  [C3, 374, 558],
+  [C4, 558, 754],
+  [C5, 754, 894],
+  [C6, 894, 1130],
+  [C7, 1130, 1446],
+  [C8, 1446, 1600],
 ];
 
 // Câmera que respira: zoom e deslize lentos em toda cena
@@ -356,6 +359,7 @@ const Cam: React.FC<{ children: React.ReactNode; len: number; k: number }> = ({ 
 
 export const AnoLetivo2: React.FC = () => (
   <AbsoluteFill style={{ background: W }}>
+    <Sequence from={6}><Audio src={staticFile("audio/narracao-manoel.mp3")} /></Sequence>
     {CENAS.map(([C, a, b], i) => (
       <Sequence key={i} from={i ? a - 18 : 0} durationInFrames={b - a + (i ? 18 : 0) + (i < CENAS.length - 1 ? 18 : 0)}>
         {i ? <Rasgo seed={`r${i}`}><Cam len={b - a + 36} k={i}><C /></Cam></Rasgo> : <Cam len={b - a + 18} k={i}><C /></Cam>}
