@@ -1,0 +1,13 @@
+# Reels gerados (vídeos e quadros temporários não vão para o git)
+_reels/*/saida/
+__pycache__/
+arquivo-alibi/dist/pdf/.jpg-*/
+arquivo-alibi/dist/impressos/
+entregas/
+_reels/profmais-anoletivo/public/img/
+_reels/profmais-anoletivo/node_modules
+_reels/profmais-anoletivo/public/audio/
+_reels/vestido-pov/public/vestido.mp4
+_reels/vestido-pov/saida/
+_reels/vestido-pov/node_modules
+_reels/vestido-pov/.cache/
