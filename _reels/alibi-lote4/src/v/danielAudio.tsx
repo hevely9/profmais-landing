@@ -127,7 +127,7 @@ export const DanielAudio: React.FC = () => (
     <Plano r={[0, 15.6]} forte><Gancho /></Plano>
 
     {/* quem era Daniel */}
-    <Plano r={[15.6, 19.2]}><Clip src="dc-celular" r0={15.6} dur={3.6} a={0.35} /><Rotulo r={16.4} texto="MANHÃ DE 27 DE OUTUBRO DE 2018" top={360} /><Cr /></Plano>
+    <Plano r={[15.6, 19.2]}><Clip src="dc-bota" r0={15.6} dur={3.6} a={0.3} /><Rotulo r={16.4} texto="MANHÃ DE 27 DE OUTUBRO DE 2018" top={360} /><Cr /></Plano>
     <Plano r={[19.2, 24.9]}><Foto src="dc-rosto" r={[19.2, 24.9]} w={820} h={760} top={330} pos="60% 40%" />
       <Titulo r={21.7} top={1120} size={64}>POUCAS HORAS DEPOIS…</Titulo>
       <Carimbo r={23.3} texto="MORTO" y={1000} size={96} /></Plano>
@@ -144,7 +144,7 @@ export const DanielAudio: React.FC = () => (
     <Plano r={[45.0, 48.0]}><Clip src="dc-allana3" r0={45.0} from={3} dur={3} a={0.2} /><Nome r={46.4} nome="ALLANA BRITTES" cargo="a aniversariante" /><Cr /></Plano>
     <Plano r={[48.0, 50.0]}><Clip src="dc-predio" r0={48.0} dur={2} a={0.35} /><Rotulo r={48.1} texto="CASA NOTURNA · CURITIBA" top={360} /><Cr /></Plano>
     <Plano r={[50.0, 53.6]}><Clip src="dc-curitiba" r0={50.0} dur={3.6} a={0.35} /><Titulo r={50.4} top={380} size={72}>DE MADRUGADA</Titulo><Rotulo r={51.8} texto="SÃO JOSÉ DOS PINHAIS · PR" top={500} /><Cr /></Plano>
-    <Plano r={[53.6, 55.3]}><Caixa src="dc-corredor" r0={53.6} dur={1.7} /><Rotulo r={53.65} texto="A CASA DOS BRITTES" top={1150} /></Plano>
+    <Plano r={[53.6, 55.3]}><Caixa src="dc-corredor" r0={53.6} from={3} dur={1.7} /><Rotulo r={53.65} texto="A CASA DOS BRITTES" top={1150} /></Plano>
     <Plano r={[55.3, 58.6]}><Clip src="dc-cris" r0={55.3} dur={3.3} a={0.2} /><Nome r={57.0} nome="CRISTIANA BRITTES" cargo="a mãe" /><Cr /></Plano>
     <Plano r={[58.6, 63.5]}><Clip src="dc-ed1" r0={58.6} dur={4.9} a={0.2} /><Nome r={58.7} nome="EDISON BRITTES JÚNIOR" cargo="o pai · “Juninho Riqueza”" /><Cr /></Plano>
 
