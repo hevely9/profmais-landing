@@ -69,6 +69,11 @@ const Video: React.FC<{ src: string; r0: number; from?: number; top?: number; h?
   </Sequence>
 );
 
+const Aproxima: React.FC<{ a: number; b: number; k: number; origem: string; children: React.ReactNode }> = ({ a, b, k, origem, children }) => {
+  const { t } = useT();
+  return <AbsoluteFill style={{ transform: `scale(${1 + k * lin(t, a, b)})`, transformOrigin: origem }}>{children}</AbsoluteFill>;
+};
+
 // ── CABEÇALHO DO ÁLIBI (gancho com a fala real) ──
 const Cabecalho: React.FC = () => {
   const { t } = useT();
@@ -110,6 +115,11 @@ const Cabecalho: React.FC = () => {
     {/* quadro do vídeo real */}
     <div style={{ position: "absolute", left: 0, top: 560, width: 1080, height: 710, overflow: "hidden", opacity: box, transform: `scale(${(0.94 + 0.06 * box) * punch})`, boxShadow: `0 0 0 3px rgba(224,53,63,${0.5 + 0.4 * Math.sin(t * 4)}), 0 30px 80px rgba(0,0,0,0.8)` }}>
       <OffthreadVideo src={staticFile("v/mc-gancho.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 38%" }} />
+      {/* trecho em que ela vira a câmera pro ex-marido: quadro original inteiro (ele fica no canto do vídeo dela) */}
+      {jose && <Sequence from={q(6.55)} layout="none">
+        <AbsoluteFill><OffthreadVideo src={staticFile("v/mc-jose-full.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(30px) brightness(0.45)", transform: "scale(1.2)" }} /></AbsoluteFill>
+        <AbsoluteFill style={{ transform: `scale(${1 + 0.45 * lin(t, 7.0, 9.2)})`, transformOrigin: "82% 62%" }}><OffthreadVideo src={staticFile("v/mc-jose-full.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "contain" }} /></AbsoluteFill>
+      </Sequence>}
       <AbsoluteFill style={{ background: `rgba(255,255,255,${flash})` }} />
       <div style={{ position: "absolute", right: 22, top: 18, fontFamily: COURIER, fontWeight: 700, fontSize: 30, color: "#fff", textShadow: "0 2px 6px #000", display: "flex", alignItems: "center", gap: 10 }}>
         <div style={{ width: 18, height: 18, borderRadius: 9, background: VERM, opacity: rec ? 1 : 0.2 }} />REC 00:00:{String(seg).padStart(2, "0")}
@@ -183,7 +193,7 @@ export const MariaConceicao: React.FC = () => (
     <Plano r={[19.2, 22.2]}><Tela src="mc-maria5.5" r={[19.2, 22.2]} /><Nome r={20.8} nome="MARIA DA CONCEIÇÃO" info="AUTORA DO VÍDEO" /><Cr /></Plano>
     <Plano r={[22.2, 28.1]}><Tela src="mc-jose" r={[22.2, 28.1]} pos="50% 50%" z={[1.0, 1.12]} a={0.25} /><Entra r={22.4} top={290}><T2 cor={VERM}>O HOMEM QUE ELA FILMA</T2></Entra><Nome r={25.3} nome="JOSÉ GOMES COSTA" info="EX-MARIDO DE MARIA" /><Cr /></Plano>
     <Plano r={[28.1, 32.1]}><Video src="mc-gancho" r0={28.1} from={2.6} /><Entra r={28.3} top={1040}><T1 size={68}>"Aqui está o futuro <span style={{ color: VERM }}>assassino</span>"</T1></Entra><Cr /></Plano>
-    <Plano r={[32.1, 35.2]} soco={false}><Video src="mc-gancho" r0={28.1} from={2.6} /><Entra r={32.2} top={1080}><T1 size={70}>Ele: "É, vai brincando."</T1></Entra><Cr /></Plano>
+    <Plano r={[32.1, 35.2]}><Aproxima a={32.1} b={35.2} k={0.25} origem="88% 55%"><Video src="mc-jose-full" r0={32.1} from={0.3} rate={0.78} pos="50% 50%" /></Aproxima><Entra r={32.2} top={1080}><T1 size={70}>Ele: "É, vai brincando."</T1></Entra><Cr /></Plano>
 
     <Plano r={[35.2, 42.2]}><Tela src="mc-maria3" r={[35.2, 42.2]} pb a={0.5} /><Entra r={35.3} top={290}><T1 size={90}>Não era.</T1></Entra><Selo r={37.0} texto="2 DIAS DEPOIS" top={620} /><Entra r={39.4} top={860}><T2>MARIA FOI ASSASSINADA</T2></Entra></Plano>
     <Plano r={[42.2, 50.4]}>
