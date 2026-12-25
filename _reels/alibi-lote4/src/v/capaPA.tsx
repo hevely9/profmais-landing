@@ -12,7 +12,7 @@ export const CapaPA: React.FC = () => (
       O ÁUDIO QUE<br />ELA NÃO<br /><span style={{ background: VERM, padding: "0 18px", display: "inline-block", marginTop: 14 }}>TERMINOU</span>
     </div>
     <div style={{ position: "absolute", left: 90, top: 1440, display: "flex", alignItems: "center", gap: 16, background: "#005C4B", borderRadius: 40, padding: "14px 28px" }}>
-      <span style={{ fontFamily: MONT, fontWeight: 800, fontSize: 40, color: "#fff" }}>▶ 0:13</span>
+      <span style={{ fontFamily: MONT, fontWeight: 800, fontSize: 40, color: "#fff" }}>▶ 0:14</span>
       <span style={{ fontFamily: MONT, fontWeight: 800, fontSize: 30, color: "rgba(255,255,255,0.85)" }}>ÁUDIO REAL</span>
     </div>
   </AbsoluteFill>

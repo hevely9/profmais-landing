@@ -4,16 +4,16 @@ import palavras from "../../public/palavras-pa.json";
 import { C, COURIER, Contador, MONT, Plano, Reel, SANS, SERIF, SOMBRA, lin, mkCtx, q, useT } from "../kit";
 
 // ÁLIBI · PATRÍCIA CEZAR NOGUEIRA (Bom Repouso-MG, 10/01/2026).
-// Gancho: cabeçalho do Álibi + o áudio real que ela gravava no WhatsApp, num tocador. O áudio é cortado ANTES dos disparos
-// (nada de violência real no vídeo). Depois, narração com o que a imprensa publicou e onde o caso está.
+// Gancho: cabeçalho do Álibi + o áudio real que ela gravava no WhatsApp, num tocador. O áudio toca inteiro, até o fim
+// (como foi divulgado pela imprensa; só som, nenhuma imagem do crime). Depois, narração com o que a imprensa publicou e onde o caso está.
 // Imagens: foto dela (reprodução da imprensa), lavouras de morango do Sul de Minas, Bom Repouso, milharal e PMMG (Wikimedia Commons).
 type Ws = { words: { text: string; start: number; end: number }[] };
 
 export const ctxPA = mkCtx({
-  caso: "", audio: "pa-voz", trilha: "pa-trilha", words: (palavras as Ws).words, lead: 0, fimVozRaw: 127.85, final: "alibi", proximo: "NO PERFIL", cta: ["", ""], semHud: true,
-  semLegenda: [[0, 13.8]],
+  caso: "", audio: "pa-voz", trilha: "pa-trilha", words: (palavras as Ws).words, lead: 0, fimVozRaw: 128.88, final: "alibi", proximo: "NO PERFIL", cta: ["", ""], semHud: true,
+  semLegenda: [[0, 14.8]],
   chave: /^(patrícia|nogueira|29|terminou|baleada|grito|10|bom|repouso|morango|intervalo|chorando|medo|dionata|11|aceitou|martelo|protetiva|casa|adiantou|ameaças|morrer|arma|milharal|sozinha|mato|cães|drones|helicóptero|20|domingo|confessou|preso|feminicídio|preventiva|julgamento|ajuda|ela)/i,
-  sfx: [{ src: "carimbo", r: 65.3, vol: 0.3 }, { src: "carimbo", r: 68.1, vol: 0.3 }, { src: "carimbo", r: 99.1, vol: 0.3 }, { src: "carimbo", r: 102.2, vol: 0.3 }],
+  sfx: [{ src: "carimbo", r: 66.33, vol: 0.3 }, { src: "carimbo", r: 69.13, vol: 0.3 }, { src: "carimbo", r: 100.13, vol: 0.3 }, { src: "carimbo", r: 103.23, vol: 0.3 }],
 });
 
 const VERM = "#E0353F";
@@ -85,7 +85,7 @@ const Flash: React.FC<{ r: number; v?: number }> = ({ r, v = 0.6 }) => {
 };
 
 // ── tocador de mensagem de voz (estilo WhatsApp) ──
-const DUR_AUDIO = 13.12;
+const DUR_AUDIO = 14.4;
 const Tocador: React.FC<{ top: number; parado?: boolean }> = ({ top, parado }) => {
   const { t } = useT();
   const fim = Math.min(t, DUR_AUDIO);
@@ -121,7 +121,7 @@ const FALAS: [number, number, string][] = [
   [3.9, 5.2, "Olha, tô aqui na roça,"],
   [5.2, 8.6, "tô no intervalo aqui, agora que eles foram encher os tanques…"],
   [8.6, 11.2, "Mas eu tava *chorando* cedo já."],
-  [11.2, 13.12, "Tava sulfatando o morango porque…"],
+  [11.2, 13.15, "Tava sulfatando o morango porque…"],
 ];
 const Cabecalho: React.FC = () => {
   const { t } = useT();
@@ -227,44 +227,44 @@ const Mensagem: React.FC<{ r: number }> = ({ r }) => {
 
 export const Patricia: React.FC = () => (
   <Reel ctx={ctxPA}>
-    <Plano r={[0, 16.5]} forte><Cabecalho /></Plano>
+    <Plano r={[0, 17.53]} forte><Cabecalho /></Plano>
 
     {/* onde e quem */}
-    <Plano r={[16.5, 19.9]}><Tela src="pa-morango1" r={[16.5, 19.9]} pos={["50% 50%", "60% 50%"]} z={[1.05, 1.2]} /><Entra r={16.6} top={290}><T2 cor={VERM}>LAVOURA DE MORANGO</T2></Entra><Entra r={18.5} top={350}><T1 size={70}>Sul de Minas Gerais</T1></Entra><Cr t={WM} /></Plano>
-    <Plano r={[19.9, 24.9]}><Tela src="pa-cnn" r={[19.9, 24.9]} inteira z={[1.0, 1.06]} a={0.15} /><Nome r={20.6} nome="PATRÍCIA CEZAR NOGUEIRA" info="29 ANOS" /><Cr /></Plano>
-    <Plano r={[24.9, 30.4]}><Tela src="pa-cnn" r={[24.9, 30.4]} pos={["35% 30%", "35% 30%"]} pb a={0.45} z={[1.1, 1.25]} /><Entra r={25.0} top={290}><T1 size={74}>O áudio nunca terminou.</T1></Entra><Entra r={28.0} top={1060}><T2 cor={VERM} size={38}>SURPREENDIDA E BALEADA</T2></Entra><Cr /></Plano>
-    <Plano r={[30.4, 33.5]}><Tela src="pa-morango4" r={[30.4, 33.5]} pb a={0.7} /><Tocador top={700} parado /><Entra r={30.5} top={330}><T2>A GRAVAÇÃO REGISTROU</T2></Entra><Entra r={31.4} top={400}><T1 size={66}>o disparo e o grito.</T1></Entra><Entra r={31.9} top={980}><T2 size={26}>(o vídeo não reproduz esse trecho)</T2></Entra></Plano>
+    <Plano r={[17.53, 20.93]}><Tela src="pa-morango1" r={[17.53, 20.93]} pos={["50% 50%", "60% 50%"]} z={[1.05, 1.2]} /><Entra r={17.63} top={290}><T2 cor={VERM}>LAVOURA DE MORANGO</T2></Entra><Entra r={19.53} top={350}><T1 size={70}>Sul de Minas Gerais</T1></Entra><Cr t={WM} /></Plano>
+    <Plano r={[20.93, 25.93]}><Tela src="pa-cnn" r={[20.93, 25.93]} inteira z={[1.0, 1.06]} a={0.15} /><Nome r={21.63} nome="PATRÍCIA CEZAR NOGUEIRA" info="29 ANOS" /><Cr /></Plano>
+    <Plano r={[25.93, 31.43]}><Tela src="pa-cnn" r={[25.93, 31.43]} pos={["35% 30%", "35% 30%"]} pb a={0.45} z={[1.1, 1.25]} /><Entra r={26.03} top={290}><T1 size={74}>O áudio nunca terminou.</T1></Entra><Entra r={29.03} top={1060}><T2 cor={VERM} size={38}>SURPREENDIDA E BALEADA</T2></Entra><Cr /></Plano>
+    <Plano r={[31.43, 34.53]}><Tela src="pa-morango4" r={[31.43, 34.53]} pb a={0.7} /><Tocador top={700} parado /><Entra r={31.53} top={330}><T2>A GRAVAÇÃO REGISTROU</T2></Entra><Entra r={32.43} top={400}><T1 size={66}>o disparo e o grito.</T1></Entra></Plano>
 
     {/* o dia */}
-    <Plano r={[33.5, 38.7]}><Tela src="pa-cidade" r={[33.5, 38.7]} pos={["50% 55%", "45% 55%"]} z={[1.0, 1.15]} /><Entra r={33.6} top={290}><T2>SÁBADO</T2></Entra><Entra r={33.9} top={350}><T1 size={120}>10 · 01 · 2026</T1></Entra><Entra r={36.8} top={1060}><T2 cor={VERM} size={36}>ZONA RURAL DE BOM REPOUSO (MG)</T2></Entra><Cr t={WM} /><Flash r={33.5} v={0.4} /></Plano>
-    <Plano r={[38.7, 45.3]}><Tela src="pa-morango2" r={[38.7, 45.3]} pos={["30% 70%", "45% 70%"]} z={[1.1, 1.3]} /><Entra r={38.8} top={290}><T1 size={66}>Ela trabalhava na lavoura</T1></Entra><Entra r={41.1} top={1000}><T2 cor={VERM}>NO INTERVALO</T2></Entra><Entra r={42.4} top={1060}><T1 size={54}>se afastou pra mandar uma mensagem</T1></Entra><Cr t={WM} /></Plano>
-    <Plano r={[45.3, 50.2]}><Tela src="pa-selfie" r={[45.3, 50.2]} pos={["45% 35%", "45% 35%"]} a={0.75} pb z={[1.15, 1.25]} /><Tocador top={600} parado />
-      <Entra r={45.5} top={290}><T2>NO ÁUDIO</T2></Entra><Entra r={46.1} top={860}><T1 size={62}>"Não tô muito bem"</T1></Entra><Entra r={47.8} top={960}><T1 size={62}>"Tava <span style={{ color: VERM }}>chorando</span> cedo já"</T1></Entra><Cr /></Plano>
+    <Plano r={[34.53, 39.73]}><Tela src="pa-cidade" r={[34.53, 39.73]} pos={["50% 55%", "45% 55%"]} z={[1.0, 1.15]} /><Entra r={34.63} top={290}><T2>SÁBADO</T2></Entra><Entra r={34.93} top={350}><T1 size={120}>10 · 01 · 2026</T1></Entra><Entra r={37.83} top={1060}><T2 cor={VERM} size={36}>ZONA RURAL DE BOM REPOUSO (MG)</T2></Entra><Cr t={WM} /><Flash r={34.53} v={0.4} /></Plano>
+    <Plano r={[39.73, 46.33]}><Tela src="pa-morango2" r={[39.73, 46.33]} pos={["30% 70%", "45% 70%"]} z={[1.1, 1.3]} /><Entra r={39.83} top={290}><T1 size={66}>Ela trabalhava na lavoura</T1></Entra><Entra r={42.13} top={1000}><T2 cor={VERM}>NO INTERVALO</T2></Entra><Entra r={43.43} top={1060}><T1 size={54}>se afastou pra mandar uma mensagem</T1></Entra><Cr t={WM} /></Plano>
+    <Plano r={[46.33, 51.23]}><Tela src="pa-selfie" r={[46.33, 51.23]} pos={["45% 35%", "45% 35%"]} a={0.75} pb z={[1.15, 1.25]} /><Tocador top={600} parado />
+      <Entra r={46.53} top={290}><T2>NO ÁUDIO</T2></Entra><Entra r={47.13} top={860}><T1 size={62}>"Não tô muito bem"</T1></Entra><Entra r={48.83} top={960}><T1 size={62}>"Tava <span style={{ color: VERM }}>chorando</span> cedo já"</T1></Entra><Cr /></Plano>
 
     {/* o motivo do medo */}
-    <Plano r={[50.2, 58.0]}><Tela src="pa-selfie" r={[50.2, 58.0]} a={0.85} pb /><Entra r={50.3} top={230}><T1 size={60}>Ela tinha motivo pra ter medo.</T1></Entra><Ficha r={52.3} />
-      <Contador r={54.2} ate={55.0} valor={11} sufixo=" MESES DE NAMORO" top={1150} size={52} /><Entra r={57.1} top={1195}><T2 cor={VERM} size={36}>ELE NÃO ACEITOU O FIM</T2></Entra></Plano>
-    <Plano r={[58.0, 62.2]}><Tela src="pa-cnn" r={[58.0, 62.2]} a={0.8} pb pos={["35% 30%", "35% 30%"]} /><Entra r={58.1} top={290}><T2>SEGUNDO A FAMÍLIA</T2></Entra><Entra r={59.6} top={560}><T1 size={78}>Quebrou a TV dela</T1></Entra><Entra r={61.2} top={680}><T1 size={78} cor={VERM}>com um martelo</T1></Entra><Flash r={61.4} v={0.35} /><Cr /></Plano>
-    <Plano r={[62.2, 68.0]}><Tela src="pa-selfie" r={[62.2, 68.0]} a={0.85} pb /><Medida r={62.3} /><Selo r={65.3} texto="CONCEDIDA" top={760} size={66} /><Entra r={66.8} top={1060}><T1 size={66}>E mudou de casa.</T1></Entra></Plano>
-    <Plano r={[68.0, 75.4]}><Tela src="pa-cnn" r={[68.0, 75.4]} a={0.8} pb pos={["35% 30%", "35% 30%"]} z={[1.1, 1.2]} /><Selo r={68.1} texto="NÃO ADIANTOU" top={300} size={78} /><Entra r={69.0} top={470}><T2>AS AMEAÇAS CONTINUARAM</T2></Entra><Mensagem r={71.0} /><Cr /></Plano>
-    <Plano r={[75.4, 79.6]}><Tela src="kt-viatura2" r={[75.4, 79.6]} a={0.45} z={[1.0, 1.12]} /><Entra r={75.5} top={290}><T2>SEGUNDO A POLÍCIA</T2></Entra><Entra r={77.0} top={1020}><T1 size={64}>ele procurava uma <span style={{ color: VERM }}>arma</span> pra comprar</T1></Entra><Cr t="Imagem ilustrativa" /></Plano>
+    <Plano r={[51.23, 59.03]}><Tela src="pa-selfie" r={[51.23, 59.03]} a={0.85} pb /><Entra r={51.33} top={230}><T1 size={60}>Ela tinha motivo pra ter medo.</T1></Entra><Ficha r={53.33} />
+      <Contador r={55.23} ate={56.03} valor={11} sufixo=" MESES DE NAMORO" top={1150} size={52} /><Entra r={58.13} top={1195}><T2 cor={VERM} size={36}>ELE NÃO ACEITOU O FIM</T2></Entra></Plano>
+    <Plano r={[59.03, 63.23]}><Tela src="pa-cnn" r={[59.03, 63.23]} a={0.8} pb pos={["35% 30%", "35% 30%"]} /><Entra r={59.13} top={290}><T2>SEGUNDO A FAMÍLIA</T2></Entra><Entra r={60.63} top={560}><T1 size={78}>Quebrou a TV dela</T1></Entra><Entra r={62.23} top={680}><T1 size={78} cor={VERM}>com um martelo</T1></Entra><Flash r={62.43} v={0.35} /><Cr /></Plano>
+    <Plano r={[63.23, 69.03]}><Tela src="pa-selfie" r={[63.23, 69.03]} a={0.85} pb /><Medida r={63.33} /><Selo r={66.33} texto="CONCEDIDA" top={760} size={66} /><Entra r={67.83} top={1060}><T1 size={66}>E mudou de casa.</T1></Entra></Plano>
+    <Plano r={[69.03, 76.43]}><Tela src="pa-cnn" r={[69.03, 76.43]} a={0.8} pb pos={["35% 30%", "35% 30%"]} z={[1.1, 1.2]} /><Selo r={69.13} texto="NÃO ADIANTOU" top={300} size={78} /><Entra r={70.03} top={470}><T2>AS AMEAÇAS CONTINUARAM</T2></Entra><Mensagem r={72.03} /><Cr /></Plano>
+    <Plano r={[76.43, 80.63]}><Tela src="kt-viatura2" r={[76.43, 80.63]} a={0.45} z={[1.0, 1.12]} /><Entra r={76.53} top={290}><T2>SEGUNDO A POLÍCIA</T2></Entra><Entra r={78.03} top={1020}><T1 size={64}>ele procurava uma <span style={{ color: VERM }}>arma</span> pra comprar</T1></Entra><Cr t="Imagem ilustrativa" /></Plano>
 
     {/* a emboscada (sem cena violenta) */}
-    <Plano r={[79.6, 83.8]}><Tela src="pa-milho" r={[79.6, 83.8]} pos={["50% 60%", "50% 60%"]} z={[1.0, 1.35]} a={0.4} /><Entra r={79.7} top={290}><T2>NAQUELA MANHÃ</T2></Entra><Entra r={80.9} top={1040}><T1 size={72}>escondido no <span style={{ color: VERM }}>milharal</span></T1></Entra><Cr t={WM} /><Flash r={79.6} v={0.35} /></Plano>
-    <Plano r={[83.8, 88.4]}><Tela src="pa-milharal" r={[83.8, 88.4]} pos={["20% 50%", "80% 50%"]} z={[1.0, 1.0]} a={0.45} pb /><Entra r={83.9} top={300}><T1 size={70}>Esperou ela ficar sozinha.</T1></Entra><Entra r={86.2} top={1040}><T2 cor={VERM} size={40}>ATIROU E FUGIU PELO MATO</T2></Entra><Cr t={WM} /></Plano>
+    <Plano r={[80.63, 84.83]}><Tela src="pa-milho" r={[80.63, 84.83]} pos={["50% 60%", "50% 60%"]} z={[1.0, 1.35]} a={0.4} /><Entra r={80.73} top={290}><T2>NAQUELA MANHÃ</T2></Entra><Entra r={81.93} top={1040}><T1 size={72}>escondido no <span style={{ color: VERM }}>milharal</span></T1></Entra><Cr t={WM} /><Flash r={80.63} v={0.35} /></Plano>
+    <Plano r={[84.83, 89.43]}><Tela src="pa-milharal" r={[84.83, 89.43]} pos={["20% 50%", "80% 50%"]} z={[1.0, 1.0]} a={0.45} pb /><Entra r={84.93} top={300}><T1 size={70}>Esperou ela ficar sozinha.</T1></Entra><Entra r={87.23} top={1040}><T2 cor={VERM} size={40}>ATIROU E FUGIU PELO MATO</T2></Entra><Cr t={WM} /></Plano>
 
     {/* a caçada */}
-    <Plano r={[88.4, 93.1]}><Tela src="as-heli" r={[88.4, 93.1]} a={0.55} z={[1.05, 1.2]} /><Entra r={88.5} top={290}><T1 size={80}>Força-tarefa</T1></Entra><Item r={90.8} texto="CÃES" top={500} /><Item r={91.7} texto="DRONES" top={640} /><Item r={92.3} texto="HELICÓPTERO" top={780} /><Cr t="Imagem ilustrativa" /></Plano>
-    <Plano r={[93.1, 98.5]}><Video src="dc-mata" r0={93.1} a={0.45} /><Sequence from={q(96.0)} layout="none"><Video src="dc-mata2" r0={0} a={0.45} /></Sequence><Contador r={93.2} ate={95.0} valor={20} prefixo="+" sufixo=" HORAS" top={330} size={130} /><Entra r={93.6} top={480}><T2>DE BUSCAS</T2></Entra><Entra r={95.7} top={1040}><T1 size={58}>encontrado numa área de mata</T1></Entra><Cr t="Imagem ilustrativa" /></Plano>
-    <Plano r={[98.5, 103.3]}><Tela src="pa-pmmg" r={[98.5, 103.3]} pos={["50% 45%", "50% 45%"]} a={0.45} z={[1.0, 1.12]} /><Selo r={99.1} texto="PRESO" top={330} size={96} /><Entra r={99.6} top={500}><T2>DOMINGO DE MANHÃ</T2></Entra><Selo r={102.2} texto="CONFESSOU" top={980} size={80} rot={5} /><Cr t={WM} /></Plano>
-    <Plano r={[103.3, 108.4]}><Tela src="kt-viatura2" r={[103.3, 108.4]} a={0.5} z={[1.12, 1.0]} /><Entra r={103.4} top={290}><T1 size={66}>Outro homem foi preso</T1></Entra><Entra r={105.4} top={1040}><T2 cor={VERM} size={34}>SUSPEITO DE AJUDAR NA FUGA</T2></Entra><Cr t="Imagem ilustrativa" /></Plano>
+    <Plano r={[89.43, 94.13]}><Tela src="as-heli" r={[89.43, 94.13]} a={0.55} z={[1.05, 1.2]} /><Entra r={89.53} top={290}><T1 size={80}>Força-tarefa</T1></Entra><Item r={91.83} texto="CÃES" top={500} /><Item r={92.73} texto="DRONES" top={640} /><Item r={93.33} texto="HELICÓPTERO" top={780} /><Cr t="Imagem ilustrativa" /></Plano>
+    <Plano r={[94.13, 99.53]}><Video src="dc-mata" r0={94.13} a={0.45} /><Sequence from={q(97.03)} layout="none"><Video src="dc-mata2" r0={0} a={0.45} /></Sequence><Contador r={94.23} ate={96.03} valor={20} prefixo="+" sufixo=" HORAS" top={330} size={130} /><Entra r={94.63} top={480}><T2>DE BUSCAS</T2></Entra><Entra r={96.73} top={1040}><T1 size={58}>encontrado numa área de mata</T1></Entra><Cr t="Imagem ilustrativa" /></Plano>
+    <Plano r={[99.53, 104.33]}><Tela src="pa-pmmg" r={[99.53, 104.33]} pos={["50% 45%", "50% 45%"]} a={0.45} z={[1.0, 1.12]} /><Selo r={100.13} texto="PRESO" top={330} size={96} /><Entra r={100.63} top={500}><T2>DOMINGO DE MANHÃ</T2></Entra><Selo r={103.23} texto="CONFESSOU" top={980} size={80} rot={5} /><Cr t={WM} /></Plano>
+    <Plano r={[104.33, 109.43]}><Tela src="kt-viatura2" r={[104.33, 109.43]} a={0.5} z={[1.12, 1.0]} /><Entra r={104.43} top={290}><T1 size={66}>Outro homem foi preso</T1></Entra><Entra r={106.43} top={1040}><T2 cor={VERM} size={34}>SUSPEITO DE AJUDAR NA FUGA</T2></Entra><Cr t="Imagem ilustrativa" /></Plano>
 
     {/* hoje */}
-    <Plano r={[108.4, 113.4]}><Video src="dc-justica" r0={108.4} a={0.5} /><Entra r={108.6} top={300}><T2>DIONATA DA SILVA SCHMITT</T2></Entra><Entra r={109.9} top={370}><T1 size={74} cor={VERM}>Feminicídio</T1></Entra><Entra r={111.3} top={500}><T2>PRISÃO PREVENTIVA MANTIDA</T2></Entra><Cr t="Imagem ilustrativa" /></Plano>
-    <Plano r={[113.4, 116.6]}><Video src="jl-cela" r0={113.4} from={1.2} a={0.45} /><Entra r={113.5} top={300}><T2>ATÉ AGORA</T2></Entra><Entra r={114.3} top={1040}><T1 size={62}>Ainda sem data de julgamento</T1></Entra><Cr t="Imagem ilustrativa" /></Plano>
-    <Plano r={[116.6, 125.0]}><Tela src="pa-cnn" r={[116.6, 125.0]} a={0.75} inteira z={[1.0, 1.06]} />
-      <Item r={117.8} texto="MEDIDA PROTETIVA" top={340} /><Item r={119.0} texto="PEDIU AJUDA" top={480} /><Item r={120.5} texto="MUDOU DE CASA" top={620} />
-      <Entra r={122.1} top={1020}><T1 size={64}>E mesmo assim, ele chegou até ela.</T1></Entra><Cr /></Plano>
-    <Plano r={[125.0, 128.2]}><Tela src="pa-cnn" r={[125.0, 128.2]} a={0.25} inteira z={[1.0, 1.06]} /><Entra r={125.1} top={300}><T2 size={28}>EM MEMÓRIA DE</T2><T1 size={76}>Patrícia Cezar Nogueira</T1></Entra><Cr /></Plano>
+    <Plano r={[109.43, 114.43]}><Video src="dc-justica" r0={109.43} a={0.5} /><Entra r={109.63} top={300}><T2>DIONATA DA SILVA SCHMITT</T2></Entra><Entra r={110.93} top={370}><T1 size={74} cor={VERM}>Feminicídio</T1></Entra><Entra r={112.33} top={500}><T2>PRISÃO PREVENTIVA MANTIDA</T2></Entra><Cr t="Imagem ilustrativa" /></Plano>
+    <Plano r={[114.43, 117.63]}><Video src="jl-cela" r0={114.43} from={1.2} a={0.45} /><Entra r={114.53} top={300}><T2>ATÉ AGORA</T2></Entra><Entra r={115.33} top={1040}><T1 size={62}>Ainda sem data de julgamento</T1></Entra><Cr t="Imagem ilustrativa" /></Plano>
+    <Plano r={[117.63, 126.03]}><Tela src="pa-cnn" r={[117.63, 126.03]} a={0.75} inteira z={[1.0, 1.06]} />
+      <Item r={118.83} texto="MEDIDA PROTETIVA" top={340} /><Item r={120.03} texto="PEDIU AJUDA" top={480} /><Item r={121.53} texto="MUDOU DE CASA" top={620} />
+      <Entra r={123.13} top={1020}><T1 size={64}>E mesmo assim, ele chegou até ela.</T1></Entra><Cr /></Plano>
+    <Plano r={[126.03, 129.23]}><Tela src="pa-cnn" r={[126.03, 129.23]} a={0.25} inteira z={[1.0, 1.06]} /><Entra r={126.13} top={300}><T2 size={28}>EM MEMÓRIA DE</T2><T1 size={76}>Patrícia Cezar Nogueira</T1></Entra><Cr /></Plano>
   </Reel>
 );
