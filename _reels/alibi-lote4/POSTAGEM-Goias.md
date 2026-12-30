@@ -4,7 +4,21 @@
 
 **[2] Capa:** usar o 1º quadro do vídeo (já tem o cabeçalho "O EX APARECEU COM UMA FACA")
 
-**[3] Legenda (3 opções)**
+**[3] Legenda longa (pedido do usuário)**
+
+> Ele seguiu a ex depois de uma festa. E apareceu com uma faca.
+>
+> O caso aconteceu numa noite de dezembro, no interior de Goiás. Segundo a mulher, o ex-companheiro não aceitou ver ela saindo da festa e foi atrás do carro dela. Quando alcançou, tirou ela do veículo à força. A família dela tentou intervir, e ele ameaçou todo mundo com uma faca.
+>
+> Quem estava ali começou a filmar. No vídeo dá pra ver o ex no meio da rua, gritando e encarando os parentes dela.
+>
+> O que ele não sabia é que um parente dela estava armado. Mesmo assim, o ex desafiou ele. A discussão foi parar no meio da rua, até que o parente atirou contra o carro do ex. Em seguida dá pra ouvir: "Me atirou esse vagabundo aí, ó!" e alguém gritando "Liga pra polícia!".
+>
+> Depois do vídeo, o ex foi localizado pela polícia e detido. O parente que fez o disparo se apresentou na delegacia e disse que jogou a arma num rio. Até agora, o revólver não foi encontrado.
+>
+> Tem caso novo no perfil. Segue o Álibi.
+
+**[3b] Legendas curtas (opções)**
 
 **A (recomendada)**
 > Ele seguiu a ex depois de uma festa. E apareceu com uma faca.
